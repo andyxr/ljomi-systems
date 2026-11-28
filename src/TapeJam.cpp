@@ -835,4 +835,4 @@ struct TapeJamWidget : ModuleWidget {
 	}
 };
 
-Model* modelTapeJam = createModel<TapeJam, TapeJamWidget>("LjomiTracker");
+Model* modelTapeJam = createModel<TapeJam, TapeJamWidget>("Tracker");

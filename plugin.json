@@ -14,7 +14,7 @@
   "changelogUrl": "",
   "modules": [
     {
-      "slug": "LjomiTracker",
+      "slug": "Tracker",
       "name": "Tracker",
       "description": "Six-lane stem player with Flux-mode DJ effects",
       "tags": [
