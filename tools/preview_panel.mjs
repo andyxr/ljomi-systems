@@ -5,6 +5,8 @@
 // Writes build/preview/panel.html and (via headless Edge/Chrome) build/preview/panel.png.
 //   --guides  overlay control footprints and screen outlines
 //   --empty   screens show the empty state instead of two demo stems
+//   --unit=N  draw unit N of a chain (1 = lanes 7-12, 2 = lanes 13-18): renumbered lanes, "+" title, shaded tempo
+//   --out=F   PNG path (default build/preview/panel.png)
 // Set RACK_DIR if Rack is not in C:/Program Files/VCV/Rack2Free (used for the component SVGs).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +16,9 @@ import { root, L, FOOT, PX, CODE, FONTS, controls, displays, labels, r, esc } fr
 
 const args = process.argv.slice(2);
 const flag = f => args.includes(f);
+const opt = k => { const a = args.find(a => a.startsWith('--' + k + '=')); return a && a.slice(k.length + 3); };
 const svgPath = path.resolve(root, args.find(a => !a.startsWith('--')) || 'res/TapeJam.svg');
+const UNIT = +(opt('unit') || 0); // mirrors TapeJam::dispUnit
 const outDir = path.join(root, 'build/preview');
 const SCALE = 10; // screen px per mm
 
@@ -53,7 +57,8 @@ for (const k of controls) {
 
 // ---- code-drawn screens (mirror LaneDisplay / TransportDisplay, in Rack px) --
 const fmtTime = s => { const m = Math.floor(s / 60); return m + ':' + (s - m * 60).toFixed(1).padStart(4, '0'); };
-const DEMO = flag('--empty') ? [] : [{ name: 'drums.wav', dur: 192.4, pos: 0.35 }, { name: 'bass and synth stem.wav', dur: 192.4, pos: 0.35 }];
+const DEMO_NAMES = [['drums.wav', 'bass and synth stem.wav'], ['vocals.wav', 'pads.wav'], ['percussion.wav', 'fx and risers.wav']];
+const DEMO = flag('--empty') ? [] : DEMO_NAMES[UNIT % 3].map(name => ({ name, dur: 192.4, pos: 0.35 }));
 const text = (x, y, s, px, col, anchor = 'start', base = 'text-before-edge', extra = '') =>
   '<text x="' + r(x) + '" y="' + r(y) + '" font-size="' + px + '" fill="' + col + '" text-anchor="' + anchor + '" dominant-baseline="' + base + '"' + extra + '>' + esc(s) + '</text>\n';
 
@@ -77,7 +82,8 @@ for (const d of displays) {
   else {
     const t = DEMO.length ? DEMO[0].dur * DEMO[0].pos : 0, mx = DEMO.length ? DEMO[0].dur : 0;
     s += text(5, 4, fmtTime(t) + ' / ' + fmtTime(mx), 15, CODE.trTime);
-    s += text(5, 21, '120.0 BPM INT', 10.5, CODE.trInfo);
+    const first = UNIT * 6 + 1;
+    s += text(5, 21, UNIT > 0 ? 'LINKED: LANES ' + first + '-' + (first + 5) : '120.0 BPM INT', 10.5, CODE.trInfo);
     // Scope (TransportDisplay::drawScope): demo trace in a unit-wide box, placed after the text by the page script.
     if (DEMO.length) {
       const y0 = 4, y1 = h - 4, mid = (y0 + y1) / 2, half = (y1 - y0) / 2, N = 200;
@@ -92,9 +98,19 @@ for (const d of displays) {
 
 // ---- runtime labels ------------------------------------------------------
 let lbls = '';
+// A linked unit (PanelLabels): "+" on the title, lanes numbered from 7 or 13.
+const unitLabel = lb => UNIT > 0 && lb.t === 'LJOMI TRACKER' ? { ...lb, t: lb.t + '+' }
+  : UNIT > 0 && lb.t === 'flux stem player' ? { ...lb, x: 51.6 }
+  : lb.lane !== undefined ? { ...lb, t: String(UNIT * 6 + lb.lane + 1) } : lb;
 if (L.runtimeLabels)
-  for (const lb of labels)
+  for (const lb of labels.map(unitLabel))
     lbls += '<g transform="translate(' + r(lb.x) + ',' + r(lb.y) + ') scale(' + PX + ')">' + text(0, 0, lb.t, lb.px, lb.col, lb.a || 'middle', 'middle', (lb.font === 'display' ? ' class="display"' : '') + (lb.ls ? ' letter-spacing="' + lb.ls + '"' : '')) + '</g>\n';
+
+// LinkedShade: over CLOCK/BPM/OFFS/SYNC while linked.
+if (UNIT > 0) {
+  const x0 = L.CLOCK_X - 5, y0 = L.TR_LABEL_Y - 3;
+  lbls += '<rect x="' + r(x0) + '" y="' + r(y0) + '" width="' + r(L.SYNC_X + 5 - x0) + '" height="' + r(L.TR_Y + 5 - y0) + '" rx="' + r(2 * PX) + '" fill="' + CODE.linkedShade + '"/>\n';
+}
 
 // ---- optional guides -----------------------------------------------------
 let guides = '';
@@ -126,7 +142,7 @@ const html = '<!doctype html><html><head><meta charset="utf-8"><title>Ljomi Trac
   '</g>\n<g id="labels">\n' + lbls + '</g>\n<g id="guides">\n' + guides + '</g>\n</svg>\n' + fitScript + '\n</body></html>\n';
 
 fs.mkdirSync(outDir, { recursive: true });
-const htmlPath = path.join(outDir, 'panel.html');
+const htmlPath = path.join(outDir, UNIT > 0 ? 'panel-unit' + UNIT + '.html' : 'panel.html');
 fs.writeFileSync(htmlPath, html);
 console.log('wrote ' + path.relative(root, htmlPath) + ' (' + path.relative(root, svgPath) + ')');
 
@@ -138,7 +154,8 @@ if (!flag('--no-png')) {
     console.warn('No Edge/Chrome found (set BROWSER): open the HTML instead.');
   }
   else {
-    const png = path.join(outDir, 'panel.png');
+    const png = opt('out') ? path.resolve(root, opt('out')) : path.join(outDir, 'panel.png');
+    fs.mkdirSync(path.dirname(png), { recursive: true });
     const res = spawnSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=3000', '--window-size=' + W + ',' + H,
       '--screenshot=' + png, pathToFileURL(htmlPath).href], { stdio: 'ignore', timeout: 60000 });
     if (res.status === 0 && fs.existsSync(png)) console.log('wrote ' + path.relative(root, png));

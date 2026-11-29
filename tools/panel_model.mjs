@@ -20,7 +20,7 @@ export const CODE = {
   screenFill: '#080f1e', screenStroke: '#24445a',
   title: '#9ee4aa', dim: '#8b9db3', brand: '#5f9aa6',
   laneName: '#648da6', laneLoaded: '#dceBf2'.toLowerCase(), laneTime: '#648da6', barBg: '#14233a', barFill: '#2a6e82', playhead: '#9ee4aa',
-  trTime: '#9ee4aa', trInfo: '#8b9db3', scopeLine: '#49c5a8',
+  trTime: '#9ee4aa', trInfo: '#8b9db3', scopeLine: '#49c5a8', linkedShade: 'rgba(5,10,20,0.69)',
 };
 
 // Real footprints of Rack's stock components (mm). svg: ComponentLibrary files the preview draws (bg first).
@@ -84,7 +84,7 @@ export const labels = [
   ...FX.map(([t, col], f) => ({ x: fxJackX(f) + L.FX_BTN_DX / 2, y: 12.5, t, px: 9, col })),
   ...[['LEN', L.LEN_X], ['CV', L.LEN_CV_X], ['LVL', L.LVL_X], ['CV', L.LVL_CV_X], ['MIX', L.MIX_X], ['CV', L.MIX_CV_X], ['MUTE', L.MUTE_X], ['CV', L.MUTE_CV_X], ['L', L.OUTL_X], ['R', L.OUTR_X]]
     .map(([t, x]) => ({ x, y: 12.5, t, px: 9, col: CODE.dim })),
-  ...Array.from({ length: NUM_LANES }, (_, i) => ({ x: 4, y: laneY(i), t: String(i + 1), px: 11, col: CODE.dim })),
+  ...Array.from({ length: NUM_LANES }, (_, i) => ({ x: 4, y: laneY(i), t: String(i + 1), px: 11, col: CODE.dim, lane: i })),
   ...[['CLOCK', L.CLOCK_X], ['BPM', L.BPM_X], ['OFFS', L.OFFSET_X], ['SYNC', L.SYNC_X],
       ['PLAY', (L.PLAY_BTN_X + L.PLAY_IN_X) / 2], ['RESET', (L.RESET_BTN_X + L.RESET_IN_X) / 2],
       ['SEEK', L.SEEK_CV_X], ['TRIG', L.SEEK_TRIG_X], ['POS', L.POS_X]].map(([t, x]) => ({ x, y: L.TR_LABEL_Y, t, px: 8, col: CODE.dim })),

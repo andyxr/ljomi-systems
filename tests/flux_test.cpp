@@ -2,6 +2,7 @@
 #define _USE_MATH_DEFINES
 #include <cmath>
 #include "FluxEngine.hpp"
+#include "Chain.hpp"
 #include "WavLoad.hpp"
 #include "dr_wav.h"
 #include <cstdio>
@@ -237,6 +238,136 @@ int main() {
 		float step = maxStep(out, 0, out.size() / 2);
 		std::printf("  max step %.4f\n", step);
 		CHECK(step < CLICK, "click on seek (step %.4f)", step);
+	}
+
+	// 8. Chained units, simulated like Rack's expander messages (one frame late per hop). Unit 2 follows the
+	// leader sample-exactly; unit 3 lags a sample only on events and is exact once its crossfade ends. The loop
+	// point is the longest stem in the whole chain, a press on a follower drives the leader, and a unit that
+	// loses its leader stops.
+	{
+		std::printf("[chain] three units\n");
+		const int U = 3;
+		Sample shortS = sine, longS = sine;
+		shortS.frames = (int64_t) (2.5 * SR);
+		longS.frames = (int64_t) (3.0 * SR);
+		const Sample* stems[U] = {&shortS, &shortS, &longS};
+		Lane lanes[U];
+		Transport tr[U];
+		ChainDown down[U]; // down[u]: what unit u received from its left
+		ChainUp up[U];     // up[u]: what unit u received from its right
+		for (int u = 0; u < U; u++) {
+			tr[u].lanes = &lanes[u];
+			tr[u].numLanes = 1;
+		}
+		const Grid g = G();
+		const float dxf = 1.f / (0.008f * SR), ramp = 1.f / (0.005f * SR);
+		auto at = [](double s) { return (int64_t) (s * SR); };
+		const int64_t n = at(7.0), detach = at(5.0);
+		std::vector<float> out[U];
+		for (int u = 0; u < U; u++)
+			out[u].assign(n, 0.f);
+		std::vector<double> leaderT(n);
+		std::vector<int64_t> events; // leader frames whose end changed the transport
+		for (int64_t f = 0; f < n; f++) {
+			ChainDown nd[U];
+			ChainUp nu[U];
+			for (int u = 0; u < U; u++) {
+				bool linked = u > 0 && down[u].frame == f - 1 && down[u].unit + 1 < MAX_UNITS && !(u == 2 && f >= detach);
+				const ChainUp* fr = u + 1 < U && up[u].frame == f - 1 && up[u].following ? &up[u] : nullptr;
+				double tail = std::max(stems[u]->duration(), fr ? fr->chainMax : 0.0);
+				double chainMax = linked ? down[u].chainMax : tail;
+				if (linked)
+					tr[u].follow(down[u]);
+				else
+					tr[u].unfollow();
+				bool play = (u == 0 && f == at(0.1)) || (u == 1 && f == at(6.0));
+				bool seek = u == 2 && f == at(2.0); // pressed on unit 3, passed up two hops
+				float seekFrac = 0.25f;
+				if (fr) {
+					play = play || fr->play;
+					if (fr->seek && !seek) {
+						seek = true;
+						seekFrac = fr->seekFrac;
+					}
+				}
+				if (u == 1 && (f == at(1.0) || f == at(1.5)))
+					lanes[1].setGate(FX_ROLL, f == at(1.0), tr[1].t, g, 0.5);
+				tr[u].rampGain(ramp);
+				float l, r;
+				lanes[u].render(stems[u], tr[u].t, g, dxf, l, r, 1.f);
+				out[u][f] = l * tr[u].runGain;
+				if (u == 0)
+					leaderT[f] = tr[0].t;
+				uint32_t seq0 = tr[u].seekSeq;
+				bool playing0 = tr[u].playing;
+				tr[u].advance(SR, chainMax, true);
+				if (!linked)
+					tr[u].control(play, false, seek, seekFrac, chainMax);
+				if (u == 0 && (tr[0].seekSeq != seq0 || tr[0].playing != playing0))
+					events.push_back(f);
+				if (u + 1 < U) {
+					ChainDown& m = nd[u + 1];
+					m.frame = f;
+					m.unit = linked ? down[u].unit + 1 : 0;
+					m.t = tr[u].t;
+					m.seekSeq = tr[u].seekSeq;
+					m.playing = tr[u].playing;
+					m.speed = tr[u].speed;
+					m.beatLen = g.beatLen;
+					m.offset = g.offset;
+					m.chainMax = chainMax;
+				}
+				if (u > 0) {
+					ChainUp& m = nu[u - 1];
+					m.frame = f;
+					m.following = linked;
+					m.chainMax = tail;
+					m.play = linked && play;
+					m.seek = linked && seek;
+					m.seekFrac = seekFrac;
+				}
+			}
+			for (int u = 0; u < U; u++) {
+				down[u] = nd[u];
+				up[u] = nu[u];
+			}
+		}
+		auto nearEvent = [&](int64_t f) {
+			for (int64_t e : events)
+				if (f > e && f <= e + at(0.01))
+					return true;
+			return false;
+		};
+		float d2 = 0.f, d3 = 0.f, tailAfterDetach = 0.f, leaderAfterStop = 0.f;
+		double tMax = 0.0;
+		int64_t compared3 = 0;
+		for (int64_t f = 0; f < n; f++) {
+			tMax = std::max(tMax, leaderT[f]);
+			if (f < at(1.0) || f > at(1.509))
+				d2 = std::max(d2, std::fabs(out[1][f] - out[0][f]));
+			if (f < detach && leaderT[f] < 2.49 && !nearEvent(f)) {
+				d3 = std::max(d3, std::fabs(out[2][f] - out[0][f]));
+				compared3++;
+			}
+			if (f > detach + at(0.01))
+				tailAfterDetach = std::max(tailAfterDetach, std::fabs(out[2][f]));
+			if (f > at(6.02))
+				leaderAfterStop = std::max(leaderAfterStop, std::fabs(out[0][f]));
+		}
+		float step = 0.f;
+		for (int u = 0; u < U; u++)
+			for (int64_t f = 1; f < n; f++)
+				step = std::max(step, std::fabs(out[u][f] - out[u][f - 1]));
+		double seekLanded = leaderT[at(2.0) + 10];
+		std::printf("  unit 2 vs leader %.6f, unit 3 vs leader %.6f (%lld frames), max t %.4f, seek -> %.4f, max step %.4f, %d events\n",
+			d2, d3, (long long) compared3, tMax, seekLanded, step, (int) events.size());
+		CHECK(d2 == 0.f, "unit 2 is not sample-exact with the leader (diff %.6f)", d2);
+		CHECK(d3 == 0.f && compared3 > at(2.0), "unit 3 does not match the leader away from events (diff %.6f)", d3);
+		CHECK(tMax > 2.9 && tMax < 3.0 + 2 / SR, "loop point is not the chain's longest stem (max t %.4f)", tMax);
+		CHECK(std::fabs(seekLanded - (0.75 + 8 / SR)) < 0.001, "seek from unit 3 did not reach the leader (t %.4f)", seekLanded);
+		CHECK(tailAfterDetach == 0.f && !tr[2].playing, "detached unit kept playing");
+		CHECK(leaderAfterStop == 0.f && !tr[0].playing, "play press on unit 2 did not stop the chain");
+		CHECK(step < CLICK, "click in chain (step %.4f)", step);
 	}
 
 	// 6. WAV decode round trip.
