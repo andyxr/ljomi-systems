@@ -10,3 +10,7 @@ g++ -std=c++17 -O2 -Wall -Isrc -Isrc/tracker tests/tracker/flux_test.cpp src/tra
 
 # Tracker: the generated skin header (src/tracker/TrackerSkin.hpp) builds against the Rack SDK. Same flags as the plugin.
 g++ -std=c++11 -fsyntax-only -Wall -Wextra -Wno-unused-parameter -Wsuggest-override -D_USE_MATH_DEFINES -Isrc -Idep/Rack-SDK/include -Idep/Rack-SDK/dep/include tests/tracker/skin_compile.cpp
+
+# Component library: gen_skin's C++ for the plugin's own controls (every control type) builds against the Rack SDK.
+node tools/gen_skin.mjs --components=tests/common/components.json --out=tests/out/CustomComponents.hpp
+g++ -std=c++11 -fsyntax-only -Wall -Wextra -Wno-unused-parameter -Wsuggest-override -D_USE_MATH_DEFINES -Isrc -Itests/out -Idep/Rack-SDK/include -Idep/Rack-SDK/dep/include tests/common/components_compile.cpp
