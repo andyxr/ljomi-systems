@@ -1,0 +1,1769 @@
+{
+  "specVersion": 1,
+  "module": {
+    "slug": "Tracker",
+    "name": "Tracker",
+    "description": "Six-lane stem player with Flux-mode DJ effects",
+    "tags": [
+      "Sampler",
+      "Effect"
+    ],
+    "hp": 42
+  },
+  "artwork": {
+    "src": "../../res/Tracker.svg",
+    "runtimeLabels": true
+  },
+  "theme": {
+    "fonts": {
+      "display": "res/fonts/Unbounded-Light.ttf",
+      "text": "res/fonts/HankenGrotesk-Medium.ttf"
+    },
+    "colors": {
+      "accent": "#9ee4aa",
+      "dim": "#8b9db3",
+      "byline": "#5f9aa6",
+      "screenFill": "#080f1e",
+      "screenEdge": "#24445a",
+      "roll": "#34d2ff",
+      "rev": "#ff52d9",
+      "stop": "#ff9a2e",
+      "stut": "#f5e14a"
+    }
+  },
+  "interface": {
+    "params": [
+      {
+        "id": "FX",
+        "count": 24,
+        "names": [
+          "Lane 1 roll",
+          "Lane 1 reverse",
+          "Lane 1 tape stop",
+          "Lane 1 stutter",
+          "Lane 2 roll",
+          "Lane 2 reverse",
+          "Lane 2 tape stop",
+          "Lane 2 stutter",
+          "Lane 3 roll",
+          "Lane 3 reverse",
+          "Lane 3 tape stop",
+          "Lane 3 stutter",
+          "Lane 4 roll",
+          "Lane 4 reverse",
+          "Lane 4 tape stop",
+          "Lane 4 stutter",
+          "Lane 5 roll",
+          "Lane 5 reverse",
+          "Lane 5 tape stop",
+          "Lane 5 stutter",
+          "Lane 6 roll",
+          "Lane 6 reverse",
+          "Lane 6 tape stop",
+          "Lane 6 stutter"
+        ],
+        "config": {
+          "type": "button"
+        }
+      },
+      {
+        "id": "LEN",
+        "count": 6,
+        "name": "Lane {n} length",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 7,
+          "default": 4,
+          "labels": [
+            "1/64",
+            "1/32",
+            "1/16",
+            "1/8",
+            "1/4",
+            "1/2",
+            "1 bar",
+            "2 bars"
+          ]
+        }
+      },
+      {
+        "id": "LEVEL",
+        "count": 6,
+        "name": "Lane {n} level",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "unit": "%",
+          "displayMultiplier": 100
+        }
+      },
+      {
+        "id": "MUTE",
+        "count": 6,
+        "name": "Lane {n} mute",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Unmuted",
+            "Muted"
+          ]
+        }
+      },
+      {
+        "id": "PLAY",
+        "name": "Play",
+        "config": {
+          "type": "button"
+        }
+      },
+      {
+        "id": "RESET",
+        "name": "Reset",
+        "config": {
+          "type": "button"
+        }
+      },
+      {
+        "id": "BPM",
+        "name": "Tempo",
+        "config": {
+          "type": "param",
+          "min": 40,
+          "max": 240,
+          "default": 120,
+          "unit": " BPM"
+        }
+      },
+      {
+        "id": "OFFSET",
+        "name": "Grid offset",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 2,
+          "default": 0,
+          "unit": " ms",
+          "displayMultiplier": 1000
+        }
+      },
+      {
+        "id": "SYNC",
+        "name": "Sync",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Clock sets the effect grid",
+            "Clock varispeeds the stems"
+          ]
+        }
+      },
+      {
+        "id": "MIX",
+        "count": 6,
+        "name": "Lane {n} mix",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "unit": "%",
+          "displayMultiplier": 100
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "id": "FX",
+        "count": 24,
+        "names": [
+          "Lane 1 roll gate",
+          "Lane 1 reverse gate",
+          "Lane 1 tape stop gate",
+          "Lane 1 stutter gate",
+          "Lane 2 roll gate",
+          "Lane 2 reverse gate",
+          "Lane 2 tape stop gate",
+          "Lane 2 stutter gate",
+          "Lane 3 roll gate",
+          "Lane 3 reverse gate",
+          "Lane 3 tape stop gate",
+          "Lane 3 stutter gate",
+          "Lane 4 roll gate",
+          "Lane 4 reverse gate",
+          "Lane 4 tape stop gate",
+          "Lane 4 stutter gate",
+          "Lane 5 roll gate",
+          "Lane 5 reverse gate",
+          "Lane 5 tape stop gate",
+          "Lane 5 stutter gate",
+          "Lane 6 roll gate",
+          "Lane 6 reverse gate",
+          "Lane 6 tape stop gate",
+          "Lane 6 stutter gate"
+        ]
+      },
+      {
+        "id": "CLOCK",
+        "name": "Clock"
+      },
+      {
+        "id": "PLAY",
+        "name": "Play trigger"
+      },
+      {
+        "id": "RESET",
+        "name": "Reset trigger"
+      },
+      {
+        "id": "SEEK",
+        "name": "Seek CV"
+      },
+      {
+        "id": "SEEK_TRIG",
+        "name": "Seek trigger"
+      },
+      {
+        "id": "LEN",
+        "count": 6,
+        "name": "Lane {n} length CV"
+      },
+      {
+        "id": "LEVEL",
+        "count": 6,
+        "name": "Lane {n} level CV"
+      },
+      {
+        "id": "MUTE",
+        "count": 6,
+        "name": "Lane {n} mute gate"
+      },
+      {
+        "id": "MIX",
+        "count": 6,
+        "name": "Lane {n} mix CV"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "L",
+        "count": 6,
+        "name": "Lane {n} left"
+      },
+      {
+        "id": "R",
+        "count": 6,
+        "name": "Lane {n} right"
+      },
+      {
+        "id": "POS",
+        "name": "Position"
+      }
+    ],
+    "lights": [
+      {
+        "id": "FX",
+        "count": 24
+      },
+      {
+        "id": "MUTE",
+        "count": 6
+      },
+      {
+        "id": "PLAY"
+      },
+      {
+        "id": "SYNC"
+      }
+    ],
+    "published": {
+      "version": "2.1.0",
+      "params": 10,
+      "inputs": 10,
+      "outputs": 3,
+      "lights": 4
+    }
+  },
+  "widgets": [
+    {
+      "type": "display",
+      "widget": "LaneDisplay",
+      "id": "LANE",
+      "index": 0,
+      "x": 8,
+      "y": 16.5,
+      "w": 32,
+      "h": 11,
+      "interactive": true
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 0,
+      "x": 48,
+      "y": 22
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 0,
+      "light": {
+        "id": "FX",
+        "index": 0,
+        "size": "medium",
+        "color": "@roll"
+      },
+      "x": 55.5,
+      "y": 22
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 1,
+      "x": 63,
+      "y": 22
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 1,
+      "light": {
+        "id": "FX",
+        "index": 1,
+        "size": "medium",
+        "color": "@rev"
+      },
+      "x": 70.5,
+      "y": 22
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 2,
+      "x": 78,
+      "y": 22
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 2,
+      "light": {
+        "id": "FX",
+        "index": 2,
+        "size": "medium",
+        "color": "@stop"
+      },
+      "x": 85.5,
+      "y": 22
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 3,
+      "x": 93,
+      "y": 22
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 3,
+      "light": {
+        "id": "FX",
+        "index": 3,
+        "size": "medium",
+        "color": "@stut"
+      },
+      "x": 100.5,
+      "y": 22
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEN",
+      "index": 0,
+      "x": 110,
+      "y": 22
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEN",
+      "index": 0,
+      "x": 119.5,
+      "y": 22
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEVEL",
+      "index": 0,
+      "x": 130,
+      "y": 22
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEVEL",
+      "index": 0,
+      "x": 139.5,
+      "y": 22
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "MIX",
+      "index": 0,
+      "x": 150,
+      "y": 22
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MIX",
+      "index": 0,
+      "x": 159.5,
+      "y": 22
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightLatch",
+      "id": "MUTE",
+      "index": 0,
+      "light": {
+        "id": "MUTE",
+        "index": 0,
+        "size": "medium",
+        "color": "red"
+      },
+      "x": 169.5,
+      "y": 22
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MUTE",
+      "index": 0,
+      "x": 179,
+      "y": 22
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "L",
+      "index": 0,
+      "x": 191,
+      "y": 22
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "R",
+      "index": 0,
+      "x": 203,
+      "y": 22
+    },
+    {
+      "type": "display",
+      "widget": "LaneDisplay",
+      "id": "LANE",
+      "index": 1,
+      "x": 8,
+      "y": 31.5,
+      "w": 32,
+      "h": 11,
+      "interactive": true
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 4,
+      "x": 48,
+      "y": 37
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 4,
+      "light": {
+        "id": "FX",
+        "index": 4,
+        "size": "medium",
+        "color": "@roll"
+      },
+      "x": 55.5,
+      "y": 37
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 5,
+      "x": 63,
+      "y": 37
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 5,
+      "light": {
+        "id": "FX",
+        "index": 5,
+        "size": "medium",
+        "color": "@rev"
+      },
+      "x": 70.5,
+      "y": 37
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 6,
+      "x": 78,
+      "y": 37
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 6,
+      "light": {
+        "id": "FX",
+        "index": 6,
+        "size": "medium",
+        "color": "@stop"
+      },
+      "x": 85.5,
+      "y": 37
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 7,
+      "x": 93,
+      "y": 37
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 7,
+      "light": {
+        "id": "FX",
+        "index": 7,
+        "size": "medium",
+        "color": "@stut"
+      },
+      "x": 100.5,
+      "y": 37
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEN",
+      "index": 1,
+      "x": 110,
+      "y": 37
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEN",
+      "index": 1,
+      "x": 119.5,
+      "y": 37
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEVEL",
+      "index": 1,
+      "x": 130,
+      "y": 37
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEVEL",
+      "index": 1,
+      "x": 139.5,
+      "y": 37
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "MIX",
+      "index": 1,
+      "x": 150,
+      "y": 37
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MIX",
+      "index": 1,
+      "x": 159.5,
+      "y": 37
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightLatch",
+      "id": "MUTE",
+      "index": 1,
+      "light": {
+        "id": "MUTE",
+        "index": 1,
+        "size": "medium",
+        "color": "red"
+      },
+      "x": 169.5,
+      "y": 37
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MUTE",
+      "index": 1,
+      "x": 179,
+      "y": 37
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "L",
+      "index": 1,
+      "x": 191,
+      "y": 37
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "R",
+      "index": 1,
+      "x": 203,
+      "y": 37
+    },
+    {
+      "type": "display",
+      "widget": "LaneDisplay",
+      "id": "LANE",
+      "index": 2,
+      "x": 8,
+      "y": 46.5,
+      "w": 32,
+      "h": 11,
+      "interactive": true
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 8,
+      "x": 48,
+      "y": 52
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 8,
+      "light": {
+        "id": "FX",
+        "index": 8,
+        "size": "medium",
+        "color": "@roll"
+      },
+      "x": 55.5,
+      "y": 52
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 9,
+      "x": 63,
+      "y": 52
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 9,
+      "light": {
+        "id": "FX",
+        "index": 9,
+        "size": "medium",
+        "color": "@rev"
+      },
+      "x": 70.5,
+      "y": 52
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 10,
+      "x": 78,
+      "y": 52
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 10,
+      "light": {
+        "id": "FX",
+        "index": 10,
+        "size": "medium",
+        "color": "@stop"
+      },
+      "x": 85.5,
+      "y": 52
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 11,
+      "x": 93,
+      "y": 52
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 11,
+      "light": {
+        "id": "FX",
+        "index": 11,
+        "size": "medium",
+        "color": "@stut"
+      },
+      "x": 100.5,
+      "y": 52
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEN",
+      "index": 2,
+      "x": 110,
+      "y": 52
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEN",
+      "index": 2,
+      "x": 119.5,
+      "y": 52
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEVEL",
+      "index": 2,
+      "x": 130,
+      "y": 52
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEVEL",
+      "index": 2,
+      "x": 139.5,
+      "y": 52
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "MIX",
+      "index": 2,
+      "x": 150,
+      "y": 52
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MIX",
+      "index": 2,
+      "x": 159.5,
+      "y": 52
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightLatch",
+      "id": "MUTE",
+      "index": 2,
+      "light": {
+        "id": "MUTE",
+        "index": 2,
+        "size": "medium",
+        "color": "red"
+      },
+      "x": 169.5,
+      "y": 52
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MUTE",
+      "index": 2,
+      "x": 179,
+      "y": 52
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "L",
+      "index": 2,
+      "x": 191,
+      "y": 52
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "R",
+      "index": 2,
+      "x": 203,
+      "y": 52
+    },
+    {
+      "type": "display",
+      "widget": "LaneDisplay",
+      "id": "LANE",
+      "index": 3,
+      "x": 8,
+      "y": 61.5,
+      "w": 32,
+      "h": 11,
+      "interactive": true
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 12,
+      "x": 48,
+      "y": 67
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 12,
+      "light": {
+        "id": "FX",
+        "index": 12,
+        "size": "medium",
+        "color": "@roll"
+      },
+      "x": 55.5,
+      "y": 67
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 13,
+      "x": 63,
+      "y": 67
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 13,
+      "light": {
+        "id": "FX",
+        "index": 13,
+        "size": "medium",
+        "color": "@rev"
+      },
+      "x": 70.5,
+      "y": 67
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 14,
+      "x": 78,
+      "y": 67
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 14,
+      "light": {
+        "id": "FX",
+        "index": 14,
+        "size": "medium",
+        "color": "@stop"
+      },
+      "x": 85.5,
+      "y": 67
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 15,
+      "x": 93,
+      "y": 67
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 15,
+      "light": {
+        "id": "FX",
+        "index": 15,
+        "size": "medium",
+        "color": "@stut"
+      },
+      "x": 100.5,
+      "y": 67
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEN",
+      "index": 3,
+      "x": 110,
+      "y": 67
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEN",
+      "index": 3,
+      "x": 119.5,
+      "y": 67
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEVEL",
+      "index": 3,
+      "x": 130,
+      "y": 67
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEVEL",
+      "index": 3,
+      "x": 139.5,
+      "y": 67
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "MIX",
+      "index": 3,
+      "x": 150,
+      "y": 67
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MIX",
+      "index": 3,
+      "x": 159.5,
+      "y": 67
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightLatch",
+      "id": "MUTE",
+      "index": 3,
+      "light": {
+        "id": "MUTE",
+        "index": 3,
+        "size": "medium",
+        "color": "red"
+      },
+      "x": 169.5,
+      "y": 67
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MUTE",
+      "index": 3,
+      "x": 179,
+      "y": 67
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "L",
+      "index": 3,
+      "x": 191,
+      "y": 67
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "R",
+      "index": 3,
+      "x": 203,
+      "y": 67
+    },
+    {
+      "type": "display",
+      "widget": "LaneDisplay",
+      "id": "LANE",
+      "index": 4,
+      "x": 8,
+      "y": 76.5,
+      "w": 32,
+      "h": 11,
+      "interactive": true
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 16,
+      "x": 48,
+      "y": 82
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 16,
+      "light": {
+        "id": "FX",
+        "index": 16,
+        "size": "medium",
+        "color": "@roll"
+      },
+      "x": 55.5,
+      "y": 82
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 17,
+      "x": 63,
+      "y": 82
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 17,
+      "light": {
+        "id": "FX",
+        "index": 17,
+        "size": "medium",
+        "color": "@rev"
+      },
+      "x": 70.5,
+      "y": 82
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 18,
+      "x": 78,
+      "y": 82
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 18,
+      "light": {
+        "id": "FX",
+        "index": 18,
+        "size": "medium",
+        "color": "@stop"
+      },
+      "x": 85.5,
+      "y": 82
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 19,
+      "x": 93,
+      "y": 82
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 19,
+      "light": {
+        "id": "FX",
+        "index": 19,
+        "size": "medium",
+        "color": "@stut"
+      },
+      "x": 100.5,
+      "y": 82
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEN",
+      "index": 4,
+      "x": 110,
+      "y": 82
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEN",
+      "index": 4,
+      "x": 119.5,
+      "y": 82
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEVEL",
+      "index": 4,
+      "x": 130,
+      "y": 82
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEVEL",
+      "index": 4,
+      "x": 139.5,
+      "y": 82
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "MIX",
+      "index": 4,
+      "x": 150,
+      "y": 82
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MIX",
+      "index": 4,
+      "x": 159.5,
+      "y": 82
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightLatch",
+      "id": "MUTE",
+      "index": 4,
+      "light": {
+        "id": "MUTE",
+        "index": 4,
+        "size": "medium",
+        "color": "red"
+      },
+      "x": 169.5,
+      "y": 82
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MUTE",
+      "index": 4,
+      "x": 179,
+      "y": 82
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "L",
+      "index": 4,
+      "x": 191,
+      "y": 82
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "R",
+      "index": 4,
+      "x": 203,
+      "y": 82
+    },
+    {
+      "type": "display",
+      "widget": "LaneDisplay",
+      "id": "LANE",
+      "index": 5,
+      "x": 8,
+      "y": 91.5,
+      "w": 32,
+      "h": 11,
+      "interactive": true
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 20,
+      "x": 48,
+      "y": 97
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 20,
+      "light": {
+        "id": "FX",
+        "index": 20,
+        "size": "medium",
+        "color": "@roll"
+      },
+      "x": 55.5,
+      "y": 97
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 21,
+      "x": 63,
+      "y": 97
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 21,
+      "light": {
+        "id": "FX",
+        "index": 21,
+        "size": "medium",
+        "color": "@rev"
+      },
+      "x": 70.5,
+      "y": 97
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 22,
+      "x": 78,
+      "y": 97
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 22,
+      "light": {
+        "id": "FX",
+        "index": 22,
+        "size": "medium",
+        "color": "@stop"
+      },
+      "x": 85.5,
+      "y": 97
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "FX",
+      "index": 23,
+      "x": 93,
+      "y": 97
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "FX",
+      "index": 23,
+      "light": {
+        "id": "FX",
+        "index": 23,
+        "size": "medium",
+        "color": "@stut"
+      },
+      "x": 100.5,
+      "y": 97
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEN",
+      "index": 5,
+      "x": 110,
+      "y": 97
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEN",
+      "index": 5,
+      "x": 119.5,
+      "y": 97
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "LEVEL",
+      "index": 5,
+      "x": 130,
+      "y": 97
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "LEVEL",
+      "index": 5,
+      "x": 139.5,
+      "y": 97
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "MIX",
+      "index": 5,
+      "x": 150,
+      "y": 97
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MIX",
+      "index": 5,
+      "x": 159.5,
+      "y": 97
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightLatch",
+      "id": "MUTE",
+      "index": 5,
+      "light": {
+        "id": "MUTE",
+        "index": 5,
+        "size": "medium",
+        "color": "red"
+      },
+      "x": 169.5,
+      "y": 97
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "MUTE",
+      "index": 5,
+      "x": 179,
+      "y": 97
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "L",
+      "index": 5,
+      "x": 191,
+      "y": 97
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "R",
+      "index": 5,
+      "x": 203,
+      "y": 97
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "CLOCK",
+      "x": 10,
+      "y": 120
+    },
+    {
+      "type": "param",
+      "widget": "RoundSmallBlackKnob",
+      "id": "BPM",
+      "x": 22,
+      "y": 120
+    },
+    {
+      "type": "param",
+      "widget": "Trimpot",
+      "id": "OFFSET",
+      "x": 33,
+      "y": 120
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightLatch",
+      "id": "SYNC",
+      "light": {
+        "id": "SYNC",
+        "size": "medium",
+        "color": "yellow"
+      },
+      "x": 43,
+      "y": 120
+    },
+    {
+      "type": "param",
+      "widget": "VCVLightButton",
+      "id": "PLAY",
+      "light": {
+        "id": "PLAY",
+        "size": "medium",
+        "color": "green"
+      },
+      "x": 56,
+      "y": 120
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "PLAY",
+      "x": 65,
+      "y": 120
+    },
+    {
+      "type": "param",
+      "widget": "VCVButton",
+      "id": "RESET",
+      "x": 78,
+      "y": 120
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "RESET",
+      "x": 87,
+      "y": 120
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "SEEK",
+      "x": 100,
+      "y": 120
+    },
+    {
+      "type": "input",
+      "widget": "PJ301MPort",
+      "id": "SEEK_TRIG",
+      "x": 110,
+      "y": 120
+    },
+    {
+      "type": "output",
+      "widget": "DarkPJ301MPort",
+      "id": "POS",
+      "x": 122,
+      "y": 120
+    },
+    {
+      "type": "display",
+      "widget": "TransportDisplay",
+      "id": "TRANSPORT",
+      "x": 131,
+      "y": 108,
+      "w": 78,
+      "h": 14
+    }
+  ],
+  "labels": [
+    {
+      "text": "LJOMI TRACKER",
+      "x": 5,
+      "y": 7.5,
+      "size": 4.403,
+      "font": "display",
+      "color": "@accent",
+      "align": "left"
+    },
+    {
+      "text": "flux stem player",
+      "x": 50,
+      "y": 7.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim",
+      "align": "left"
+    },
+    {
+      "text": "LJOMI SYSTEMS",
+      "x": 5,
+      "y": 13.6,
+      "size": 2.371,
+      "font": "text",
+      "color": "@byline",
+      "align": "left",
+      "letterSpacing": 0.508
+    },
+    {
+      "text": "ROLL",
+      "x": 51.75,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@roll"
+    },
+    {
+      "text": "REV",
+      "x": 66.75,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@rev"
+    },
+    {
+      "text": "STOP",
+      "x": 81.75,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@stop"
+    },
+    {
+      "text": "STUT",
+      "x": 96.75,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@stut"
+    },
+    {
+      "text": "LEN",
+      "x": 110,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "CV",
+      "x": 119.5,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "LVL",
+      "x": 130,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "CV",
+      "x": 139.5,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "MIX",
+      "x": 150,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "CV",
+      "x": 159.5,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "MUTE",
+      "x": 169.5,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "CV",
+      "x": 179,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "L",
+      "x": 191,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "R",
+      "x": 203,
+      "y": 12.5,
+      "size": 3.048,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "1",
+      "x": 4,
+      "y": 22,
+      "size": 3.725,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "2",
+      "x": 4,
+      "y": 37,
+      "size": 3.725,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "3",
+      "x": 4,
+      "y": 52,
+      "size": 3.725,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "4",
+      "x": 4,
+      "y": 67,
+      "size": 3.725,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "5",
+      "x": 4,
+      "y": 82,
+      "size": 3.725,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "6",
+      "x": 4,
+      "y": 97,
+      "size": 3.725,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "CLOCK",
+      "x": 10,
+      "y": 111,
+      "size": 2.709,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "BPM",
+      "x": 22,
+      "y": 111,
+      "size": 2.709,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "OFFS",
+      "x": 33,
+      "y": 111,
+      "size": 2.709,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "SYNC",
+      "x": 43,
+      "y": 111,
+      "size": 2.709,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "PLAY",
+      "x": 60.5,
+      "y": 111,
+      "size": 2.709,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "RESET",
+      "x": 82.5,
+      "y": 111,
+      "size": 2.709,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "SEEK",
+      "x": 100,
+      "y": 111,
+      "size": 2.709,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "TRIG",
+      "x": 110,
+      "y": 111,
+      "size": 2.709,
+      "font": "text",
+      "color": "@dim"
+    },
+    {
+      "text": "POS",
+      "x": 122,
+      "y": 111,
+      "size": 2.709,
+      "font": "text",
+      "color": "@dim"
+    }
+  ],
+  "editor": {
+    "grid": 0.5,
+    "snap": true
+  }
+}

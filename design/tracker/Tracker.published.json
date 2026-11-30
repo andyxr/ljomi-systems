@@ -1,0 +1,7 @@
+{
+  "version": "2.1.0",
+  "params": [["FX", 24], ["LEN", 6], ["LEVEL", 6], ["MUTE", 6], ["PLAY", 1], ["RESET", 1], ["BPM", 1], ["OFFSET", 1], ["SYNC", 1], ["MIX", 6]],
+  "inputs": [["FX", 24], ["CLOCK", 1], ["PLAY", 1], ["RESET", 1], ["SEEK", 1], ["SEEK_TRIG", 1], ["LEN", 6], ["LEVEL", 6], ["MUTE", 6], ["MIX", 6]],
+  "outputs": [["L", 6], ["R", 6], ["POS", 1]],
+  "lights": [["FX", 24], ["MUTE", 6], ["PLAY", 1], ["SYNC", 1]]
+}

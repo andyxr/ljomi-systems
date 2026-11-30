@@ -2,6 +2,7 @@
 #include "FluxEngine.hpp"
 #include "Chain.hpp"
 #include "Layout.hpp"
+#include "TrackerSkin.hpp"
 #include "WavLoad.hpp"
 #include "common/Brand.hpp"
 #include <osdialog.h>
@@ -508,6 +509,9 @@ struct Tracker : Module {
 		}
 	}
 };
+
+// The skin file (design/tracker/Tracker.skin.json) must describe exactly the interface this module ships.
+static_assert(TrackerSkin::SameInterface<Tracker>::ok, "");
 
 // ---------------------------------------------------------------- UI
 
