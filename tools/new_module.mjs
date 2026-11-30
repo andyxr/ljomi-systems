@@ -3,7 +3,7 @@
 //   node tools/new_module.mjs <Slug> [--name="Display Name"] [--hp=10] [--desc="One line"] [--tags=Tag1,Tag2] [--dry-run]
 // Creates design/<slug>/<Slug>.skin.json (the panel: interface, placement, theme, labels), generates
 // src/<slug>/<Slug>Skin.hpp from it (tools/gen_skin.mjs), and writes src/<slug>/<Slug>.cpp using that header, plus
-// res/<Slug>.svg (copied from tools/templates/panel-<hp>hp.svg when there is one, else a plain panel) and
+// res/<Slug>.svg (copied from tools/templates/<hp>hp.svg when there is one, else a plain panel) and
 // docs/<Slug>.md. Registers the model in src/plugin.hpp and src/plugin.cpp and appends it to
 // plugin.json. Then: sh build.sh devinstall, and the (empty) module is in Rack.
 //
@@ -117,9 +117,9 @@ struct ${slug}Widget : ModuleWidget {
 Model* model${slug} = createModel<${slug}, ${slug}Widget>("${slug}");
 `;
 
-// ---- panel: tools/templates/panel-<hp>hp.svg if there is one, else a plain panel in the house colours.
+// ---- panel: tools/templates/<hp>hp.svg if there is one, else a plain panel in the house colours.
 // No text either way: labels are drawn in code.
-const templateRel = 'tools/templates/panel-' + hp + 'hp.svg';
+const templateRel = 'tools/templates/' + hp + 'hp.svg';
 const templatePath = path.join(root, templateRel);
 const useTemplate = fs.existsSync(templatePath);
 
