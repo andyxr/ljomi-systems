@@ -3,6 +3,7 @@
 #include "Chain.hpp"
 #include "Layout.hpp"
 #include "WavLoad.hpp"
+#include "common/Brand.hpp"
 #include <osdialog.h>
 #include <algorithm>
 #include <atomic>
@@ -36,7 +37,7 @@ struct FxLight : GrayModuleLightWidget {
 	}
 };
 
-struct TapeJam : Module {
+struct Tracker : Module {
 	enum ParamId {
 		ENUMS(FX_PARAM, NUM_LANES * NUM_FX),
 		ENUMS(LEN_PARAM, NUM_LANES),
@@ -125,7 +126,7 @@ struct TapeJam : Module {
 	double dispRead[NUM_LANES] = {};
 	int dispFx[NUM_LANES] = {};
 
-	TapeJam() {
+	Tracker() {
 		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 		for (int i = 0; i < NUM_LANES; i++) {
 			for (int f = 0; f < NUM_FX; f++) {
@@ -208,7 +209,7 @@ struct TapeJam : Module {
 		oname(POS_OUTPUT, "Position (0-10 V across the longest stem, of all units when chained)");
 	}
 
-	~TapeJam() {
+	~Tracker() {
 		for (int i = 0; i < NUM_LANES; i++) {
 			if (loaders[i].joinable())
 				loaders[i].join();
@@ -289,8 +290,8 @@ struct TapeJam : Module {
 		// Chain: a Tracker touching our left side leads us, unless it is already the last unit a chain allows.
 		Module* leftM = leftExpander.module;
 		Module* rightM = rightExpander.module;
-		const bool leftIsTracker = leftM && leftM->model == modelTapeJam;
-		const bool rightIsTracker = rightM && rightM->model == modelTapeJam;
+		const bool leftIsTracker = leftM && leftM->model == modelTracker;
+		const bool rightIsTracker = rightM && rightM->model == modelTracker;
 		const ChainDown* in = nullptr;
 		if (leftIsTracker) {
 			const ChainDown* m = (const ChainDown*) leftExpander.consumerMessage;
@@ -512,7 +513,7 @@ struct TapeJam : Module {
 
 static std::string lastDir;
 
-static void openLoadDialog(TapeJam* m, int lane) {
+static void openLoadDialog(Tracker* m, int lane) {
 	osdialog_filters* filters = osdialog_filters_parse("WAV:wav,WAV");
 	char* p = osdialog_file(OSDIALOG_OPEN, lastDir.empty() ? NULL : lastDir.c_str(), NULL, filters);
 	osdialog_filters_free(filters);
@@ -524,7 +525,7 @@ static void openLoadDialog(TapeJam* m, int lane) {
 	m->loadLane(lane, path);
 }
 
-static void openFolderDialog(TapeJam* m) {
+static void openFolderDialog(Tracker* m) {
 	char* p = osdialog_file(OSDIALOG_OPEN_DIR, lastDir.empty() ? NULL : lastDir.c_str(), NULL, NULL);
 	if (!p)
 		return;
@@ -549,23 +550,12 @@ static std::string fmtTime(double s) {
 	return string::f("%d:%04.1f", m, s - m * 60);
 }
 
-// Fonts match ljomi-systems.com: Unbounded Light for the title, Hanken Grotesk for everything else (both OFL,
-// static instances cut from the Google Fonts variable fonts; licences in res/fonts).
-static std::shared_ptr<window::Font> displayFont() {
-	return APP->window->loadFont(asset::plugin(pluginInstance, "res/fonts/Unbounded-Light.ttf"));
-}
-
-static std::shared_ptr<window::Font> textFont() {
-	return APP->window->loadFont(asset::plugin(pluginInstance, "res/fonts/HankenGrotesk-Medium.ttf"));
-}
-
-static float textWidth(NVGcontext* vg, const std::string& s) {
-	float b[4];
-	return nvgTextBounds(vg, 0, 0, s.c_str(), NULL, b);
-}
+using brand::displayFont;
+using brand::textFont;
+using brand::textWidth;
 
 struct LaneDisplay : Widget {
-	TapeJam* module = nullptr;
+	Tracker* module = nullptr;
 	int lane = 0;
 	// Marquee for names wider than the screen: the scroll restarts whenever the name changes.
 	std::string scrollName;
@@ -585,13 +575,7 @@ struct LaneDisplay : Widget {
 	}
 
 	void draw(const DrawArgs& args) override {
-		nvgBeginPath(args.vg);
-		nvgRoundedRect(args.vg, 0, 0, box.size.x, box.size.y, 2.f);
-		nvgFillColor(args.vg, nvgRGB(0x08, 0x0f, 0x1e));
-		nvgFill(args.vg);
-		nvgStrokeColor(args.vg, nvgRGB(0x24, 0x44, 0x5a));
-		nvgStrokeWidth(args.vg, 0.7f);
-		nvgStroke(args.vg);
+		brand::screen(args.vg, box.size);
 	}
 
 	void drawLayer(const DrawArgs& args, int layer) override {
@@ -618,10 +602,10 @@ struct LaneDisplay : Widget {
 			master = module->dispT;
 			readPos = module->dispRead[lane];
 			fx = module->dispFx[lane];
-			if (st == TapeJam::LOAD_BUSY) {
+			if (st == Tracker::LOAD_BUSY) {
 				name = "loading...";
 			}
-			else if (st == TapeJam::LOAD_ERROR) {
+			else if (st == Tracker::LOAD_ERROR) {
 				name = "load failed";
 				nameCol = nvgRGB(0xff, 0x55, 0x55);
 			}
@@ -701,16 +685,10 @@ struct LaneDisplay : Widget {
 };
 
 struct TransportDisplay : Widget {
-	TapeJam* module = nullptr;
+	Tracker* module = nullptr;
 
 	void draw(const DrawArgs& args) override {
-		nvgBeginPath(args.vg);
-		nvgRoundedRect(args.vg, 0, 0, box.size.x, box.size.y, 2.f);
-		nvgFillColor(args.vg, nvgRGB(0x08, 0x0f, 0x1e));
-		nvgFill(args.vg);
-		nvgStrokeColor(args.vg, nvgRGB(0x24, 0x44, 0x5a));
-		nvgStrokeWidth(args.vg, 0.7f);
-		nvgStroke(args.vg);
+		brand::screen(args.vg, box.size);
 	}
 
 	void drawLayer(const DrawArgs& args, int layer) override {
@@ -765,8 +743,8 @@ struct TransportDisplay : Widget {
 		nvgFill(vg);
 		if (!module)
 			return;
-		const int N = TapeJam::SCOPE_LEN;
-		const int W = (int) (0.04f * TapeJam::SCOPE_RATE); // points shown
+		const int N = Tracker::SCOPE_LEN;
+		const int W = (int) (0.04f * Tracker::SCOPE_RATE); // points shown
 		int head = module->scopeHead.load(std::memory_order_acquire);
 		if (head < 2 * W)
 			return;
@@ -795,15 +773,7 @@ struct TransportDisplay : Widget {
 
 // Panel text drawn at runtime (Rack's SVG renderer ignores <text>).
 struct PanelLabels : Widget {
-	TapeJam* module = nullptr;
-
-	void label(const DrawArgs& args, float xmm, float ymm, const char* text, float size, NVGcolor col, int align = NVG_ALIGN_CENTER) {
-		nvgFontSize(args.vg, size);
-		nvgFillColor(args.vg, col);
-		nvgTextAlign(args.vg, align | NVG_ALIGN_MIDDLE);
-		Vec p = mm2px(Vec(xmm, ymm));
-		nvgText(args.vg, p.x, p.y, text, NULL);
-	}
+	Tracker* module = nullptr;
 
 	void draw(const DrawArgs& args) override {
 		using namespace layout;
@@ -813,45 +783,43 @@ struct PanelLabels : Widget {
 		auto font = textFont();
 		if (!title || !font)
 			return;
-		NVGcolor dim = nvgRGB(0x8b, 0x9d, 0xb3);
+		NVGcolor dim = brand::dim();
 		nvgFontFaceId(args.vg, title->handle);
-		label(args, 5.f, 7.5f, module && module->dispUnit > 0 ? "LJOMI TRACKER+" : "LJOMI TRACKER", 13.f, nvgRGB(0x9e, 0xe4, 0xaa), NVG_ALIGN_LEFT);
+		brand::label(args.vg, 5.f, 7.5f, module && module->dispUnit > 0 ? "LJOMI TRACKER+" : "LJOMI TRACKER", 13.f, brand::accent(), NVG_ALIGN_LEFT);
 		nvgFontFaceId(args.vg, font->handle);
 		// Linked units add a "+" to the title; the subtitle steps right to make room.
-		label(args, module && module->dispUnit > 0 ? 51.6f : 50.f, 7.5f, "flux stem player", 9.f, dim, NVG_ALIGN_LEFT);
-		nvgTextLetterSpacing(args.vg, 1.5f);
-		label(args, 5.f, 13.6f, "LJOMI SYSTEMS", 7.f, nvgRGB(0x5f, 0x9a, 0xa6), NVG_ALIGN_LEFT);
-		nvgTextLetterSpacing(args.vg, 0.f);
+		brand::label(args.vg, module && module->dispUnit > 0 ? 51.6f : 50.f, 7.5f, "flux stem player", 9.f, dim, NVG_ALIGN_LEFT);
+		brand::byline(args.vg, 5.f, 13.6f);
 		for (int f = 0; f < NUM_FX; f++)
-			label(args, fxJackX(f) + FX_BTN_DX / 2, 12.5f, FX_SHORT[f], 9.f, fxColor(f));
-		label(args, LEN_X, 12.5f, "LEN", 9.f, dim);
-		label(args, LEN_CV_X, 12.5f, "CV", 9.f, dim);
-		label(args, LVL_X, 12.5f, "LVL", 9.f, dim);
-		label(args, LVL_CV_X, 12.5f, "CV", 9.f, dim);
-		label(args, MIX_X, 12.5f, "MIX", 9.f, dim);
-		label(args, MIX_CV_X, 12.5f, "CV", 9.f, dim);
-		label(args, MUTE_X, 12.5f, "MUTE", 9.f, dim);
-		label(args, MUTE_CV_X, 12.5f, "CV", 9.f, dim);
-		label(args, OUTL_X, 12.5f, "L", 9.f, dim);
-		label(args, OUTR_X, 12.5f, "R", 9.f, dim);
+			brand::label(args.vg, fxJackX(f) + FX_BTN_DX / 2, 12.5f, FX_SHORT[f], 9.f, fxColor(f));
+		brand::label(args.vg, LEN_X, 12.5f, "LEN", 9.f, dim);
+		brand::label(args.vg, LEN_CV_X, 12.5f, "CV", 9.f, dim);
+		brand::label(args.vg, LVL_X, 12.5f, "LVL", 9.f, dim);
+		brand::label(args.vg, LVL_CV_X, 12.5f, "CV", 9.f, dim);
+		brand::label(args.vg, MIX_X, 12.5f, "MIX", 9.f, dim);
+		brand::label(args.vg, MIX_CV_X, 12.5f, "CV", 9.f, dim);
+		brand::label(args.vg, MUTE_X, 12.5f, "MUTE", 9.f, dim);
+		brand::label(args.vg, MUTE_CV_X, 12.5f, "CV", 9.f, dim);
+		brand::label(args.vg, OUTL_X, 12.5f, "L", 9.f, dim);
+		brand::label(args.vg, OUTR_X, 12.5f, "R", 9.f, dim);
 		for (int i = 0; i < NUM_LANES; i++)
-			label(args, 4.f, laneY(i), string::f("%d", (module ? module->dispUnit : 0) * NUM_LANES + i + 1).c_str(), 11.f, dim);
+			brand::label(args.vg, 4.f, laneY(i), string::f("%d", (module ? module->dispUnit : 0) * NUM_LANES + i + 1).c_str(), 11.f, dim);
 		const float y = TR_LABEL_Y;
-		label(args, CLOCK_X, y, "CLOCK", 8.f, dim);
-		label(args, BPM_X, y, "BPM", 8.f, dim);
-		label(args, OFFSET_X, y, "OFFS", 8.f, dim);
-		label(args, SYNC_X, y, "SYNC", 8.f, dim);
-		label(args, (PLAY_BTN_X + PLAY_IN_X) / 2, y, "PLAY", 8.f, dim);
-		label(args, (RESET_BTN_X + RESET_IN_X) / 2, y, "RESET", 8.f, dim);
-		label(args, SEEK_CV_X, y, "SEEK", 8.f, dim);
-		label(args, SEEK_TRIG_X, y, "TRIG", 8.f, dim);
-		label(args, POS_X, y, "POS", 8.f, dim);
+		brand::label(args.vg, CLOCK_X, y, "CLOCK", 8.f, dim);
+		brand::label(args.vg, BPM_X, y, "BPM", 8.f, dim);
+		brand::label(args.vg, OFFSET_X, y, "OFFS", 8.f, dim);
+		brand::label(args.vg, SYNC_X, y, "SYNC", 8.f, dim);
+		brand::label(args.vg, (PLAY_BTN_X + PLAY_IN_X) / 2, y, "PLAY", 8.f, dim);
+		brand::label(args.vg, (RESET_BTN_X + RESET_IN_X) / 2, y, "RESET", 8.f, dim);
+		brand::label(args.vg, SEEK_CV_X, y, "SEEK", 8.f, dim);
+		brand::label(args.vg, SEEK_TRIG_X, y, "TRIG", 8.f, dim);
+		brand::label(args.vg, POS_X, y, "POS", 8.f, dim);
 	}
 };
 
 // Over the tempo controls while chained: the first unit's tempo rules, these are ignored.
 struct LinkedShade : Widget {
-	TapeJam* module = nullptr;
+	Tracker* module = nullptr;
 
 	void draw(const DrawArgs& args) override {
 		if (!module || module->dispUnit == 0)
@@ -868,11 +836,11 @@ static void addFxButton(ModuleWidget* w, Module* m, Vec pos, int paramId, int li
 	w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TLight>>>(pos, m, paramId, lightId));
 }
 
-struct TapeJamWidget : ModuleWidget {
-	TapeJamWidget(TapeJam* module) {
+struct TrackerWidget : ModuleWidget {
+	TrackerWidget(Tracker* module) {
 		using namespace layout;
 		setModule(module);
-		setPanel(createPanel(asset::plugin(pluginInstance, "res/TapeJam.svg")));
+		setPanel(createPanel(asset::plugin(pluginInstance, "res/Tracker.svg")));
 
 		PanelLabels* labels = new PanelLabels;
 		labels->module = module;
@@ -890,39 +858,39 @@ struct TapeJamWidget : ModuleWidget {
 
 			for (int f = 0; f < NUM_FX; f++) {
 				int k = i * NUM_FX + f;
-				addInput(createInputCentered<PJ301MPort>(mm2px(Vec(fxJackX(f), y)), module, TapeJam::FX_INPUT + k));
+				addInput(createInputCentered<PJ301MPort>(mm2px(Vec(fxJackX(f), y)), module, Tracker::FX_INPUT + k));
 				Vec bp = mm2px(Vec(fxBtnX(f), y));
 				switch (f) {
-					case FX_ROLL: addFxButton<FxLight<FX_ROLL>>(this, module, bp, TapeJam::FX_PARAM + k, TapeJam::FX_LIGHT + k); break;
-					case FX_REVERSE: addFxButton<FxLight<FX_REVERSE>>(this, module, bp, TapeJam::FX_PARAM + k, TapeJam::FX_LIGHT + k); break;
-					case FX_STOP: addFxButton<FxLight<FX_STOP>>(this, module, bp, TapeJam::FX_PARAM + k, TapeJam::FX_LIGHT + k); break;
-					default: addFxButton<FxLight<FX_STUTTER>>(this, module, bp, TapeJam::FX_PARAM + k, TapeJam::FX_LIGHT + k); break;
+					case FX_ROLL: addFxButton<FxLight<FX_ROLL>>(this, module, bp, Tracker::FX_PARAM + k, Tracker::FX_LIGHT + k); break;
+					case FX_REVERSE: addFxButton<FxLight<FX_REVERSE>>(this, module, bp, Tracker::FX_PARAM + k, Tracker::FX_LIGHT + k); break;
+					case FX_STOP: addFxButton<FxLight<FX_STOP>>(this, module, bp, Tracker::FX_PARAM + k, Tracker::FX_LIGHT + k); break;
+					default: addFxButton<FxLight<FX_STUTTER>>(this, module, bp, Tracker::FX_PARAM + k, Tracker::FX_LIGHT + k); break;
 				}
 			}
-			addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(LEN_X, y)), module, TapeJam::LEN_PARAM + i));
-			addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(LVL_X, y)), module, TapeJam::LEVEL_PARAM + i));
-			addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(MIX_X, y)), module, TapeJam::MIX_PARAM + i));
-			addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(MUTE_X, y)), module, TapeJam::MUTE_PARAM + i, TapeJam::MUTE_LIGHT + i));
-			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(LEN_CV_X, y)), module, TapeJam::LEN_INPUT + i));
-			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(LVL_CV_X, y)), module, TapeJam::LEVEL_INPUT + i));
-			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(MIX_CV_X, y)), module, TapeJam::MIX_INPUT + i));
-			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(MUTE_CV_X, y)), module, TapeJam::MUTE_INPUT + i));
-			addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(OUTL_X, y)), module, TapeJam::L_OUTPUT + i));
-			addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(OUTR_X, y)), module, TapeJam::R_OUTPUT + i));
+			addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(LEN_X, y)), module, Tracker::LEN_PARAM + i));
+			addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(LVL_X, y)), module, Tracker::LEVEL_PARAM + i));
+			addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(MIX_X, y)), module, Tracker::MIX_PARAM + i));
+			addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(MUTE_X, y)), module, Tracker::MUTE_PARAM + i, Tracker::MUTE_LIGHT + i));
+			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(LEN_CV_X, y)), module, Tracker::LEN_INPUT + i));
+			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(LVL_CV_X, y)), module, Tracker::LEVEL_INPUT + i));
+			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(MIX_CV_X, y)), module, Tracker::MIX_INPUT + i));
+			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(MUTE_CV_X, y)), module, Tracker::MUTE_INPUT + i));
+			addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(OUTL_X, y)), module, Tracker::L_OUTPUT + i));
+			addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(OUTR_X, y)), module, Tracker::R_OUTPUT + i));
 		}
 
 		const float y = TR_Y;
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(CLOCK_X, y)), module, TapeJam::CLOCK_INPUT));
-		addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(BPM_X, y)), module, TapeJam::BPM_PARAM));
-		addParam(createParamCentered<Trimpot>(mm2px(Vec(OFFSET_X, y)), module, TapeJam::OFFSET_PARAM));
-		addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<YellowLight>>>(mm2px(Vec(SYNC_X, y)), module, TapeJam::SYNC_PARAM, TapeJam::SYNC_LIGHT));
-		addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<GreenLight>>>(mm2px(Vec(PLAY_BTN_X, y)), module, TapeJam::PLAY_PARAM, TapeJam::PLAY_LIGHT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(PLAY_IN_X, y)), module, TapeJam::PLAY_INPUT));
-		addParam(createParamCentered<VCVButton>(mm2px(Vec(RESET_BTN_X, y)), module, TapeJam::RESET_PARAM));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(RESET_IN_X, y)), module, TapeJam::RESET_INPUT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(SEEK_CV_X, y)), module, TapeJam::SEEK_INPUT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(SEEK_TRIG_X, y)), module, TapeJam::SEEK_TRIG_INPUT));
-		addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(POS_X, y)), module, TapeJam::POS_OUTPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(CLOCK_X, y)), module, Tracker::CLOCK_INPUT));
+		addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(BPM_X, y)), module, Tracker::BPM_PARAM));
+		addParam(createParamCentered<Trimpot>(mm2px(Vec(OFFSET_X, y)), module, Tracker::OFFSET_PARAM));
+		addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<YellowLight>>>(mm2px(Vec(SYNC_X, y)), module, Tracker::SYNC_PARAM, Tracker::SYNC_LIGHT));
+		addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<GreenLight>>>(mm2px(Vec(PLAY_BTN_X, y)), module, Tracker::PLAY_PARAM, Tracker::PLAY_LIGHT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(PLAY_IN_X, y)), module, Tracker::PLAY_INPUT));
+		addParam(createParamCentered<VCVButton>(mm2px(Vec(RESET_BTN_X, y)), module, Tracker::RESET_PARAM));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(RESET_IN_X, y)), module, Tracker::RESET_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(SEEK_CV_X, y)), module, Tracker::SEEK_INPUT));
+		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(SEEK_TRIG_X, y)), module, Tracker::SEEK_TRIG_INPUT));
+		addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(POS_X, y)), module, Tracker::POS_OUTPUT));
 
 		LinkedShade* shade = new LinkedShade;
 		shade->module = module;
@@ -940,7 +908,7 @@ struct TapeJamWidget : ModuleWidget {
 	int namedUnit = 0;
 
 	void step() override {
-		if (TapeJam* m = getModule<TapeJam>()) {
+		if (Tracker* m = getModule<Tracker>()) {
 			m->collectGarbage();
 			if (m->dispUnit != namedUnit) {
 				namedUnit = m->dispUnit;
@@ -951,7 +919,7 @@ struct TapeJamWidget : ModuleWidget {
 	}
 
 	void appendContextMenu(Menu* menu) override {
-		TapeJam* m = getModule<TapeJam>();
+		Tracker* m = getModule<Tracker>();
 		menu->addChild(new MenuSeparator);
 		const int unit = m->dispUnit;
 		if (unit > 0)
@@ -985,4 +953,4 @@ struct TapeJamWidget : ModuleWidget {
 	}
 };
 
-Model* modelTapeJam = createModel<TapeJam, TapeJamWidget>("Tracker");
+Model* modelTracker = createModel<Tracker, TrackerWidget>("Tracker");

@@ -1,10 +1,10 @@
-// Offline tests for the Flux engine. Build: see tests/run.sh
+// Offline tests for the Tracker Flux engine. Build: see tests/run.sh
 #define _USE_MATH_DEFINES
 #include <cmath>
 #include "FluxEngine.hpp"
 #include "Chain.hpp"
 #include "WavLoad.hpp"
-#include "dr_wav.h"
+#include "common/dr_wav.h"
 #include <cstdio>
 #include <cstdlib>
 #include <functional>

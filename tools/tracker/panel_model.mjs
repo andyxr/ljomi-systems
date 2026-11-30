@@ -1,19 +1,19 @@
-// Shared panel model: control positions, screens and runtime labels, built from tools/layout.json.
+// Shared panel model: control positions, screens and runtime labels, built from tools/tracker/layout.json.
 // Used by gen_panel.mjs (template + Layout.hpp) and preview_panel.mjs (browser preview).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const L = JSON.parse(fs.readFileSync(path.join(root, 'tools/layout.json'), 'utf8'));
+export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+export const L = JSON.parse(fs.readFileSync(path.join(root, 'tools/tracker/layout.json'), 'utf8'));
 export const NUM_LANES = 6;
 export const FX = [['ROLL', '#34d2ff'], ['REV', '#ff52d9'], ['STOP', '#ff9a2e'], ['STUT', '#f5e14a']];
 
-// Rack draws at 75 px per inch; NanoVG sizes in src/TapeJam.cpp are in these px.
+// Rack draws at 75 px per inch; NanoVG sizes in src/tracker/Tracker.cpp are in these px.
 export const PX = 25.4 / 75;
 
-// Colours of what src/TapeJam.cpp draws in code. Keep in sync with LaneDisplay, TransportDisplay and PanelLabels.
-// Fonts the plugin ships (res/fonts), as loaded by displayFont() / textFont() in src/TapeJam.cpp.
+// Colours of what src/tracker/Tracker.cpp draws in code. Keep in sync with LaneDisplay, TransportDisplay and PanelLabels.
+// Fonts the plugin ships (res/fonts), as loaded by displayFont() / textFont() in src/tracker/Tracker.cpp.
 export const FONTS = { display: 'res/fonts/Unbounded-Light.ttf', text: 'res/fonts/HankenGrotesk-Medium.ttf' };
 
 export const CODE = {
@@ -36,7 +36,7 @@ export const laneY = i => L.LANE_Y0 + i * L.LANE_DY;
 export const fxJackX = f => L.FX_JACK_X0 + f * L.FX_DX;
 export const fxBtnX = f => fxJackX(f) + L.FX_BTN_DX;
 
-// ---- controls (mirrors TapeJamWidget) -------------------------------------
+// ---- controls (mirrors TrackerWidget) -------------------------------------
 export const controls = [];
 const c = (type, x, y, name) => controls.push({ type, x, y, name });
 for (let i = 0; i < NUM_LANES; i++) {

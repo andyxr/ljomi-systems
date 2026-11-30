@@ -5,7 +5,8 @@ CFLAGS +=
 CXXFLAGS +=
 LDFLAGS +=
 
-SOURCES += $(wildcard src/*.cpp)
+# One folder per module under src/, shared code in src/common.
+SOURCES += $(wildcard src/*.cpp src/*/*.cpp)
 
 DISTRIBUTABLES += res
 DISTRIBUTABLES += $(wildcard LICENSE*)

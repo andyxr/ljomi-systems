@@ -1,6 +1,6 @@
-# README images from the panel preview. Run from the repo root after `node tools/preview_panel.mjs`:
-#   python tools/readme_images.py build/preview/panel.png docs/images res/fonts/HankenGrotesk-Medium.ttf
-# Needs Pillow. Region boxes are in panel mm (see tools/layout.json); update them if the layout moves.
+# README images from the panel preview. Run from the repo root after `node tools/tracker/preview_panel.mjs`:
+#   python tools/tracker/readme_images.py build/preview/panel.png docs/images/tracker res/fonts/HankenGrotesk-Medium.ttf
+# Needs Pillow. Region boxes are in panel mm (see tools/tracker/layout.json); update them if the layout moves.
 import sys
 from PIL import Image, ImageDraw, ImageFont
 src, outdir, font = sys.argv[1], sys.argv[2], sys.argv[3]

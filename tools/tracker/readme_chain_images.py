@@ -1,7 +1,7 @@
 # README images for chaining, from three panel previews. Run from the repo root:
-#   for u in 0 1 2; do node tools/preview_panel.mjs --unit=$u --out=build/preview/unit$u.png; done
-#   python tools/readme_chain_images.py build/preview docs/images res/fonts/HankenGrotesk-Medium.ttf
-# Needs Pillow. Region boxes are in panel mm (see tools/layout.json); update them if the layout moves.
+#   for u in 0 1 2; do node tools/tracker/preview_panel.mjs --unit=$u --out=build/preview/unit$u.png; done
+#   python tools/tracker/readme_chain_images.py build/preview docs/images/tracker res/fonts/HankenGrotesk-Medium.ttf
+# Needs Pillow. Region boxes are in panel mm (see tools/tracker/layout.json); update them if the layout moves.
 import sys
 from PIL import Image, ImageDraw, ImageFont
 src, outdir, font = sys.argv[1], sys.argv[2], sys.argv[3]
