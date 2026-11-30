@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Browser preview of the panel as Rack will show it: artwork + real Rack components + code-drawn
 // screens and labels. No build, no Rack restart.
-//   node tools/preview_panel.mjs [panel.svg] [--guides] [--empty] [--no-png]
+//   node tools/tracker/preview_panel.mjs [panel.svg] [--guides] [--empty] [--no-png]
 // Writes build/preview/panel.html and (via headless Edge/Chrome) build/preview/panel.png.
 //   --guides  overlay control footprints and screen outlines
 //   --empty   screens show the empty state instead of two demo stems
@@ -17,8 +17,8 @@ import { root, L, FOOT, PX, CODE, FONTS, controls, displays, labels, r, esc } fr
 const args = process.argv.slice(2);
 const flag = f => args.includes(f);
 const opt = k => { const a = args.find(a => a.startsWith('--' + k + '=')); return a && a.slice(k.length + 3); };
-const svgPath = path.resolve(root, args.find(a => !a.startsWith('--')) || 'res/TapeJam.svg');
-const UNIT = +(opt('unit') || 0); // mirrors TapeJam::dispUnit
+const svgPath = path.resolve(root, args.find(a => !a.startsWith('--')) || 'res/Tracker.svg');
+const UNIT = +(opt('unit') || 0); // mirrors Tracker::dispUnit
 const outDir = path.join(root, 'build/preview');
 const SCALE = 10; // screen px per mm
 
@@ -69,7 +69,7 @@ for (const d of displays) {
   if (d.kind === 'lane') {
     const pad = 4, barY = h - 9, barH = 5, barW = w - 2 * pad;
     const demo = DEMO[d.lane];
-    // Name and duration are fitted in the page script below, mirroring fitText() in src/TapeJam.cpp.
+    // Name and duration are fitted in the page script below, mirroring fitText() in src/tracker/Tracker.cpp.
     s += text(pad, 3, demo ? demo.name : 'click to load', 10.5, demo ? CODE.laneLoaded : CODE.laneName, 'start', 'text-before-edge', ' class="fit-name" data-avail="' + r(w - 2 * pad) + '"');
     if (demo) s += text(w - pad, 3, fmtTime(demo.dur), 10.5, CODE.laneTime, 'end', 'text-before-edge', ' class="fit-right"');
     s += '<rect x="' + pad + '" y="' + r(barY) + '" width="' + r(barW) + '" height="' + barH + '" fill="' + CODE.barBg + '"/>\n';

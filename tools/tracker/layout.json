@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for panel geometry (mm). Edit, then run: node tools/gen_panel.mjs",
+  "_comment": "Single source of truth for panel geometry (mm). Edit, then run: node tools/tracker/gen_panel.mjs",
   "runtimeLabels": true,
   "W": 213.36,
   "H": 128.5,

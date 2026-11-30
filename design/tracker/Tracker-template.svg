@@ -601,7 +601,7 @@
 <text x="122" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">POS</text>
 <text x="219.36" y="6" font-family="sans-serif" font-size="4" fill="#e0703a">LJOMI TRACKER panel template</text>
 <text x="219.36" y="12" font-family="sans-serif" font-size="2.6" fill="#cccccc">Page: 213.36 x 128.5 mm (42 HP). Draw in the "Artwork" layer.</text>
-<text x="219.36" y="15.9" font-family="sans-serif" font-size="2.6" fill="#cccccc">This GUIDES layer is locked; hide or delete it before saving to res/TapeJam.svg.</text>
+<text x="219.36" y="15.9" font-family="sans-serif" font-size="2.6" fill="#cccccc">This GUIDES layer is locked; hide or delete it before saving to res/Tracker.svg.</text>
 <circle cx="220.86" cy="20.900000000000002" r="1.4" fill="#3d8bff" fill-opacity="0.4" stroke="#3d8bff" stroke-width="0.25"/>
 <text x="223.36" y="21.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">jack (PJ301M) 8.0 mm (dashed ring = 1 mm clearance)</text>
 <circle cx="220.86" cy="24.900000000000002" r="1.4" fill="#3ecf6a" fill-opacity="0.4" stroke="#3ecf6a" stroke-width="0.25"/>
@@ -616,6 +616,6 @@
 <text x="219.36" y="45.699999999999996" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Put your own lettering in the artwork as PATHS, then set runtimeLabels false.</text>
 <text x="219.36" y="51.599999999999994" font-family="sans-serif" font-size="2.6" fill="#ff8080">Rack cannot render: &lt;text>, embedded images, CSS &lt;style>, filters/blur,</text>
 <text x="219.36" y="55.49999999999999" font-family="sans-serif" font-size="2.6" fill="#ff8080">masks, clip paths, &lt;use>/symbols, patterns. Check with: node tools/check_panel.mjs</text>
-<text x="219.36" y="59.39999999999999" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Moving a control? Edit tools/layout.json and re-run tools/gen_panel.mjs.</text>
+<text x="219.36" y="59.39999999999999" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Moving a control? Edit tools/tracker/layout.json and re-run tools/tracker/gen_panel.mjs.</text>
 </g>
 </svg>

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const L = JSON.parse(fs.readFileSync(path.join(root, 'tools/layout.json'), 'utf8'));
+const HP = 5.08, H = 128.5; // Eurorack: panels are whole HP wide and 128.5 mm tall
 let files = process.argv.slice(2);
 if (!files.length)
   files = fs.readdirSync(path.join(root, 'res')).filter(f => f.endsWith('.svg')).map(f => path.join(root, 'res', f));
@@ -39,8 +39,12 @@ for (const f of files) {
   const issues = [];
   const tag = (raw.match(/<svg\b[^>]*>/) || [''])[0];
   const w = (tag.match(/\swidth="([\d.]+)mm"/) || [])[1], h = (tag.match(/\sheight="([\d.]+)mm"/) || [])[1];
-  if (!w || !h) issues.push(['warn', 'width/height are not in mm; expected ' + L.W + 'mm x ' + L.H + 'mm.']);
-  else if (Math.abs(w - L.W) > 0.05 || Math.abs(h - L.H) > 0.05) issues.push(['error', 'size is ' + w + ' x ' + h + ' mm; expected ' + L.W + ' x ' + L.H + ' mm.']);
+  if (!w || !h) issues.push(['warn', 'width/height are not in mm; expected N x ' + HP + 'mm by ' + H + 'mm.']);
+  else {
+    const hp = Math.round(w / HP);
+    if (Math.abs(w - hp * HP) > 0.05) issues.push(['error', 'width ' + w + ' mm is not a whole number of HP (' + HP + ' mm each).']);
+    if (Math.abs(h - H) > 0.05) issues.push(['error', 'height is ' + h + ' mm; expected ' + H + ' mm.']);
+  }
   if (/id="guides"/.test(svg)) issues.push(['warn', 'the GUIDES layer is still visible; hide or delete it.']);
   for (const [re, level, msg] of RULES) if (re.test(svg)) issues.push([level, msg]);
   console.log(path.relative(root, f) + ': ' + (issues.length ? '' : 'OK'));

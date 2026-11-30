@@ -1,5 +1,5 @@
 #define DR_WAV_IMPLEMENTATION
-#include "dr_wav.h"
+#include "common/dr_wav.h"
 #include "WavLoad.hpp"
 
 namespace tapejam {
