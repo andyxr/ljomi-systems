@@ -3,7 +3,8 @@
 //   node tools/new_module.mjs <Slug> [--name="Display Name"] [--hp=10] [--desc="One line"] [--tags=Tag1,Tag2] [--dry-run]
 // Creates design/<slug>/<Slug>.skin.json (the panel: interface, placement, theme, labels), generates
 // src/<slug>/<Slug>Skin.hpp from it (tools/gen_skin.mjs), and writes src/<slug>/<Slug>.cpp using that header, plus
-// res/<Slug>.svg and docs/<Slug>.md. Registers the model in src/plugin.hpp and src/plugin.cpp and appends it to
+// res/<Slug>.svg (copied from tools/templates/panel-<hp>hp.svg when there is one, else a plain panel) and
+// docs/<Slug>.md. Registers the model in src/plugin.hpp and src/plugin.cpp and appends it to
 // plugin.json. Then: sh build.sh devinstall, and the (empty) module is in Rack.
 //
 // Designing the panel: open this repo's root folder in rack-skin-editor, edit design/<slug>/<Slug>.skin.json, then
@@ -116,8 +117,37 @@ struct ${slug}Widget : ModuleWidget {
 Model* model${slug} = createModel<${slug}, ${slug}Widget>("${slug}");
 `;
 
-// ---- panel: house colours, no text (labels are drawn in code) ---------------
-const svg = `<?xml version="1.0" encoding="utf-8"?>
+// ---- panel: tools/templates/panel-<hp>hp.svg if there is one, else a plain panel in the house colours.
+// No text either way: labels are drawn in code.
+const templateRel = 'tools/templates/panel-' + hp + 'hp.svg';
+const templatePath = path.join(root, templateRel);
+const useTemplate = fs.existsSync(templatePath);
+
+// The root <svg>'s width/height in mm (unitless = px at Rack's 75 DPI; falls back to the viewBox).
+function svgSizeMm(text) {
+  const tag = (text.match(/<svg\b[^>]*>/) || [''])[0];
+  const attr = k => (tag.match(new RegExp('\\s' + k + '\\s*=\\s*"([^"]*)"')) || [])[1];
+  const mm = v => {
+    const m = v && /^\s*([\d.]+)\s*(mm|cm|in|px|pt)?\s*$/.exec(v);
+    if (!m) return null;
+    const n = parseFloat(m[1]);
+    return { mm: n, cm: n * 10, in: n * 25.4, pt: n * 25.4 / 72 }[m[2]] ?? n * 25.4 / 75;
+  };
+  const vb = (attr('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  return {
+    w: mm(attr('width')) ?? (vb.length === 4 ? vb[2] * 25.4 / 75 : null),
+    h: mm(attr('height')) ?? (vb.length === 4 ? vb[3] * 25.4 / 75 : null),
+  };
+}
+
+let svg;
+if (useTemplate) {
+  svg = fs.readFileSync(templatePath, 'utf8');
+  const { w, h } = svgSizeMm(svg);
+  if (w == null || Math.abs(w - W) > 0.05 || h == null || Math.abs(h - H) > 0.05)
+    fail(templateRel + ' is ' + (w == null || h == null ? 'of unknown size' : +w.toFixed(2) + ' x ' + +h.toFixed(2) + ' mm')
+      + ', but ' + hp + ' HP is ' + W + ' x ' + H + ' mm. Fix its width/height (and viewBox).');
+} else svg = `<?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
   <rect x="0" y="0" width="${W}" height="${H}" fill="#0b1427"/>
   <rect x="0" y="0" width="${W}" height="16" fill="#08101f"/>
@@ -152,6 +182,10 @@ const entry = { slug, name, description: desc, tags };
 if (manifest.manualUrl) entry.manualUrl = manifest.sourceUrl.replace(/\/$/, '') + '/blob/main/docs/' + slug + '.md';
 manifest.modules.push(entry);
 
+console.log(useTemplate
+  ? 'panel: ' + templateRel
+  : 'panel: no ' + templateRel + ', using the plain panel');
+
 const writes = [
   [files.skin, JSON.stringify(skin, null, 2) + '\n'],
   [files.cpp, cpp], [files.svg, svg], [files.doc, doc],
@@ -171,6 +205,10 @@ if (dry) {
   console.log('--- then: node tools/gen_skin.mjs ' + skinRel + ' (writes src/' + dir + '/' + slug + 'Skin.hpp)');
 } else {
   execFileSync(process.execPath, [path.join(root, 'tools/gen_skin.mjs'), files.skin], { cwd: root, stdio: 'inherit' });
+  if (useTemplate) {
+    try { execFileSync(process.execPath, [path.join(root, 'tools/check_panel.mjs'), files.svg], { cwd: root, stdio: 'inherit' }); }
+    catch { console.warn('new_module: the panel template has problems (above); fix ' + templateRel + ' too.'); }
+  }
   console.log('\nNext:');
   console.log('  1. Draw res/' + slug + '.svg (node tools/check_panel.mjs lints it).');
   console.log('  2. Open this folder in rack-skin-editor and design ' + skinRel + ': controls, names, config, labels.');

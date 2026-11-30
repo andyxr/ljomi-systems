@@ -29,8 +29,8 @@ Modules for VCV Rack 2 by [Ljomi Systems](https://ljomi-systems.com).
 node tools/new_module.mjs Echo --name="Echo" --hp=10 --desc="One-line description" --tags=Delay
 ```
 
-This creates `src/echo/Echo.cpp` (module, widget and runtime title in the house style), a blank `res/Echo.svg` panel
-of the right width and `docs/Echo.md`, registers the model in `src/plugin.hpp`/`plugin.cpp` and adds it to
+This creates `src/echo/Echo.cpp` (module, widget and runtime title in the house style), a `res/Echo.svg` panel of
+the right width (from `tools/templates/panel-<hp>hp.svg` if there is one, else plain) and `docs/Echo.md`, registers the model in `src/plugin.hpp`/`plugin.cpp` and adds it to
 `plugin.json`. It builds as is. Module slugs are permanent once published and must not repeat "Ljomi" or "Systems"
 (VCV Library rule); the script checks both. Add a row to the table above.
 
