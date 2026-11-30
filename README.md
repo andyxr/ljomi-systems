@@ -99,6 +99,45 @@ Playback stops at the end of the longest stem, unless **Loop** is on in the cont
   - **LOOP** is added when looping is on.
 - **Scope:** the sum of all six lanes.
 
+## Chaining units (up to 18 lanes)
+
+Need more than six stems? Add more Trackers. Place a second Tracker so it **touches the right side** of the first, and it
+becomes lanes **7-12**. A third touching the second becomes lanes **13-18**. There's nothing to patch or switch on:
+the units link as soon as they touch, and every lane plays from one clock.
+
+![Three Trackers chained: lanes 1-6, 7-12 and 13-18](docs/images/chain.png)
+
+### What changes on a linked unit
+
+- **Lane numbers.** The numbers beside the screens, the "LANE n" placeholders, the tooltips and the context menu all
+  count on from the unit to the left.
+- **Title.** A linked unit reads **LJOMI TRACKER+**. The first unit in the chain keeps the plain title.
+- **Transport screen.** It shows the same song position as the first unit, with **LINKED: LANES 7-12** (or 13-18) where the
+  tempo would be. The scope still shows that unit's own output.
+
+![Lane numbers and titles on each unit in a chain](docs/images/chain-lanes.png)
+
+### Tempo and transport
+
+![The leader's transport above a linked unit's](docs/images/chain-transport.png)
+
+- **The first unit leads.** Its BPM, OFFS, CLOCK and SYNC set the tempo and beat grid for every lane in the chain.
+  On linked units these four controls are shaded and do nothing.
+- **Play, reset and seek work from any unit.** The PLAY, RESET and SEEK buttons and jacks on a linked unit drive the whole chain,
+  so you can patch transport triggers to whichever unit is handy.
+- **All lanes stay locked together.** Linked units follow the first unit's position to within a sample, through seeks,
+  loop restarts and varispeed.
+- **Longest stem wins.** Playback stops (or, with **Loop** on, restarts) at the end of the longest stem in the whole chain, and every
+  unit's POS output spans that full length. Loop is set in the first unit's context menu.
+- **Effects stay per lane.** Gates, LEN, LVL, MIX, MUTE and outputs work exactly as on a single unit. Jumps (reset, seek,
+  loop restart) cancel held effects on every unit, as they do on one.
+
+### Unlinking
+
+Pull a unit away and it becomes a stand-alone Tracker again, with lanes 1-6 and its own tempo controls. It stops playing,
+so it doesn't drift out of time with the rest. A chain holds at most three units: a fourth placed in the same row starts a
+new chain of its own.
+
 ## Context menu
 
 Right-click the module for:
@@ -143,7 +182,8 @@ Right-click the module for:
 - `tools/layout.json`: panel geometry, the single source of truth. `node tools/gen_panel.mjs` regenerates
   `src/Layout.hpp` and the design template.
 - `design/`: panel design template and re-skinning guide
-- `docs/images/`: README images, made by `tools/readme_images.py` from the panel preview
+- `docs/images/`: README images, made by `tools/readme_images.py` and `tools/readme_chain_images.py` from the panel
+  preview (`node tools/preview_panel.mjs --unit=N` draws unit N of a chain)
 - `src/dr_wav.h`: [dr_wav](https://github.com/mackron/dr_libs) (public domain / MIT-0)
 
 ## License

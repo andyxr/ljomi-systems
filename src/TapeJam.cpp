@@ -1,5 +1,6 @@
 #include "plugin.hpp"
 #include "FluxEngine.hpp"
+#include "Chain.hpp"
 #include "Layout.hpp"
 #include "WavLoad.hpp"
 #include <osdialog.h>
@@ -99,11 +100,11 @@ struct TapeJam : Module {
 	int ppqn = 1;
 	dsp::ClockDivider lightDivider;
 
-	double t = 0.0; // master (Flux) position, seconds of stem time
-	bool playing = false;
+	Transport tr; // master clock; followed from the left when chained (Chain.hpp)
 	bool loop = false; // at the end of the longest stem: wrap to 0 instead of stopping
-	float runGain = 0.f;
-	double speed = 1.0;
+	// Expander message buffers: clock from the unit on the left, chain info from the unit on the right.
+	ChainDown downMsg[2];
+	ChainUp upMsg[2];
 	float laneGain[NUM_LANES] = {};
 	float laneMix[NUM_LANES];
 
@@ -120,6 +121,7 @@ struct TapeJam : Module {
 	// Read by the UI (benign races on plain values).
 	double dispT = 0.0, dispMax = 0.0, dispBpm = 120.0, dispSpeed = 1.0;
 	bool dispClock = false, dispSync = false, dispLoop = false;
+	int dispUnit = 0; // position in a chain: 0 = leader (lanes 1-6), 1 = lanes 7-12, 2 = lanes 13-18
 	double dispRead[NUM_LANES] = {};
 	int dispFx[NUM_LANES] = {};
 
@@ -128,37 +130,82 @@ struct TapeJam : Module {
 		for (int i = 0; i < NUM_LANES; i++) {
 			for (int f = 0; f < NUM_FX; f++) {
 				int k = i * NUM_FX + f;
-				configButton(FX_PARAM + k, string::f("Lane %d %s", i + 1, FX_LABELS[f]));
-				configInput(FX_INPUT + k, string::f("Lane %d %s gate", i + 1, FX_LABELS[f]));
+				configButton(FX_PARAM + k);
+				configInput(FX_INPUT + k);
 			}
-			configSwitch(LEN_PARAM + i, 0.f, NUM_LENGTHS - 1, 4.f, string::f("Lane %d effect length", i + 1), LENGTH_LABELS);
-			configParam(LEVEL_PARAM + i, 0.f, 1.f, 1.f, string::f("Lane %d level", i + 1), "%", 0.f, 100.f);
-			configSwitch(MUTE_PARAM + i, 0.f, 1.f, 0.f, string::f("Lane %d mute", i + 1), {"Unmuted", "Muted"});
-			configInput(LEN_INPUT + i, string::f("Lane %d effect length CV (0-10 V across all lengths, replaces the knob)", i + 1));
-			configInput(LEVEL_INPUT + i, string::f("Lane %d level CV (0-10 V, replaces the knob)", i + 1));
-			configInput(MUTE_INPUT + i, string::f("Lane %d mute gate (muted while high)", i + 1));
-			configParam(MIX_PARAM + i, 0.f, 1.f, 1.f, string::f("Lane %d effect mix (0 = plain stem only, 100 = effect only)", i + 1), "%", 0.f, 100.f);
-			configInput(MIX_INPUT + i, string::f("Lane %d effect mix CV (0-10 V, replaces the knob)", i + 1));
+			configSwitch(LEN_PARAM + i, 0.f, NUM_LENGTHS - 1, 4.f, "", LENGTH_LABELS);
+			configParam(LEVEL_PARAM + i, 0.f, 1.f, 1.f, "", "%", 0.f, 100.f);
+			configSwitch(MUTE_PARAM + i, 0.f, 1.f, 0.f, "", {"Unmuted", "Muted"});
+			configInput(LEN_INPUT + i);
+			configInput(LEVEL_INPUT + i);
+			configInput(MUTE_INPUT + i);
+			configParam(MIX_PARAM + i, 0.f, 1.f, 1.f, "", "%", 0.f, 100.f);
+			configInput(MIX_INPUT + i);
 			laneMix[i] = 1.f;
-			configOutput(L_OUTPUT + i, string::f("Lane %d left (mono sum if right is unpatched)", i + 1));
-			configOutput(R_OUTPUT + i, string::f("Lane %d right", i + 1));
+			configOutput(L_OUTPUT + i);
+			configOutput(R_OUTPUT + i);
 			current[i].store(nullptr);
 			pending[i].store(nullptr);
 			garbage[i].store(nullptr);
 			loadState[i].store(LOAD_IDLE);
 		}
-		configButton(PLAY_PARAM, "Play / stop");
-		configButton(RESET_PARAM, "Reset to start");
-		configParam(BPM_PARAM, 40.f, 240.f, 120.f, "Tempo (stems' BPM)", " BPM");
-		configParam(OFFSET_PARAM, 0.f, 2.f, 0.f, "Beat grid offset (first downbeat)", " ms", 0.f, 1000.f);
-		configSwitch(SYNC_PARAM, 0.f, 1.f, 0.f, "Clock mode", {"Clock sets the effect grid", "Clock varispeeds the stems"});
-		configInput(CLOCK_INPUT, "Clock");
-		configInput(PLAY_INPUT, "Play / stop trigger");
-		configInput(RESET_INPUT, "Reset trigger");
-		configInput(SEEK_INPUT, "Seek position (0-10 V)");
-		configInput(SEEK_TRIG_INPUT, "Seek trigger");
-		configOutput(POS_OUTPUT, "Position (0-10 V across the longest stem)");
+		configButton(PLAY_PARAM);
+		configButton(RESET_PARAM);
+		configParam(BPM_PARAM, 40.f, 240.f, 120.f, "", " BPM");
+		configParam(OFFSET_PARAM, 0.f, 2.f, 0.f, "", " ms", 0.f, 1000.f);
+		configSwitch(SYNC_PARAM, 0.f, 1.f, 0.f, "", {"Clock sets the effect grid", "Clock varispeeds the stems"});
+		configInput(CLOCK_INPUT);
+		configInput(PLAY_INPUT);
+		configInput(RESET_INPUT);
+		configInput(SEEK_INPUT);
+		configInput(SEEK_TRIG_INPUT);
+		configOutput(POS_OUTPUT);
+		nameControls(0);
+		tr.lanes = lanes;
+		tr.numLanes = NUM_LANES;
+		leftExpander.producerMessage = &downMsg[0];
+		leftExpander.consumerMessage = &downMsg[1];
+		rightExpander.producerMessage = &upMsg[0];
+		rightExpander.consumerMessage = &upMsg[1];
 		lightDivider.setDivision(64);
+	}
+
+	// Tooltip names. Lane numbers follow the unit's place in a chain; UI thread (constructor, widget step).
+	void nameControls(int unit) {
+		auto pname = [&](int id, const std::string& n) { paramQuantities[id]->name = n; };
+		auto iname = [&](int id, const std::string& n) { inputInfos[id]->name = n; };
+		auto oname = [&](int id, const std::string& n) { outputInfos[id]->name = n; };
+		for (int i = 0; i < NUM_LANES; i++) {
+			int n = unit * NUM_LANES + i + 1;
+			for (int f = 0; f < NUM_FX; f++) {
+				int k = i * NUM_FX + f;
+				pname(FX_PARAM + k, string::f("Lane %d %s", n, FX_LABELS[f]));
+				iname(FX_INPUT + k, string::f("Lane %d %s gate", n, FX_LABELS[f]));
+			}
+			pname(LEN_PARAM + i, string::f("Lane %d effect length", n));
+			pname(LEVEL_PARAM + i, string::f("Lane %d level", n));
+			pname(MUTE_PARAM + i, string::f("Lane %d mute", n));
+			pname(MIX_PARAM + i, string::f("Lane %d effect mix (0 = plain stem only, 100 = effect only)", n));
+			iname(LEN_INPUT + i, string::f("Lane %d effect length CV (0-10 V across all lengths, replaces the knob)", n));
+			iname(LEVEL_INPUT + i, string::f("Lane %d level CV (0-10 V, replaces the knob)", n));
+			iname(MUTE_INPUT + i, string::f("Lane %d mute gate (muted while high)", n));
+			iname(MIX_INPUT + i, string::f("Lane %d effect mix CV (0-10 V, replaces the knob)", n));
+			oname(L_OUTPUT + i, string::f("Lane %d left (mono sum if right is unpatched)", n));
+			oname(R_OUTPUT + i, string::f("Lane %d right", n));
+		}
+		const std::string linked = unit > 0 ? " (ignored: the first Tracker in the chain sets this)" : "";
+		const std::string fwd = unit > 0 ? " (controls the whole chain)" : "";
+		pname(PLAY_PARAM, "Play / stop" + fwd);
+		pname(RESET_PARAM, "Reset to start" + fwd);
+		pname(BPM_PARAM, "Tempo (stems' BPM)" + linked);
+		pname(OFFSET_PARAM, "Beat grid offset (first downbeat)" + linked);
+		pname(SYNC_PARAM, "Clock mode" + linked);
+		iname(CLOCK_INPUT, "Clock" + linked);
+		iname(PLAY_INPUT, "Play / stop trigger" + fwd);
+		iname(RESET_INPUT, "Reset trigger" + fwd);
+		iname(SEEK_INPUT, "Seek position (0-10 V)" + fwd);
+		iname(SEEK_TRIG_INPUT, "Seek trigger" + fwd);
+		oname(POS_OUTPUT, "Position (0-10 V across the longest stem, of all units when chained)");
 	}
 
 	~TapeJam() {
@@ -210,18 +257,12 @@ struct TapeJam : Module {
 			delete garbage[i].exchange(nullptr);
 	}
 
-	void seekTo(double newT) {
-		for (int i = 0; i < NUM_LANES; i++)
-			lanes[i].seek(t, newT);
-		t = newT;
-	}
-
 	void onReset(const ResetEvent& e) override {
 		Module::onReset(e);
 		for (int i = 0; i < NUM_LANES; i++)
 			loadLane(i, "");
-		seekTo(0.0);
-		playing = false;
+		tr.seekTo(0.0);
+		tr.playing = false;
 		loop = false;
 		ppqn = 1;
 	}
@@ -245,45 +286,89 @@ struct TapeJam : Module {
 				maxDur = std::max(maxDur, smp[i]->duration());
 		}
 
-		// Tempo
-		bool clockPatched = inputs[CLOCK_INPUT].isConnected();
-		if (clockPatched)
-			clock.process(inputs[CLOCK_INPUT].getVoltage(), sr, ppqn);
-		else if (clock.seenEdge)
-			clock.reset();
-		bool sync = params[SYNC_PARAM].getValue() > 0.5f;
-		double knobBpm = params[BPM_PARAM].getValue();
-		double bpm = knobBpm, targetSpeed = 1.0;
-		if (clockPatched && clock.valid) {
-			if (sync)
-				targetSpeed = clock.bpm / knobBpm;
-			else
-				bpm = clock.bpm;
+		// Chain: a Tracker touching our left side leads us, unless it is already the last unit a chain allows.
+		Module* leftM = leftExpander.module;
+		Module* rightM = rightExpander.module;
+		const bool leftIsTracker = leftM && leftM->model == modelTapeJam;
+		const bool rightIsTracker = rightM && rightM->model == modelTapeJam;
+		const ChainDown* in = nullptr;
+		if (leftIsTracker) {
+			const ChainDown* m = (const ChainDown*) leftExpander.consumerMessage;
+			if (m->frame == args.frame - 1 && m->unit + 1 < MAX_UNITS)
+				in = m;
 		}
-		speed += (targetSpeed - speed) * std::min(1.0, 1.0 / (0.03 * sr));
-		grid.beatLen = 60.0 / bpm;
-		grid.offset = params[OFFSET_PARAM].getValue();
+		const ChainUp* fromRight = nullptr;
+		if (rightIsTracker) {
+			const ChainUp* m = (const ChainUp*) rightExpander.consumerMessage;
+			if (m->frame == args.frame - 1 && m->following)
+				fromRight = m;
+		}
+		const int unit = in ? in->unit + 1 : 0;
+		// Longest stem here and in every unit to our right.
+		const double tailMax = std::max(maxDur, fromRight ? fromRight->chainMax : 0.0);
 
-		// Transport
+		// Tempo (a follower takes its leader's)
+		bool clockPatched = inputs[CLOCK_INPUT].isConnected();
+		bool sync = params[SYNC_PARAM].getValue() > 0.5f;
+		double bpm, chainMax;
+		bool clockOk, loopShown;
+		if (in) {
+			tr.follow(*in);
+			if (clock.seenEdge)
+				clock.reset();
+			grid.beatLen = in->beatLen;
+			grid.offset = in->offset;
+			chainMax = in->chainMax;
+			bpm = in->bpm;
+			clockOk = in->clock;
+			sync = in->sync;
+			loopShown = in->loop;
+		}
+		else {
+			tr.unfollow();
+			if (clockPatched)
+				clock.process(inputs[CLOCK_INPUT].getVoltage(), sr, ppqn);
+			else if (clock.seenEdge)
+				clock.reset();
+			clockOk = clockPatched && clock.valid;
+			double knobBpm = params[BPM_PARAM].getValue();
+			double targetSpeed = 1.0;
+			bpm = knobBpm;
+			if (clockOk) {
+				if (sync)
+					targetSpeed = clock.bpm / knobBpm;
+				else
+					bpm = clock.bpm;
+			}
+			tr.speed += (targetSpeed - tr.speed) * std::min(1.0, 1.0 / (0.03 * sr));
+			grid.beatLen = 60.0 / bpm;
+			grid.offset = params[OFFSET_PARAM].getValue();
+			chainMax = tailMax;
+			loopShown = loop;
+		}
+
+		// Transport presses: read now, applied after rendering (by the leader; a follower passes them on).
 		bool playPressed = playBtn.process(params[PLAY_PARAM].getValue() > 0.f);
 		if (playIn.process(inputs[PLAY_INPUT].getVoltage(), 0.1f, 1.f))
 			playPressed = true;
-		if (playPressed) {
-			playing = !playing;
-			if (playing && maxDur > 0.0 && t >= maxDur)
-				seekTo(0.0);
-		}
 		bool rst = resetBtn.process(params[RESET_PARAM].getValue() > 0.f);
 		if (resetIn.process(inputs[RESET_INPUT].getVoltage(), 0.1f, 1.f))
 			rst = true;
-		if (rst)
-			seekTo(0.0);
-		if (seekIn.process(inputs[SEEK_TRIG_INPUT].getVoltage(), 0.1f, 1.f))
-			seekTo(clamp(inputs[SEEK_INPUT].getVoltage() / 10.f, 0.f, 1.f) * maxDur);
+		bool seekNow = seekIn.process(inputs[SEEK_TRIG_INPUT].getVoltage(), 0.1f, 1.f);
+		float seekFrac = clamp(inputs[SEEK_INPUT].getVoltage() / 10.f, 0.f, 1.f);
+		if (fromRight) {
+			playPressed = playPressed || fromRight->play;
+			rst = rst || fromRight->reset;
+			if (fromRight->seek && !seekNow) {
+				seekNow = true;
+				seekFrac = fromRight->seekFrac;
+			}
+		}
 
 		const float dxf = 1.f / (0.008f * sr);
 		const float ramp = 1.f / (0.005f * sr);
-		runGain = playing ? std::min(1.f, runGain + ramp) : std::max(0.f, runGain - ramp);
+		tr.rampGain(ramp);
+		const double t = tr.t;
 
 		// Lanes
 		float mixSum = 0.f;
@@ -312,7 +397,7 @@ struct TapeJam : Module {
 				: params[LEVEL_PARAM + i].getValue();
 			float target = laneMuted[i] ? 0.f : level;
 			laneGain[i] += clamp(target - laneGain[i], -ramp, ramp);
-			float g = laneGain[i] * runGain * 5.f;
+			float g = laneGain[i] * tr.runGain * 5.f;
 			l *= g;
 			r *= g;
 			if (outputs[L_OUTPUT + i].isConnected() && !outputs[R_OUTPUT + i].isConnected())
@@ -335,24 +420,50 @@ struct TapeJam : Module {
 			scopeCount = 0;
 		}
 
-		outputs[POS_OUTPUT].setVoltage(maxDur > 0.0 ? (float) (10.0 * dclamp(t / maxDur, 0.0, 1.0)) : 0.f);
+		outputs[POS_OUTPUT].setVoltage(chainMax > 0.0 ? (float) (10.0 * dclamp(t / chainMax, 0.0, 1.0)) : 0.f);
 
-		if (playing || runGain > 0.f)
-			t += speed / sr;
-		if (playing && maxDur > 0.0 && t >= maxDur) {
-			if (loop)
-				seekTo(std::fmod(t, maxDur)); // keeps the overshoot so the loop length is exact
-			else
-				playing = false;
+		tr.advance(sr, chainMax, loop);
+		if (!in)
+			tr.control(playPressed, rst, seekNow, seekFrac, chainMax);
+
+		// Next frame's clock to the unit on the right, chain info and passed-on presses to the unit on the left.
+		if (rightIsTracker) {
+			ChainDown* m = (ChainDown*) rightM->leftExpander.producerMessage;
+			m->frame = args.frame;
+			m->unit = unit;
+			m->t = tr.t;
+			m->seekSeq = tr.seekSeq;
+			m->playing = tr.playing;
+			m->speed = tr.speed;
+			m->beatLen = grid.beatLen;
+			m->offset = grid.offset;
+			m->chainMax = chainMax;
+			m->loop = loopShown;
+			m->clock = clockOk;
+			m->sync = sync;
+			m->bpm = bpm;
+			rightM->leftExpander.requestMessageFlip();
+		}
+		if (leftIsTracker) {
+			ChainUp* m = (ChainUp*) leftM->rightExpander.producerMessage;
+			m->frame = args.frame;
+			m->following = in != nullptr;
+			m->chainMax = tailMax;
+			m->play = in && playPressed;
+			m->reset = in && rst;
+			m->seek = in && seekNow;
+			m->seekFrac = seekFrac;
+			leftM->rightExpander.requestMessageFlip();
 		}
 
 		dispT = t;
-		dispMax = maxDur;
+		dispMax = chainMax;
 		dispBpm = bpm;
-		dispSpeed = speed;
-		dispClock = clockPatched && clock.valid;
+		dispSpeed = tr.speed;
+		dispClock = clockOk;
 		dispSync = sync;
-		dispLoop = loop;
+		dispLoop = loopShown;
+		dispUnit = unit;
 
 		if (lightDivider.process()) {
 			for (int i = 0; i < NUM_LANES; i++) {
@@ -363,8 +474,8 @@ struct TapeJam : Module {
 				}
 				lights[MUTE_LIGHT + i].setBrightness(laneMuted[i] ? 1.f : 0.f);
 			}
-			lights[PLAY_LIGHT].setBrightness(playing ? 1.f : 0.f);
-			lights[SYNC_LIGHT].setBrightness(sync ? 1.f : 0.f);
+			lights[PLAY_LIGHT].setBrightness(tr.playing ? 1.f : 0.f);
+			lights[SYNC_LIGHT].setBrightness(!in && sync ? 1.f : 0.f);
 		}
 	}
 
@@ -496,7 +607,7 @@ struct LaneDisplay : Widget {
 		const float pad = 4.f;
 		const float barY = box.size.y - 9.f, barH = 5.f, barW = box.size.x - 2 * pad;
 
-		std::string name = string::f("LANE %d", lane + 1);
+		std::string name = string::f("LANE %d", (module ? module->dispUnit : 0) * NUM_LANES + lane + 1);
 		std::string right;
 		NVGcolor nameCol = nvgRGB(0x64, 0x8d, 0xa6);
 		double dur = 0, master = 0, readPos = 0;
@@ -618,6 +729,10 @@ struct TransportDisplay : Widget {
 			line2 += string::f(" x%.3f", module->dispSpeed);
 		if (module && module->dispLoop)
 			line2 += " LOOP";
+		if (module && module->dispUnit > 0) {
+			int first = module->dispUnit * NUM_LANES + 1;
+			line2 = string::f("LINKED: LANES %d-%d", first, first + NUM_LANES - 1);
+		}
 		nvgTextAlign(args.vg, NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
 		nvgFontSize(args.vg, 15.f);
 		nvgFillColor(args.vg, nvgRGB(0x9e, 0xe4, 0xaa));
@@ -680,6 +795,8 @@ struct TransportDisplay : Widget {
 
 // Panel text drawn at runtime (Rack's SVG renderer ignores <text>).
 struct PanelLabels : Widget {
+	TapeJam* module = nullptr;
+
 	void label(const DrawArgs& args, float xmm, float ymm, const char* text, float size, NVGcolor col, int align = NVG_ALIGN_CENTER) {
 		nvgFontSize(args.vg, size);
 		nvgFillColor(args.vg, col);
@@ -698,9 +815,10 @@ struct PanelLabels : Widget {
 			return;
 		NVGcolor dim = nvgRGB(0x8b, 0x9d, 0xb3);
 		nvgFontFaceId(args.vg, title->handle);
-		label(args, 5.f, 7.5f, "LJOMI TRACKER", 13.f, nvgRGB(0x9e, 0xe4, 0xaa), NVG_ALIGN_LEFT);
+		label(args, 5.f, 7.5f, module && module->dispUnit > 0 ? "LJOMI TRACKER+" : "LJOMI TRACKER", 13.f, nvgRGB(0x9e, 0xe4, 0xaa), NVG_ALIGN_LEFT);
 		nvgFontFaceId(args.vg, font->handle);
-		label(args, 50.f, 7.5f, "flux stem player", 9.f, dim, NVG_ALIGN_LEFT);
+		// Linked units add a "+" to the title; the subtitle steps right to make room.
+		label(args, module && module->dispUnit > 0 ? 51.6f : 50.f, 7.5f, "flux stem player", 9.f, dim, NVG_ALIGN_LEFT);
 		nvgTextLetterSpacing(args.vg, 1.5f);
 		label(args, 5.f, 13.6f, "LJOMI SYSTEMS", 7.f, nvgRGB(0x5f, 0x9a, 0xa6), NVG_ALIGN_LEFT);
 		nvgTextLetterSpacing(args.vg, 0.f);
@@ -717,7 +835,7 @@ struct PanelLabels : Widget {
 		label(args, OUTL_X, 12.5f, "L", 9.f, dim);
 		label(args, OUTR_X, 12.5f, "R", 9.f, dim);
 		for (int i = 0; i < NUM_LANES; i++)
-			label(args, 4.f, laneY(i), string::f("%d", i + 1).c_str(), 11.f, dim);
+			label(args, 4.f, laneY(i), string::f("%d", (module ? module->dispUnit : 0) * NUM_LANES + i + 1).c_str(), 11.f, dim);
 		const float y = TR_LABEL_Y;
 		label(args, CLOCK_X, y, "CLOCK", 8.f, dim);
 		label(args, BPM_X, y, "BPM", 8.f, dim);
@@ -728,6 +846,20 @@ struct PanelLabels : Widget {
 		label(args, SEEK_CV_X, y, "SEEK", 8.f, dim);
 		label(args, SEEK_TRIG_X, y, "TRIG", 8.f, dim);
 		label(args, POS_X, y, "POS", 8.f, dim);
+	}
+};
+
+// Over the tempo controls while chained: the first unit's tempo rules, these are ignored.
+struct LinkedShade : Widget {
+	TapeJam* module = nullptr;
+
+	void draw(const DrawArgs& args) override {
+		if (!module || module->dispUnit == 0)
+			return;
+		nvgBeginPath(args.vg);
+		nvgRoundedRect(args.vg, 0, 0, box.size.x, box.size.y, 2.f);
+		nvgFillColor(args.vg, nvgRGBA(0x05, 0x0a, 0x14, 0xb0));
+		nvgFill(args.vg);
 	}
 };
 
@@ -743,6 +875,7 @@ struct TapeJamWidget : ModuleWidget {
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/TapeJam.svg")));
 
 		PanelLabels* labels = new PanelLabels;
+		labels->module = module;
 		labels->box.size = box.size;
 		addChild(labels);
 
@@ -791,6 +924,12 @@ struct TapeJamWidget : ModuleWidget {
 		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(SEEK_TRIG_X, y)), module, TapeJam::SEEK_TRIG_INPUT));
 		addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(POS_X, y)), module, TapeJam::POS_OUTPUT));
 
+		LinkedShade* shade = new LinkedShade;
+		shade->module = module;
+		shade->box.pos = mm2px(Vec(CLOCK_X - 5.f, TR_LABEL_Y - 3.f));
+		shade->box.size = mm2px(Vec(SYNC_X + 5.f - (CLOCK_X - 5.f), TR_Y + 5.f - (TR_LABEL_Y - 3.f)));
+		addChild(shade);
+
 		TransportDisplay* td = new TransportDisplay;
 		td->module = module;
 		td->box.pos = mm2px(Vec(TRD_X0, TR_LABEL_Y - 3.f));
@@ -798,16 +937,27 @@ struct TapeJamWidget : ModuleWidget {
 		addChild(td);
 	}
 
+	int namedUnit = 0;
+
 	void step() override {
-		if (module)
-			getModule<TapeJam>()->collectGarbage();
+		if (TapeJam* m = getModule<TapeJam>()) {
+			m->collectGarbage();
+			if (m->dispUnit != namedUnit) {
+				namedUnit = m->dispUnit;
+				m->nameControls(namedUnit);
+			}
+		}
 		ModuleWidget::step();
 	}
 
 	void appendContextMenu(Menu* menu) override {
 		TapeJam* m = getModule<TapeJam>();
 		menu->addChild(new MenuSeparator);
-		menu->addChild(createBoolPtrMenuItem("Loop (wrap to start at the end of the longest stem)", "", &m->loop));
+		const int unit = m->dispUnit;
+		if (unit > 0)
+			menu->addChild(createMenuLabel(string::f("Linked as lanes %d-%d: tempo and loop follow the first Tracker", unit * NUM_LANES + 1, unit * NUM_LANES + NUM_LANES)));
+		else
+			menu->addChild(createBoolPtrMenuItem("Loop (wrap to start at the end of the longest stem)", "", &m->loop));
 		menu->addChild(createMenuItem("Load folder of stems (first 6 WAVs)...", "", [=]() { openFolderDialog(m); }));
 		menu->addChild(createMenuItem("Clear all stems", "", [=]() {
 			for (int i = 0; i < NUM_LANES; i++)
@@ -816,7 +966,7 @@ struct TapeJamWidget : ModuleWidget {
 		for (int i = 0; i < NUM_LANES; i++) {
 			Sample* s = m->current[i].load();
 			std::string name = (s && s->frames > 0) ? s->name : "empty";
-			menu->addChild(createSubmenuItem(string::f("Lane %d", i + 1), name, [=](Menu* sub) {
+			menu->addChild(createSubmenuItem(string::f("Lane %d", unit * NUM_LANES + i + 1), name, [=](Menu* sub) {
 				sub->addChild(createMenuItem("Load WAV...", "", [=]() { openLoadDialog(m, i); }));
 				sub->addChild(createMenuItem("Clear", "", [=]() { m->loadLane(i, ""); }));
 			}));
