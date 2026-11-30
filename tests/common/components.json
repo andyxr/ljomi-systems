@@ -1,0 +1,52 @@
+{
+  "specVersion": 1,
+  "components": {
+    "TestKnob": {
+      "type": "knob",
+      "below": [
+        "tests/common/svg/knob_bg.svg"
+      ],
+      "svg": "tests/common/svg/knob.svg",
+      "above": [
+        "tests/common/svg/knob_fg.svg"
+      ],
+      "footprint": 10.6,
+      "minAngle": -135,
+      "maxAngle": 135
+    },
+    "TestJack": {
+      "type": "port",
+      "svg": "tests/common/svg/jack.svg",
+      "footprint": 8.2,
+      "shadow": false
+    },
+    "TestSwitch": {
+      "type": "switch",
+      "frames": [
+        "tests/common/svg/sw_0.svg",
+        "tests/common/svg/sw_1.svg"
+      ],
+      "shadow": false
+    },
+    "TestButton": {
+      "type": "button",
+      "frames": [
+        "tests/common/svg/sw_0.svg",
+        "tests/common/svg/sw_1.svg"
+      ]
+    },
+    "TestLitLatch": {
+      "type": "button",
+      "frames": [
+        "tests/common/svg/sw_0.svg"
+      ],
+      "latch": true,
+      "lit": true
+    },
+    "TestOwn": {
+      "type": "port",
+      "svg": "tests/common/svg/jack.svg",
+      "external": true
+    }
+  }
+}
