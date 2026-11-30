@@ -1,8 +1,13 @@
 #!/usr/bin/env node
-// Scaffolds a new module in the Ljomi Systems plugin, ready to build:
+// Scaffolds a new module in the Ljomi Systems plugin, starting from a skin, ready to build:
 //   node tools/new_module.mjs <Slug> [--name="Display Name"] [--hp=10] [--desc="One line"] [--tags=Tag1,Tag2] [--dry-run]
-// Creates src/<slug>/<Slug>.cpp, res/<Slug>.svg and docs/<Slug>.md, registers the model in src/plugin.hpp and
-// src/plugin.cpp, and appends the module to plugin.json. Then: sh build.sh devinstall, and the module is in Rack.
+// Creates design/<slug>/<Slug>.skin.json (the panel: interface, placement, theme, labels), generates
+// src/<slug>/<Slug>Skin.hpp from it (tools/gen_skin.mjs), and writes src/<slug>/<Slug>.cpp using that header, plus
+// res/<Slug>.svg and docs/<Slug>.md. Registers the model in src/plugin.hpp and src/plugin.cpp and appends it to
+// plugin.json. Then: sh build.sh devinstall, and the (empty) module is in Rack.
+//
+// Designing the panel: open this repo's root folder in rack-skin-editor, edit design/<slug>/<Slug>.skin.json, then
+// node tools/gen_skin.mjs design/<slug>/<Slug>.skin.json and rebuild. Only process() and display drawing are hand-written.
 //
 // VCV Library rules this enforces: module slugs are permanent once published, may only use A-Z a-z 0-9 _ -,
 // and must not repeat any part of the plugin slug/name ("Ljomi", "Systems").
@@ -10,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -39,37 +45,53 @@ const files = {
   cpp: path.join(root, 'src', dir, slug + '.cpp'),
   svg: path.join(root, 'res', slug + '.svg'),
   doc: path.join(root, 'docs', slug + '.md'),
+  skin: path.join(root, 'design', dir, slug + '.skin.json'),
 };
+const skinHeader = path.join(root, 'src', dir, slug + 'Skin.hpp');
+if (fs.existsSync(skinHeader)) fail(path.relative(root, skinHeader) + ' already exists.');
 for (const f of Object.values(files)) if (fs.existsSync(f)) fail(path.relative(root, f) + ' already exists.');
 
 const W = +(hp * 5.08).toFixed(2), H = 128.5;
 
-// ---- module source --------------------------------------------------------
+// ---- skin: the house theme (src/common/Brand.hpp) and the title/byline brand::header() draws --------------
+// Sizes are mm (NanoVG px x 25.4 / 75). brand::header() shrinks the title to fit narrow panels; here that's static.
+const px = v => +(v * 25.4 / 75).toFixed(3);
+const title = name.toUpperCase();
+const titleSize = Math.min(px(13), +((W - 3) / (title.length * 0.75)).toFixed(3)); // ~0.75 em per capital in Unbounded
+const skin = {
+  specVersion: 1,
+  module: { slug, name, hp, ...(desc ? { description: desc } : {}), ...(tags.length ? { tags } : {}) },
+  artwork: { src: '../../res/' + slug + '.svg', runtimeLabels: true },
+  theme: {
+    fonts: { display: 'res/fonts/Unbounded-Light.ttf', text: 'res/fonts/HankenGrotesk-Medium.ttf' },
+    colors: { accent: '#9ee4aa', dim: '#8b9db3', byline: '#5f9aa6', screenFill: '#080f1e', screenEdge: '#24445a' },
+  },
+  interface: { params: [], inputs: [], outputs: [], lights: [] },
+  widgets: [],
+  labels: [
+    { text: title, x: W / 2, y: 7.5, size: titleSize, font: 'display', color: '@accent' },
+    { text: 'LJOMI SYSTEMS', x: W / 2, y: 13.6, size: px(7), font: 'text', color: '@byline', letterSpacing: px(1.5) },
+  ],
+  editor: { grid: 0.5, snap: true },
+};
+
+// ---- module source: everything describing the panel comes from the generated <Slug>Skin.hpp --------------------
 const cpp = `#include "plugin.hpp"
 #include "common/Brand.hpp"
+#include "${slug}Skin.hpp"
 
 // ${name}${desc ? ': ' + desc : ''}
-// Panel: res/${slug}.svg, ${hp} HP (${W} x ${H} mm). Positions below are in mm from the panel's top left.
-// Panel text is drawn at runtime (Rack's SVG renderer ignores <text>); see src/common/Brand.hpp.
+// Panel: design/${dir}/${slug}.skin.json (edit it in rack-skin-editor), ${hp} HP. Its enums, config calls, control
+// placement, theme and labels are generated into ${slug}Skin.hpp:
+//   node tools/gen_skin.mjs design/${dir}/${slug}.skin.json
+// Enum order is patch-file order. The editor appends new entries and gen_skin refuses to change published ones.
 
-struct ${slug} : Module {
-	// Append new IDs at the end of each enum and never reorder or remove them: patches save controls by index.
-	enum ParamId { PARAMS_LEN };
-	enum InputId { INPUTS_LEN };
-	enum OutputId { OUTPUTS_LEN };
-	enum LightId { LIGHTS_LEN };
-
+struct ${slug} : Module, ${slug}Skin {
 	${slug}() {
-		config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
+		configure(this);
 	}
 
 	void process(const ProcessArgs& args) override {
-	}
-};
-
-struct ${slug}Labels : Widget {
-	void draw(const DrawArgs& args) override {
-		brand::header(args.vg, "${name.toUpperCase().replace(/"/g, '\\"')}", ${W}f);
 	}
 };
 
@@ -78,12 +100,17 @@ struct ${slug}Widget : ModuleWidget {
 		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/${slug}.svg")));
 
-		${slug}Labels* labels = new ${slug}Labels;
+		// Panel text from the skin (Rack's SVG renderer ignores <text>).
+		${slug}SkinLabels* labels = new ${slug}SkinLabels;
 		labels->box.size = box.size;
 		addChild(labels);
 
-		// e.g. addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(x, y)), module, ${slug}::SOME_PARAM));
+		${slug}Skin::addWidgets(this, module);
 	}
+
+	// Each display (code-drawn screen) in the skin is placed through a method named after its class, e.g.
+	//   void addScopeDisplay(int index, math::Rect box) { ScopeDisplay* d = new ScopeDisplay; d->box = box; addChild(d); }
+	// (draw it with brand::screen() from src/common/Brand.hpp).
 };
 
 Model* model${slug} = createModel<${slug}, ${slug}Widget>("${slug}");
@@ -126,6 +153,7 @@ if (manifest.manualUrl) entry.manualUrl = manifest.sourceUrl.replace(/\/$/, '') 
 manifest.modules.push(entry);
 
 const writes = [
+  [files.skin, JSON.stringify(skin, null, 2) + '\n'],
   [files.cpp, cpp], [files.svg, svg], [files.doc, doc],
   [hppPath, hpp], [cppPath, pcpp], [manifestPath, JSON.stringify(manifest, null, 2) + '\n'],
 ];
@@ -138,7 +166,16 @@ for (const [f, text] of writes) {
   fs.writeFileSync(f, text);
   console.log('wrote ' + path.relative(root, f));
 }
-if (!dry) {
-  console.log('\nNext: draw res/' + slug + '.svg (node tools/check_panel.mjs lints it), add controls in src/' + dir + '/' + slug + '.cpp,');
-  console.log('then sh build.sh devinstall. Before publishing: bump "version" in plugin.json (a new module = minor bump).');
+const skinRel = 'design/' + dir + '/' + slug + '.skin.json';
+if (dry) {
+  console.log('--- then: node tools/gen_skin.mjs ' + skinRel + ' (writes src/' + dir + '/' + slug + 'Skin.hpp)');
+} else {
+  execFileSync(process.execPath, [path.join(root, 'tools/gen_skin.mjs'), files.skin], { cwd: root, stdio: 'inherit' });
+  console.log('\nNext:');
+  console.log('  1. Draw res/' + slug + '.svg (node tools/check_panel.mjs lints it).');
+  console.log('  2. Open this folder in rack-skin-editor and design ' + skinRel + ': controls, names, config, labels.');
+  console.log('  3. node tools/gen_skin.mjs ' + skinRel + '   (after every skin change)');
+  console.log('  4. Write process() in src/' + dir + '/' + slug + '.cpp, then sh build.sh devinstall.');
+  console.log('Before publishing: mark the interface published in the editor, regenerate, and bump "version" in plugin.json');
+  console.log('(a new module = minor bump).');
 }
