@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="53.14961px" height="53.14961px" viewBox="0 0 35.99997 35.99997" role="img" aria-labelledby="title desc">
+<title id="title">MacOS8_KnobLarge_bg.svg</title><desc id="desc">Stationary Mac OS 8 platinum knob body and fixed highlight. Assign as the knob background SVG.</desc>
+<defs>
+ <linearGradient id="platinum" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#e6e6e6"/><stop offset=".7" stop-color="#bcbcbc"/><stop offset="1" stop-color="#f4f4f4"/></linearGradient>
+ <linearGradient id="darkmetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7f7f7"/><stop offset=".48" stop-color="#777"/><stop offset=".54" stop-color="#424242"/><stop offset="1" stop-color="#d1d1d1"/></linearGradient>
+ <radialGradient id="knob" cx=".31" cy=".2" r=".85"><stop stop-color="#fff"/><stop offset=".22" stop-color="#d7d7d7"/><stop offset=".58" stop-color="#919191"/><stop offset=".8" stop-color="#555"/><stop offset="1" stop-color="#222"/></radialGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8dd7ff"/><stop offset=".45" stop-color="#1988db"/><stop offset="1" stop-color="#07508e"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".55"/></filter>
+</defs><circle cx="17.999985" cy="18.999985" r="15.479987099999999" fill="#555" opacity=".38" filter="url(#shadow)"/>
+<circle cx="17.999985" cy="17.999985" r="15.479987099999999" fill="url(#darkmetal)" stroke="#555" stroke-width=".65"/>
+<circle cx="17.999985" cy="17.999985" r="13.312788905999998" fill="url(#knob)" stroke="#eee" stroke-width=".4"/>
+<path d="M 9.021592482 11.498390418 A 11.455190453999998 11.455190453999998 0 0 1 20.786382678 7.16399403" fill="none" stroke="#fff" stroke-width="0.89999925" opacity=".72"/>
+<circle cx="17.999985" cy="17.999985" r="2.7863976779999997" fill="#aaa" stroke="#555" stroke-width=".4"/></svg>

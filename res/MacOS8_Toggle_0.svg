@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="14px" height="20.641px" viewBox="0 0 14 20.641" role="img" aria-labelledby="title desc">
+<title id="title">MacOS8_Toggle_0.svg</title><desc id="desc">Three-position platinum toggle switch state.</desc>
+<defs>
+ <linearGradient id="platinum" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#e6e6e6"/><stop offset=".7" stop-color="#bcbcbc"/><stop offset="1" stop-color="#f4f4f4"/></linearGradient>
+ <linearGradient id="darkmetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7f7f7"/><stop offset=".48" stop-color="#777"/><stop offset=".54" stop-color="#424242"/><stop offset="1" stop-color="#d1d1d1"/></linearGradient>
+ <radialGradient id="knob" cx=".31" cy=".2" r=".85"><stop stop-color="#fff"/><stop offset=".22" stop-color="#d7d7d7"/><stop offset=".58" stop-color="#919191"/><stop offset=".8" stop-color="#555"/><stop offset="1" stop-color="#222"/></radialGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8dd7ff"/><stop offset=".45" stop-color="#1988db"/><stop offset="1" stop-color="#07508e"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".55"/></filter>
+</defs><ellipse cx="7" cy="18.9" rx="6.5" ry="1.2" fill="#555" opacity=".35"/>
+<rect x="1.1" y="1" width="11.8" height="18.2" rx="5.8" fill="url(#platinum)" stroke="#666" stroke-width=".65"/>
+<path d="M3 10h8" stroke="#777" stroke-width="1.2"/>
+<g transform="rotate(-24 7 10.1)"><path d="M7 10.4 7 4.9" stroke="#333" stroke-width="2.3"/><path d="M7 10.4 7 4.9" stroke="#f7f7f7" stroke-width=".75"/><ellipse cx="7" cy="4.6" rx="2.1" ry="2.8" fill="url(#darkmetal)" stroke="#555" stroke-width=".5"/><ellipse cx="6.4" cy="3.7" rx=".55" ry=".9" fill="#fff" opacity=".8"/></g></svg>

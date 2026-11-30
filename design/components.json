@@ -1,0 +1,40 @@
+{
+  "specVersion": 1,
+  "components": {
+    "LargeMacKnob": {
+      "type": "knob",
+      "svg": "res/components/LargeMacKnob.svg",
+      "below": [
+        "res/components/LargeMacKnob_bg.svg"
+      ],
+      "footprint": 18,
+      "minAngle": -135,
+      "maxAngle": 135
+    },
+    "MacJack": {
+      "type": "port",
+      "svg": "res/components/MacJack.svg",
+      "footprint": 8
+    },
+    "StandardMacKnob": {
+      "type": "knob",
+      "svg": "res/components/StandardMacKnob.svg",
+      "below": [
+        "res/components/StandardMacKnob_bg.svg"
+      ],
+      "footprint": 10,
+      "minAngle": -135,
+      "maxAngle": 135
+    },
+    "Mac2StateButton": {
+      "type": "button",
+      "frames": [
+        "res/components/Mac2StateButton_0.svg",
+        "res/components/Mac2StateButton_1.svg"
+      ],
+      "footprint": 6,
+      "latch": true,
+      "lit": true
+    }
+  }
+}
