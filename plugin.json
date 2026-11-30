@@ -7,9 +7,9 @@
   "author": "Andy Deighton",
   "authorEmail": "",
   "authorUrl": "https://ljomi-systems.com",
-  "pluginUrl": "https://github.com/andyxr/ljomi_tracker",
-  "manualUrl": "https://github.com/andyxr/ljomi_tracker#readme",
-  "sourceUrl": "https://github.com/andyxr/ljomi_tracker",
+  "pluginUrl": "https://github.com/andyxr/ljomi-systems",
+  "manualUrl": "https://github.com/andyxr/ljomi-systems#readme",
+  "sourceUrl": "https://github.com/andyxr/ljomi-systems",
   "donateUrl": "",
   "changelogUrl": "",
   "modules": [
@@ -21,7 +21,7 @@
         "Sampler",
         "Effect"
       ],
-      "manualUrl": "https://github.com/andyxr/ljomi_tracker/blob/main/docs/Tracker.md"
+      "manualUrl": "https://github.com/andyxr/ljomi-systems/blob/main/docs/Tracker.md"
     }
   ]
 }
