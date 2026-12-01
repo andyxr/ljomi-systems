@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Checks panel SVGs for things Rack's renderer (nanosvg) can't draw.
-//   node tools/check_panel.mjs [file.svg ...]   (default: res/*.svg)
+//   node tools/check_panel.mjs [--fix] [file.svg ...]   (default: res/*.svg)
+// --fix rewrites the root <svg> to width="<W>mm" height="128.5mm" viewBox="0 0 <W> 128.5" when an editor saved it
+// without units (SVG-Edit writes width="50.8" height="128.5" and drops the viewBox, which Rack reads as pixels).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HP = 5.08, H = 128.5; // Eurorack: panels are whole HP wide and 128.5 mm tall
-let files = process.argv.slice(2);
+const fix = process.argv.includes('--fix');
+let files = process.argv.slice(2).filter(a => a !== '--fix');
 if (!files.length)
   files = fs.readdirSync(path.join(root, 'res')).filter(f => f.endsWith('.svg')).map(f => path.join(root, 'res', f));
 
@@ -32,18 +35,51 @@ const RULES = [
   [/<pattern\b/, 'warn', 'uses pattern fills: they will not render.'],
 ];
 
+function attr(tag, k) { return (tag.match(new RegExp('\\s' + k + '\\s*=\\s*["\']([^"\']*)["\']')) || [])[1]; }
+function unitless(v) { const m = v && /^\s*([\d.]+)\s*(px)?\s*$/.exec(v); return m ? parseFloat(m[1]) : null; }
+
+// A root saved without units but drawn in mm (height 128.5): restore the mm size and a matching viewBox.
+// Returns the fixed text, or null when there's nothing this can safely fix.
+function fixRoot(text) {
+  const tag = (text.match(/<svg\b[^>]*>/) || [''])[0];
+  if (!tag || /\swidth="[\d.]+mm"/.test(tag)) return null;
+  const vb = (attr(tag, 'viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  const w = unitless(attr(tag, 'width')) ?? (vb.length === 4 ? vb[2] : null);
+  const h = unitless(attr(tag, 'height')) ?? (vb.length === 4 ? vb[3] : null);
+  if (w == null || h == null || Math.abs(h - H) > 0.05) return null;
+  const hp = Math.round(w / HP);
+  if (!hp || Math.abs(w - hp * HP) > 0.05) return null;
+  const W = +(hp * HP).toFixed(2);
+  let t = tag.replace(/\s(width|height|viewBox)\s*=\s*("[^"]*"|'[^']*')/g, '');
+  t = t.replace(/^<svg\b/, '<svg width="' + W + 'mm" height="' + H + 'mm" viewBox="0 0 ' + W + ' ' + H + '"');
+  return text.replace(tag, () => t);
+}
+
 let bad = 0;
 for (const f of files) {
-  const raw = fs.readFileSync(f, 'utf8');
-  const svg = stripHidden(raw);
+  let raw = fs.readFileSync(f, 'utf8');
   const issues = [];
+  if (fix) {
+    const fixed = fixRoot(raw);
+    if (fixed) { fs.writeFileSync(f, fixed); raw = fixed; console.log(path.relative(root, f) + ': fixed the root <svg> size'); }
+  }
+  const svg = stripHidden(raw);
   const tag = (raw.match(/<svg\b[^>]*>/) || [''])[0];
   const w = (tag.match(/\swidth="([\d.]+)mm"/) || [])[1], h = (tag.match(/\sheight="([\d.]+)mm"/) || [])[1];
-  if (!w || !h) issues.push(['warn', 'width/height are not in mm; expected N x ' + HP + 'mm by ' + H + 'mm.']);
-  else {
+  const vb = (attr(tag, 'viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if (!w || !h) {
+    const uw = unitless(attr(tag, 'width')), uh = unitless(attr(tag, 'height'));
+    if (uw != null && uh != null && Math.abs(uh - H) < 0.05)
+      issues.push(['error', 'width/height have no units (' + uw + ' x ' + uh + '), so Rack reads them as pixels and draws the panel '
+        + +(uw * 25.4 / 75).toFixed(1) + ' mm wide. SVG-Edit saves panels this way: run with --fix after saving.']);
+    else issues.push(['warn', 'width/height are not in mm; expected N x ' + HP + 'mm by ' + H + 'mm.']);
+  } else {
     const hp = Math.round(w / HP);
     if (Math.abs(w - hp * HP) > 0.05) issues.push(['error', 'width ' + w + ' mm is not a whole number of HP (' + HP + ' mm each).']);
     if (Math.abs(h - H) > 0.05) issues.push(['error', 'height is ' + h + ' mm; expected ' + H + ' mm.']);
+    if (vb.length !== 4 || Math.abs(vb[2] - w) > 0.01 || Math.abs(vb[3] - h) > 0.01)
+      issues.push(['warn', 'the viewBox is not in mm (' + (vb.length === 4 ? vb[2] + ' x ' + vb[3] : 'none') + '), so the coordinates an SVG editor shows '
+        + 'won\'t match rack-skin-editor\'s. Expected viewBox="0 0 ' + +w + ' ' + +h + '" (1 unit = 1 mm).']);
   }
   if (/id="guides"/.test(svg)) issues.push(['warn', 'the GUIDES layer is still visible; hide or delete it.']);
   for (const [re, level, msg] of RULES) if (re.test(svg)) issues.push([level, msg]);
