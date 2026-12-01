@@ -1,43 +1,43 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="187.96mm" height="128.5mm" viewBox="0 0 555 379.429134">
+<svg xmlns="http://www.w3.org/2000/svg" width="187.96mm" height="128.5mm" viewBox="0 0 187.96 128.5">
   <g id="platinum-panel">
-    <rect width="555" height="379.429134" fill="#c6c6c6" />
-    <path d="M 0.5 378.929 V 0.5 H 554.5" fill="none" stroke="#ffffff" />
-    <path d="M 554.5 0.5 V 378.929 H 0.5" fill="none" stroke="#666666" />
-    <path d="M 2 377.429 V 2 H 553" fill="none" stroke="#dedede" />
-    <path d="M 553 2 V 377.429 H 2" fill="none" stroke="#999999" />
+    <rect width="187.96" height="128.5" fill="#c6c6c6" />
+    <path d="M 0.1693 128.3306 V 0.1693 H 187.7907" fill="none" stroke="#ffffff" stroke-width="0.3387" />
+    <path d="M 187.7907 0.1693 V 128.3306 H 0.1693" fill="none" stroke="#666666" stroke-width="0.3387" />
+    <path d="M 0.6773 127.8226 V 0.6773 H 187.2827" fill="none" stroke="#dedede" stroke-width="0.3387" />
+    <path d="M 187.2827 0.6773 V 127.8226 H 0.6773" fill="none" stroke="#999999" stroke-width="0.3387" />
   </g>
   <g id="window-frame">
-    <rect x="7.5" y="19.5" width="541" height="340" fill="#777777" />
-    <rect x="5.5" y="17.5" width="541" height="340" fill="#cccccc" stroke="#333333" />
-    <path d="M 6.5 356.5 V 18.5 H 545.5" fill="none" stroke="#ffffff" />
-    <path d="M 545.5 18.5 V 356.5 H 6.5" fill="none" stroke="#888888" />
+    <rect x="2.54" y="6.604" width="183.2187" height="115.1467" fill="#777777" />
+    <rect x="1.8627" y="5.9267" width="183.2187" height="115.1467" fill="#cccccc" stroke="#333333" stroke-width="0.3387" />
+    <path d="M 2.2013 120.7347 V 6.2653 H 184.7427" fill="none" stroke="#ffffff" stroke-width="0.3387" />
+    <path d="M 184.7427 6.2653 V 120.7347 H 2.2013" fill="none" stroke="#888888" stroke-width="0.3387" />
   </g>
   <g id="striped-title-bar">
-    <rect x="8" y="20" width="536" height="23" fill="#cccccc" />
-    <path d="M 11 23.5 H 541 M 11 26.5 H 541 M 11 29.5 H 541 M 11 32.5 H 541 M 11 35.5 H 541 M 11 38.5 H 541" fill="none" stroke="#888888" />
-    <path d="M 11 24.5 H 541 M 11 27.5 H 541 M 11 30.5 H 541 M 11 33.5 H 541 M 11 36.5 H 541 M 11 39.5 H 541" fill="none" stroke="#eeeeee" />
-    <rect x="131.475" y="21" width="292.05" height="20" fill="#cccccc" />
-    <path d="M 8 43.5 H 544" stroke="#555555" />
-    <path d="M 8 44.5 H 544" stroke="#ffffff" />
+    <rect x="2.7093" y="6.7733" width="181.5253" height="7.7893" fill="#cccccc" />
+    <path d="M 3.7253 7.9587 H 183.2187 M 3.7253 8.9747 H 183.2187 M 3.7253 9.9907 H 183.2187 M 3.7253 11.0067 H 183.2187 M 3.7253 12.0227 H 183.2187 M 3.7253 13.0387 H 183.2187" fill="none" stroke="#888888" stroke-width="0.3387" />
+    <path d="M 3.7253 8.2973 H 183.2187 M 3.7253 9.3133 H 183.2187 M 3.7253 10.3293 H 183.2187 M 3.7253 11.3453 H 183.2187 M 3.7253 12.3613 H 183.2187 M 3.7253 13.3773 H 183.2187" fill="none" stroke="#eeeeee" stroke-width="0.3387" />
+    <rect x="44.5262" y="7.112" width="98.9076" height="6.7733" fill="#cccccc" />
+    <path d="M 2.7093 14.732 H 184.2347" stroke="#555555" stroke-width="0.3387" />
+    <path d="M 2.7093 15.0707 H 184.2347" stroke="#ffffff" stroke-width="0.3387" />
   </g>
   <g id="recessed-control-field">
-    <rect x="11.5" y="50.5" width="529" height="282" fill="#b5b5b5" stroke="#888888" />
-    <path d="M 12.5 331.5 V 51.5 H 539.5" fill="none" stroke="#666666" />
-    <rect x="14" y="53" width="524" height="277" fill="#dddddd" />
-    <path d="M 11.5 333.5 H 541.5 V 50.5" fill="none" stroke="#ffffff" />
-    <path d="M 14.5 329.5 H 537.5 V 53.5" fill="none" stroke="#eeeeee" />
+    <rect x="3.8947" y="17.1027" width="179.1547" height="95.504" fill="#b5b5b5" stroke="#888888" stroke-width="0.3387" />
+    <path d="M 4.2333 112.268 V 17.4413 H 182.7107" fill="none" stroke="#666666" stroke-width="0.3387" />
+    <rect x="4.7413" y="17.9493" width="177.4613" height="93.8107" fill="#dddddd" />
+    <path d="M 3.8947 112.9453 H 183.388 V 17.1027" fill="none" stroke="#ffffff" stroke-width="0.3387" />
+    <path d="M 4.9107 111.5907 H 182.0333 V 18.1187" fill="none" stroke="#eeeeee" stroke-width="0.3387" />
   </g>
   <g id="footer-detail">
-    <path d="M 10 340.5 H 542" stroke="#888888" />
-    <path d="M 10 341.5 H 542" stroke="#ffffff" />
-    <rect x="14" y="347" width="5" height="3" fill="#64a54b" />
-    <rect x="19" y="347" width="5" height="3" fill="#efd24e" />
-    <rect x="24" y="347" width="5" height="3" fill="#df9344" />
-    <rect x="29" y="347" width="5" height="3" fill="#c85c58" />
-    <rect x="34" y="347" width="5" height="3" fill="#a36caa" />
-    <rect x="39" y="347" width="5" height="3" fill="#5e91bd" />
-    <path d="M 530 351 L 538 343 M 534 351 L 538 347" stroke="#888888" fill="none" />
-    <path d="M 531 351 L 538 344 M 535 351 L 538 348" stroke="#ffffff" fill="none" />
+    <path d="M 3.3867 115.316 H 183.5573" stroke="#888888" stroke-width="0.3387" />
+    <path d="M 3.3867 115.6547 H 183.5573" stroke="#ffffff" stroke-width="0.3387" />
+    <rect x="4.7413" y="117.5173" width="1.6933" height="1.016" fill="#64a54b" />
+    <rect x="6.4347" y="117.5173" width="1.6933" height="1.016" fill="#efd24e" />
+    <rect x="8.128" y="117.5173" width="1.6933" height="1.016" fill="#df9344" />
+    <rect x="9.8213" y="117.5173" width="1.6933" height="1.016" fill="#c85c58" />
+    <rect x="11.5147" y="117.5173" width="1.6933" height="1.016" fill="#a36caa" />
+    <rect x="13.208" y="117.5173" width="1.6933" height="1.016" fill="#5e91bd" />
+    <path d="M 179.4933 118.872 L 182.2027 116.1627 M 180.848 118.872 L 182.2027 117.5173" stroke="#888888" fill="none" stroke-width="0.3387" />
+    <path d="M 179.832 118.872 L 182.2027 116.5013 M 181.1867 118.872 L 182.2027 117.856" stroke="#ffffff" fill="none" stroke-width="0.3387" />
   </g>
 </svg>

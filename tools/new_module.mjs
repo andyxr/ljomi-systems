@@ -210,7 +210,7 @@ if (dry) {
     catch { console.warn('new_module: the panel template has problems (above); fix ' + templateRel + ' too.'); }
   }
   console.log('\nNext:');
-  console.log('  1. Draw res/' + slug + '.svg (node tools/check_panel.mjs lints it).');
+  console.log('  1. Draw res/' + slug + '.svg (node tools/check_panel.mjs lints it; add --fix after saving from SVG-Edit).');
   console.log('  2. Open this folder in rack-skin-editor and design ' + skinRel + ': controls, names, config, labels.');
   console.log('  3. node tools/gen_skin.mjs ' + skinRel + '   (after every skin change)');
   console.log('  4. Write process() in src/' + dir + '/' + slug + '.cpp, then sh build.sh devinstall.');

@@ -30,7 +30,7 @@ node tools/new_module.mjs Echo --name="Echo" --hp=10 --desc="One-line descriptio
 ```
 
 This creates `src/echo/Echo.cpp` (module, widget and runtime title in the house style), a `res/Echo.svg` panel of
-the right width (from `tools/templates/panel-<hp>hp.svg` if there is one, else plain) and `docs/Echo.md`, registers the model in `src/plugin.hpp`/`plugin.cpp` and adds it to
+the right width (from `tools/templates/<hp>hp.svg` if there is one, else plain) and `docs/Echo.md`, registers the model in `src/plugin.hpp`/`plugin.cpp` and adds it to
 `plugin.json`. It builds as is. Module slugs are permanent once published and must not repeat "Ljomi" or "Systems"
 (VCV Library rule); the script checks both. Add a row to the table above.
 
@@ -46,7 +46,7 @@ One folder per module, shared code in `common`:
 - `src/common/`: shared by all modules. `Brand.hpp` holds fonts, colours, runtime panel text and screen frames;
   `dr_wav.h` is [dr_wav](https://github.com/mackron/dr_libs) (public domain / MIT-0)
 - `res/<Module>.svg`: panels; `res/fonts/` are shared. `node tools/check_panel.mjs` lints every panel for things Rack
-  can't render
+  can't render and for coordinates that aren't in mm; `--fix` restores the mm size after saving from SVG-Edit
 - `docs/<Module>.md`: user manuals; images in `docs/images/<module>/`
 - `src/tracker/`: Tracker. `FluxEngine.hpp` is the playback/effects engine (no Rack dependency, unit-tested),
   `Chain.hpp` the expander chaining, `Tracker.cpp` the module and widgets
