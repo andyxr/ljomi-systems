@@ -1,43 +1,105 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="137.16mm" height="128.5mm" viewBox="0 0 137.16 128.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="137.16mm" height="128.5mm" viewBox="0 0 405 379.429134">
   <g id="platinum-panel">
-    <rect width="137.16" height="128.5" fill="#c6c6c6" />
-    <path d="M 0.1693 128.3306 V 0.1693 H 136.9907" fill="none" stroke="#ffffff" stroke-width="0.3387" />
-    <path d="M 136.9907 0.1693 V 128.3306 H 0.1693" fill="none" stroke="#666666" stroke-width="0.3387" />
-    <path d="M 0.6773 127.8226 V 0.6773 H 136.4827" fill="none" stroke="#dedede" stroke-width="0.3387" />
-    <path d="M 136.4827 0.6773 V 127.8226 H 0.6773" fill="none" stroke="#999999" stroke-width="0.3387" />
+    <rect width="405" height="379.429134" fill="#c6c6c6" />
+    <path d="M 0.5 378.929 V 0.5 H 404.5" fill="none" stroke="#ffffff" />
+    <path d="M 404.5 0.5 V 378.929 H 0.5" fill="none" stroke="#666666" />
+    <path d="M 2 377.429 V 2 H 403" fill="none" stroke="#dedede" />
+    <path d="M 403 2 V 377.429 H 2" fill="none" stroke="#999999" />
   </g>
   <g id="window-frame">
-    <rect x="2.54" y="6.604" width="132.4187" height="115.1467" fill="#777777" />
-    <rect x="1.8627" y="5.9267" width="132.4187" height="115.1467" fill="#cccccc" stroke="#333333" stroke-width="0.3387" />
-    <path d="M 2.2013 120.7347 V 6.2653 H 133.9427" fill="none" stroke="#ffffff" stroke-width="0.3387" />
-    <path d="M 133.9427 6.2653 V 120.7347 H 2.2013" fill="none" stroke="#888888" stroke-width="0.3387" />
+    <rect x="7.5" y="19.5" width="391" height="340" fill="#777777" />
+    <rect x="5.5" y="17.5" width="391" height="340" fill="#cccccc" stroke="#333333" />
+    <path d="M 6.5 356.5 V 18.5 H 395.5" fill="none" stroke="#ffffff" />
+    <path d="M 395.5 18.5 V 356.5 H 6.5" fill="none" stroke="#888888" />
   </g>
   <g id="striped-title-bar">
-    <rect x="2.7093" y="6.7733" width="130.7253" height="7.7893" fill="#cccccc" />
-    <path d="M 3.7253 7.9587 H 132.4187 M 3.7253 8.9747 H 132.4187 M 3.7253 9.9907 H 132.4187 M 3.7253 11.0067 H 132.4187 M 3.7253 12.0227 H 132.4187 M 3.7253 13.0387 H 132.4187" fill="none" stroke="#888888" stroke-width="0.3387" />
-    <path d="M 3.7253 8.2973 H 132.4187 M 3.7253 9.3133 H 132.4187 M 3.7253 10.3293 H 132.4187 M 3.7253 11.3453 H 132.4187 M 3.7253 12.3613 H 132.4187 M 3.7253 13.3773 H 132.4187" fill="none" stroke="#eeeeee" stroke-width="0.3387" />
-    <rect x="33.0962" y="7.112" width="70.9676" height="6.7733" fill="#cccccc" />
-    <path d="M 2.7093 14.732 H 133.4347" stroke="#555555" stroke-width="0.3387" />
-    <path d="M 2.7093 15.0707 H 133.4347" stroke="#ffffff" stroke-width="0.3387" />
+    <rect x="8" y="20" width="386" height="23" fill="#cccccc" />
+    <path d="M 11 23.5 H 391 M 11 26.5 H 391 M 11 29.5 H 391 M 11 32.5 H 391 M 11 35.5 H 391 M 11 38.5 H 391" fill="none" stroke="#888888" />
+    <path d="M 11 24.5 H 391 M 11 27.5 H 391 M 11 30.5 H 391 M 11 33.5 H 391 M 11 36.5 H 391 M 11 39.5 H 391" fill="none" stroke="#eeeeee" />
+    <rect x="97.725" y="21" width="209.55" height="20" fill="#cccccc" />
+    <path d="M 8 43.5 H 394" stroke="#555555" />
+    <path d="M 8 44.5 H 394" stroke="#ffffff" />
   </g>
   <g id="recessed-control-field">
-    <rect x="3.8947" y="17.1027" width="128.3547" height="95.504" fill="#b5b5b5" stroke="#888888" stroke-width="0.3387" />
-    <path d="M 4.2333 112.268 V 17.4413 H 131.9107" fill="none" stroke="#666666" stroke-width="0.3387" />
-    <rect x="4.7413" y="17.9493" width="126.6613" height="93.8107" fill="#dddddd" />
-    <path d="M 3.8947 112.9453 H 132.588 V 17.1027" fill="none" stroke="#ffffff" stroke-width="0.3387" />
-    <path d="M 4.9107 111.5907 H 131.2333 V 18.1187" fill="none" stroke="#eeeeee" stroke-width="0.3387" />
+    <rect x="11.5" y="50.5" width="379" height="282" fill="#b5b5b5" stroke="#888888" />
+    <path d="M 12.5 331.5 V 51.5 H 389.5" fill="none" stroke="#666666" />
+    <rect x="14" y="53" width="374" height="277" fill="#dddddd" />
+    <path d="M 11.5 333.5 H 391.5 V 50.5" fill="none" stroke="#ffffff" />
+    <path d="M 14.5 329.5 H 387.5 V 53.5" fill="none" stroke="#eeeeee" />
   </g>
   <g id="footer-detail">
-    <path d="M 3.3867 115.316 H 132.7573" stroke="#888888" stroke-width="0.3387" />
-    <path d="M 3.3867 115.6547 H 132.7573" stroke="#ffffff" stroke-width="0.3387" />
-    <rect x="4.7413" y="117.5173" width="1.6933" height="1.016" fill="#64a54b" />
-    <rect x="6.4347" y="117.5173" width="1.6933" height="1.016" fill="#efd24e" />
-    <rect x="8.128" y="117.5173" width="1.6933" height="1.016" fill="#df9344" />
-    <rect x="9.8213" y="117.5173" width="1.6933" height="1.016" fill="#c85c58" />
-    <rect x="11.5147" y="117.5173" width="1.6933" height="1.016" fill="#a36caa" />
-    <rect x="13.208" y="117.5173" width="1.6933" height="1.016" fill="#5e91bd" />
-    <path d="M 128.6933 118.872 L 131.4027 116.1627 M 130.048 118.872 L 131.4027 117.5173" stroke="#888888" fill="none" stroke-width="0.3387" />
-    <path d="M 129.032 118.872 L 131.4027 116.5013 M 130.3867 118.872 L 131.4027 117.856" stroke="#ffffff" fill="none" stroke-width="0.3387" />
+    <path d="M 10 340.5 H 392" stroke="#888888" />
+    <path d="M 10 341.5 H 392" stroke="#ffffff" />
+    <rect x="14" y="347" width="5" height="3" fill="#64a54b" />
+    <rect x="19" y="347" width="5" height="3" fill="#efd24e" />
+    <rect x="24" y="347" width="5" height="3" fill="#df9344" />
+    <rect x="29" y="347" width="5" height="3" fill="#c85c58" />
+    <rect x="34" y="347" width="5" height="3" fill="#a36caa" />
+    <rect x="39" y="347" width="5" height="3" fill="#5e91bd" />
+    <path d="M 380 351 L 388 343 M 384 351 L 388 347" stroke="#888888" fill="none" />
+    <path d="M 381 351 L 388 344 M 385 351 L 388 348" stroke="#ffffff" fill="none" />
+  </g>
+  <g id="aurora-logo" transform="translate(186.064541 360.7) scale(0.024883359) translate(-5 -10)">
+    <defs>
+      <linearGradient id="outer" x1="450" y1="40" x2="204" y2="637" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#104957" />
+        <stop offset=".24" stop-color="#087675" />
+        <stop offset=".35" stop-color="#05a879" />
+        <stop offset=".53" stop-color="#044b5c" />
+        <stop offset=".76" stop-color="#063f50" />
+        <stop offset="1" stop-color="#19636a" />
+      </linearGradient>
+      <linearGradient id="purple" x1="751" y1="78" x2="1142" y2="535" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#28204c" />
+        <stop offset=".35" stop-color="#4a3068" />
+        <stop offset=".69" stop-color="#87438e" />
+        <stop offset="1" stop-color="#c749bf" />
+      </linearGradient>
+      <linearGradient id="under" x1="370" y1="255" x2="260" y2="579" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#4d1d64" />
+        <stop offset=".55" stop-color="#863092" />
+        <stop offset="1" stop-color="#bd40bf" />
+      </linearGradient>
+      <linearGradient id="green" x1="586" y1="124" x2="1002" y2="596" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#07825c" />
+        <stop offset=".23" stop-color="#0ab36a" />
+        <stop offset=".48" stop-color="#006b5d" />
+        <stop offset=".73" stop-color="#128d51" />
+        <stop offset="1" stop-color="#449d45" />
+      </linearGradient>
+      <radialGradient id="crest" cx=".5" cy=".5" r=".5">
+        <stop stop-color="#53ec6e" stop-opacity=".95" />
+        <stop offset=".5" stop-color="#2bd86d" stop-opacity=".65" />
+        <stop offset="1" stop-color="#0eb778" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="glow">
+        <stop stop-color="#d1ff8b" />
+        <stop offset=".27" stop-color="#a6f77d" stop-opacity=".95" />
+        <stop offset=".62" stop-color="#64e669" stop-opacity=".7" />
+        <stop offset="1" stop-color="#30d75b" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="lime">
+        <stop stop-color="#bdff48" stop-opacity=".95" />
+        <stop offset=".45" stop-color="#81e833" stop-opacity=".7" />
+        <stop offset="1" stop-color="#45c53b" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="front">
+        <path d="M177 587 C280 514 303 388 397 279 C471 192 567 101 658 118 C781 128 849 254 904 371 C957 487 1003 552 1102 525 C1193 504 1265 442 1326 395 C1229 477 1118 553 1005 584 C911 611 846 577 809 527 C770 478 751 405 717 343 C675 261 629 221 565 231 C480 243 433 349 366 447 C312 523 258 566 177 587 Z" />
+      </clipPath>
+    </defs>
+    <path d="M5 653 C92 586 130 516 174 423 C250 255 328 137 460 60 C622 -37 796 9 905 123 C932 150 956 176 977 207 C849 106 741 74 638 109 C493 86 380 263 302 406 C225 549 167 604 5 653 Z" fill="url(#outer)" />
+    <path d="M530 133 C668 38 805 64 905 126 C983 175 1001 245 1051 335 C1092 409 1141 461 1212 449 C1256 442 1292 419 1326 395 C1244 466 1158 523 1087 520 C1003 521 955 452 914 361 C851 222 790 122 681 109 C626 101 578 111 530 133 Z" fill="url(#purple)" />
+    <path d="M713 120 C820 115 911 149 977 207 C952 169 928 145 905 126 C795 53 660 59 530 133 C593 106 653 103 713 120 Z" fill="#291c50" opacity=".25" />
+    <path d="M177 587 C280 514 303 388 397 279 C467 217 549 207 621 241 C522 211 458 311 366 447 C312 523 258 566 177 587 Z" fill="url(#under)" />
+    <path d="M177 587 C262 533 302 454 351 366 C402 278 491 228 565 231 C471 211 392 270 346 345 C284 450 265 525 177 587 Z" fill="#501e68" opacity=".38" />
+    <g clip-path="url(#front)">
+      <path d="M177 587 C280 514 303 388 397 279 C471 192 567 101 658 118 C781 128 849 254 904 371 C957 487 1003 552 1102 525 C1193 504 1265 442 1326 395 C1229 477 1118 553 1005 584 C911 611 846 577 809 527 C770 478 751 405 717 343 C675 261 629 221 565 231 C480 243 433 349 366 447 C312 523 258 566 177 587 Z" fill="url(#green)" />
+      <ellipse cx="636" cy="229" rx="250" ry="84" transform="rotate(15 636 229)" fill="url(#crest)" />
+      <ellipse cx="818" cy="371" rx="89" ry="177" transform="rotate(-24 818 371)" fill="url(#glow)" />
+      <ellipse cx="814" cy="489" rx="43" ry="100" transform="rotate(-23 814 489)" fill="url(#lime)" />
+      <ellipse cx="996" cy="551" rx="176" ry="34" transform="rotate(-7 996 551)" fill="url(#lime)" opacity=".32" />
+      <path d="M382 294 C479 161 592 102 693 143 C565 111 469 216 422 262 Z" fill="#00a773" opacity=".38" />
+    </g>
   </g>
 </svg>
