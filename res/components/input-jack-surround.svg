@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="28.7867mm" height="19.304mm" viewBox="0 0 85 57">
+  <title>Input jack — rectangular surround</title>
+  <g transform="translate(-28.5 -256.5)">
+    <rect x="29.5" y="257.5" width="82" height="54" fill="#b9b9ba" stroke="#818284" />
+    <path d="M30.5 310.5 V258.5 H110.5" fill="none" stroke="#626467" />
+    <path d="M29.5 312.5 H112.5 V257.5" fill="none" stroke="#fafafa" />
+    <rect x="32" y="260" width="77" height="49" fill="#d3d4d5" />
+  </g>
+  <g id="label" transform="translate(37.6 10)" fill="none" stroke="#25272b" stroke-width="1.05" stroke-linejoin="round">
+    <path d="M0 0H3 M1.5 0V6 M0 6H3" transform="translate(0 0)" />
+    <path d="M0 6V0L4.2 6V0" transform="translate(4.6 0)" />
+  </g>
+</svg>

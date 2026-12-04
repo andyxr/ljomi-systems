@@ -14,44 +14,97 @@ inline widget::SvgWidget* layer(const char* file, math::Vec box) {
 } // namespace customcomponents
 
 // knob
-struct LargeMacKnob : app::SvgKnob {
-	LargeMacKnob() {
+struct MacKnobSmall : app::SvgKnob {
+	MacKnobSmall() {
 		minAngle = -2.35619f; // -135 degrees
 		maxAngle = 2.35619f; // 135 degrees
-		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/LargeMacKnob.svg")));
-		fb->addChildBelow(customcomponents::layer("res/components/LargeMacKnob_bg.svg", box.size), tw);
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/knob-small-fg.svg")));
+		fb->addChildBelow(customcomponents::layer("res/components/knob-small-bg.svg", box.size), tw);
+		shadow->opacity = 0.f;
+	}
+};
+
+// knob
+struct MacKnobMedium : app::SvgKnob {
+	MacKnobMedium() {
+		minAngle = -2.35619f; // -135 degrees
+		maxAngle = 2.35619f; // 135 degrees
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/knob-medium-fg.svg")));
+		fb->addChildBelow(customcomponents::layer("res/components/knob-medium-bg.svg", box.size), tw);
+		shadow->opacity = 0.f;
+	}
+};
+
+// knob
+struct MacKnobLarge : app::SvgKnob {
+	MacKnobLarge() {
+		minAngle = -2.35619f; // -135 degrees
+		maxAngle = 2.35619f; // 135 degrees
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/knob-large-fg.svg")));
+		fb->addChildBelow(customcomponents::layer("res/components/knob-large-bg.svg", box.size), tw);
+		shadow->opacity = 0.f;
+	}
+};
+
+// knob
+struct MacKnobExtraLarge : app::SvgKnob {
+	MacKnobExtraLarge() {
+		minAngle = -2.35619f; // -135 degrees
+		maxAngle = 2.35619f; // 135 degrees
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/knob-extra-large-fg.svg")));
+		fb->addChildBelow(customcomponents::layer("res/components/knob-extra-large-bg.svg", box.size), tw);
+		shadow->opacity = 0.f;
+	}
+};
+
+// button
+struct MacButtonSmall : app::SvgSwitch {
+	MacButtonSmall() {
+		momentary = false;
+		latch = true;
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-small-off.svg")));
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-small-on.svg")));
+		shadow->opacity = 0.f;
+	}
+};
+
+// button
+struct MacButtonMedium : app::SvgSwitch {
+	MacButtonMedium() {
+		momentary = false;
+		latch = true;
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-medium-off.svg")));
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-medium-on.svg")));
+		shadow->opacity = 0.f;
+	}
+};
+
+// button
+struct MacButtonLarge : app::SvgSwitch {
+	MacButtonLarge() {
+		momentary = false;
+		latch = true;
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-large-off.svg")));
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-large-on.svg")));
+		shadow->opacity = 0.f;
+	}
+};
+
+// button
+struct MacButtonExtraLarge : app::SvgSwitch {
+	MacButtonExtraLarge() {
+		momentary = false;
+		latch = true;
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-extra-large-off.svg")));
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-extra-large-on.svg")));
+		shadow->opacity = 0.f;
 	}
 };
 
 // port
 struct MacJack : app::SvgPort {
 	MacJack() {
-		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/MacJack.svg")));
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/jack-socket.svg")));
+		shadow->opacity = 0.f;
 	}
-};
-
-// knob
-struct StandardMacKnob : app::SvgKnob {
-	StandardMacKnob() {
-		minAngle = -2.35619f; // -135 degrees
-		maxAngle = 2.35619f; // 135 degrees
-		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/StandardMacKnob.svg")));
-		fb->addChildBelow(customcomponents::layer("res/components/StandardMacKnob_bg.svg", box.size), tw);
-	}
-};
-
-// button. Holds a light: Mac2StateButton<MediumSimpleLight<RedLight>>.
-template <typename TLight>
-struct Mac2StateButton : app::SvgSwitch {
-	app::ModuleLightWidget* light;
-	Mac2StateButton() {
-		momentary = false;
-		latch = true;
-		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/Mac2StateButton_0.svg")));
-		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/Mac2StateButton_1.svg")));
-		light = new TLight;
-		light->box.pos = box.size.div(2).minus(light->box.size.div(2));
-		addChild(light);
-	}
-	app::ModuleLightWidget* getLight() { return light; }
 };

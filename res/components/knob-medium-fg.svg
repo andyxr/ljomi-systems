@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="19mm" height="19mm" viewBox="0 0 72 72">
+  <title>Medium knob — rotating cap and pointer</title>
+  <defs>
+    <linearGradient id="dial-edge" x1="0%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0" stop-color="#f8f7f5" />
+      <stop offset="1" stop-color="#54565a" />
+    </linearGradient>
+    <linearGradient id="dial-face" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#eeeeee" />
+      <stop offset="1" stop-color="#a9aaae" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-48 -146)">
+    <circle cx="84" cy="182" r="24" fill="#565659" />
+    <circle cx="84" cy="182" r="23" fill="url(#dial-edge)" />
+    <circle cx="84" cy="182" r="19.6" fill="url(#dial-face)" stroke="#88898b" stroke-width=".7" />
+    <path d="M66.3 180 A17.8 17.8 0 0 1 84 163.8" fill="none" stroke="#fff" stroke-width=".85" opacity=".85" />
+    <path d="M84 168 V163.8" stroke="#f8f8f8" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M84 168.8 V163.7" stroke="#33353d" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+</svg>

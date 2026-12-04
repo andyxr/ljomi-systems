@@ -1,40 +1,95 @@
 {
   "specVersion": 1,
   "components": {
-    "LargeMacKnob": {
+    "MacKnobSmall": {
       "type": "knob",
-      "svg": "res/components/LargeMacKnob.svg",
+      "svg": "res/components/knob-small-fg.svg",
       "below": [
-        "res/components/LargeMacKnob_bg.svg"
+        "res/components/knob-small-bg.svg"
       ],
-      "footprint": 18,
+      "footprint": 14,
       "minAngle": -135,
-      "maxAngle": 135
+      "maxAngle": 135,
+      "shadow": false
+    },
+    "MacKnobMedium": {
+      "type": "knob",
+      "svg": "res/components/knob-medium-fg.svg",
+      "below": [
+        "res/components/knob-medium-bg.svg"
+      ],
+      "footprint": 19,
+      "minAngle": -135,
+      "maxAngle": 135,
+      "shadow": false
+    },
+    "MacKnobLarge": {
+      "type": "knob",
+      "svg": "res/components/knob-large-fg.svg",
+      "below": [
+        "res/components/knob-large-bg.svg"
+      ],
+      "footprint": 24.384,
+      "minAngle": -135,
+      "maxAngle": 135,
+      "shadow": false
+    },
+    "MacKnobExtraLarge": {
+      "type": "knob",
+      "svg": "res/components/knob-extra-large-fg.svg",
+      "below": [
+        "res/components/knob-extra-large-bg.svg"
+      ],
+      "footprint": 31,
+      "minAngle": -135,
+      "maxAngle": 135,
+      "shadow": false
+    },
+    "MacButtonSmall": {
+      "type": "button",
+      "frames": [
+        "res/components/button-small-off.svg",
+        "res/components/button-small-on.svg"
+      ],
+      "footprint": 5.85,
+      "latch": true,
+      "shadow": false
+    },
+    "MacButtonMedium": {
+      "type": "button",
+      "frames": [
+        "res/components/button-medium-off.svg",
+        "res/components/button-medium-on.svg"
+      ],
+      "footprint": 9.14,
+      "latch": true,
+      "shadow": false
+    },
+    "MacButtonLarge": {
+      "type": "button",
+      "frames": [
+        "res/components/button-large-off.svg",
+        "res/components/button-large-on.svg"
+      ],
+      "footprint": 11.7,
+      "latch": true,
+      "shadow": false
+    },
+    "MacButtonExtraLarge": {
+      "type": "button",
+      "frames": [
+        "res/components/button-extra-large-off.svg",
+        "res/components/button-extra-large-on.svg"
+      ],
+      "footprint": 14.4,
+      "latch": true,
+      "shadow": false
     },
     "MacJack": {
       "type": "port",
-      "svg": "res/components/MacJack.svg",
-      "footprint": 8
-    },
-    "StandardMacKnob": {
-      "type": "knob",
-      "svg": "res/components/StandardMacKnob.svg",
-      "below": [
-        "res/components/StandardMacKnob_bg.svg"
-      ],
-      "footprint": 10,
-      "minAngle": -135,
-      "maxAngle": 135
-    },
-    "Mac2StateButton": {
-      "type": "button",
-      "frames": [
-        "res/components/Mac2StateButton_0.svg",
-        "res/components/Mac2StateButton_1.svg"
-      ],
-      "footprint": 6,
-      "latch": true,
-      "lit": true
+      "svg": "res/components/jack-socket.svg",
+      "footprint": 8.1,
+      "shadow": false
     }
   }
 }

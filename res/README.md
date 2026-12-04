@@ -1,15 +1,18 @@
-# Mac OS 8 VCV Rack component SVG starter pack
+# Mac OS 8 VCV Rack component set
 
-A first set of transparent SVG control assets inspired by Mac OS 8 platinum UI: raised bevels, graphite details, blue active controls and soft contact shadows.
+Transparent SVG control artwork inspired by the Mac OS 8 platinum UI: raised bevels, graphite details and soft contact shadows. It lives in `res/components/`, and the classes that use it are registered in `design/components.json`. Run `node tools/gen_skin.mjs --components=design/components.json` to regenerate `src/common/CustomComponents.hpp`.
 
-## Included
+## Controls (registered in design/components.json)
 
-- Five rotary knob sizes, each supplied as a stationary `_bg.svg`, a rotating `_fg.svg`, and a combined still preview
-- 3.5 mm jack
-- Three toggle positions
-- Two push button states
-- Four blue indicator sizes
-- Slider track and handle
-- Platinum panel screw pair
+- Knobs `MacKnobSmall`, `MacKnobMedium`, `MacKnobLarge`, `MacKnobExtraLarge` (14 / 19 / 24.4 / 31 mm): each is a rotating `knob-*-fg.svg` over a stationary `knob-*-bg.svg` scale, with ±135° of travel.
+- Latching buttons `MacButtonSmall` … `MacButtonExtraLarge` (6.5 / 10.16 / 13 / 16 mm): `button-*-off.svg` and `button-*-on.svg`, where the on frame has a red cap.
+- Jack `MacJack`: `jack-socket.svg`, used for both inputs and outputs.
 
-These are fresh replacement illustrations, not edits to the VCV Rack originals. Each knob background and foreground shares a centered canvas. In Rack, assign the `_bg.svg` to the knob background and `_fg.svg` to its rotating SVG. The combined SVG is for preview only. Canvas sizes follow the common Round knob sizes in Rack's component library; compare anchor points against the specific knob class you use.
+Rack's drop shadow is turned off for all of them, because the artwork draws its own.
+
+## Panel furniture (not controls)
+
+- `input-jack-surround.svg` and `output-jack-surround.svg`: rectangular plates labelled IN and OUT, drawn behind a jack.
+- `waveform-readout.svg`: a scope window with a blank header strip and a graticule.
+
+These are fresh illustrations, not edits of the VCV Rack originals.

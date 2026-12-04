@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="61.2987mm" height="25.0613mm" viewBox="0 0 181 74">
+  <title>Waveform readout — blank header and graticule</title>
+  <defs>
+    <linearGradient id="scope-glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#284141" />
+      <stop offset="1" stop-color="#142628" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-29 -69.5)">
+    <rect x="29.5" y="70.5" width="178" height="71" fill="#b5b5b5" stroke="#8c8c8c" />
+    <path d="M30.5 140.5 V71.5 H206.5" fill="none" stroke="#636363" />
+    <path d="M30.5 142.5 H208.5 V71.5" fill="none" stroke="#fafafa" />
+    <rect x="32" y="73" width="174" height="22" fill="#c7c7c7" />
+    <path d="M33 74.5 H205 M33 94.5 H205" stroke="#e8e8e8" />
+    <rect x="32" y="95" width="174" height="45" fill="#101919" />
+    <rect x="34" y="97" width="170" height="41" fill="url(#scope-glass)" />
+    <path d="M52.5 97v41 M74.5 97v41 M96.5 97v41 M118.5 97v41 M140.5 97v41 M162.5 97v41 M184.5 97v41 M34 107.5h170 M34 127.5h170" fill="none" stroke="#aadcce" stroke-width=".5" opacity=".19" />
+    <path d="M34 117.5h170" stroke="#aadcce" stroke-width=".5" opacity=".37" />
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="10.16mm" height="10.16mm" viewBox="0 0 12 12">
+  <title>Medium button — on</title>
+  <defs>
+    <linearGradient id="clip-button-platinum" x1="0%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0" stop-color="#fafafa" />
+      <stop offset="1" stop-color="#bcbcbc" />
+    </linearGradient>
+    <linearGradient id="clip-button-cap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#ff998f" />
+      <stop offset="1" stop-color="#b00a25" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(.1 .2)">
+    <rect x=".6" y=".9" width="10.8" height="10.8" rx="2.5" fill="#666" opacity=".38" />
+    <rect x=".5" y=".4" width="10.8" height="10.8" rx="2.5" fill="url(#clip-button-platinum)" stroke="#555" stroke-width=".55" />
+    <rect x="2" y="1.9" width="7.8" height="7.8" rx="1.6" fill="url(#clip-button-cap)" stroke="#7a1826" stroke-width=".45" />
+    <path d="M3.15 3.1h5.5" stroke="#fff" stroke-width=".65" opacity=".78" />
+  </g>
+</svg>
