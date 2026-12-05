@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="10mm" height="10mm" viewBox="0 0 72 72">
+  <title>Medium knob — stationary scale and shadow</title>
+  <g transform="translate(-48 -146)">
+    <path d="M63.5 202 A28 28 0 1 1 104.5 202" fill="none" stroke="#f4f4f4" stroke-width="1.4" />
+    <path d="M63.5 201 A28 28 0 1 1 104.5 201" fill="none" stroke="#848689" stroke-width=".85" />
+    <path d="M62.43 203.57 L59.25 206.75 M54.09 187.95 L50.65 188.63 M55.82 170.33 L52.59 168.99 M67.06 156.64 L65.11 153.73 M84.00 151.50 L84.00 147.00 M100.94 156.64 L102.89 153.73 M112.18 170.33 L115.41 168.99 M113.91 187.95 L117.35 188.63 M105.57 203.57 L108.75 206.75" fill="none" stroke="#5d5f62" stroke-width="1" />
+    <circle cx="85" cy="184" r="24" fill="#777" opacity=".3" />
+  </g>
+</svg>

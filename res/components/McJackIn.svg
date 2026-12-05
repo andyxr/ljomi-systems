@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="8mm" height="8mm" viewBox="0 0 28 28">
+  <title>Patch jack socket — use for inputs and outputs</title>
+  <defs>
+    <linearGradient id="jack-metal" x1="0%" y1="0%" x2="68%" y2="100%">
+      <stop offset="0" stop-color="#f8f9fa" />
+      <stop offset="1" stop-color="#929aa5" />
+    </linearGradient>
+    <linearGradient id="jack-lip" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#7e8790" />
+      <stop offset="1" stop-color="#f3f4f4" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(14 14)">
+    <circle cy="1" r="12.6" fill="#17181d" opacity=".3" />
+    <circle r="12" fill="#36383c" />
+    <circle r="11.1" fill="url(#jack-metal)" />
+    <circle r="8.3" fill="#50545e" />
+    <circle r="7.55" fill="url(#jack-lip)" />
+    <circle r="6.05" fill="#171a20" />
+    <circle cy=".5" r="4.6" fill="#05070b" />
+    <path d="M-5.1 3.3 A6 6 0 0 0 5.1 3.3" fill="none" stroke="#727984" stroke-width=".65" />
+  </g>
+</svg>

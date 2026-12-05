@@ -108,3 +108,22 @@ struct MacJack : app::SvgPort {
 		shadow->opacity = 0.f;
 	}
 };
+
+// port
+struct McJackIn : app::SvgPort {
+	McJackIn() {
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/McJackIn.svg")));
+		shadow->opacity = 0.f;
+	}
+};
+
+// knob
+struct McMedKnob : app::SvgKnob {
+	McMedKnob() {
+		minAngle = -2.35619f; // -135 degrees
+		maxAngle = 2.35619f; // 135 degrees
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/McMedKnob.svg")));
+		fb->addChildBelow(customcomponents::layer("res/components/McMedKnob_bg.svg", box.size), tw);
+		shadow->opacity = 0.f;
+	}
+};

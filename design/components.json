@@ -90,6 +90,23 @@
       "svg": "res/components/jack-socket.svg",
       "footprint": 8.1,
       "shadow": false
+    },
+    "McJackIn": {
+      "type": "port",
+      "svg": "res/components/McJackIn.svg",
+      "footprint": 8,
+      "shadow": false
+    },
+    "McMedKnob": {
+      "type": "knob",
+      "svg": "res/components/McMedKnob.svg",
+      "below": [
+        "res/components/McMedKnob_bg.svg"
+      ],
+      "footprint": 10,
+      "minAngle": -135,
+      "maxAngle": 135,
+      "shadow": false
     }
   }
 }
