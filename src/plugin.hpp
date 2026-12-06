@@ -5,4 +5,3 @@ using namespace rack;
 
 extern Plugin* pluginInstance;
 extern Model* modelTracker;
-extern Model* modelVol;

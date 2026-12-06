@@ -22,15 +22,6 @@
         "Effect"
       ],
       "manualUrl": "https://github.com/andyxr/ljomi-systems/blob/main/docs/Tracker.md"
-    },
-    {
-      "slug": "Vol",
-      "name": "Vol",
-      "description": "CV routing to samples",
-      "tags": [
-        "Sampler"
-      ],
-      "manualUrl": "https://github.com/andyxr/ljomi-systems/blob/main/docs/Vol.md"
     }
   ]
 }
