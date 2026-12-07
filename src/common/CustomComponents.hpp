@@ -61,7 +61,6 @@ struct MacKnobExtraLarge : app::SvgKnob {
 struct MacButtonSmall : app::SvgSwitch {
 	MacButtonSmall() {
 		momentary = false;
-		latch = true;
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-small-off.svg")));
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-small-on.svg")));
 		shadow->opacity = 0.f;
@@ -72,7 +71,6 @@ struct MacButtonSmall : app::SvgSwitch {
 struct MacButtonMedium : app::SvgSwitch {
 	MacButtonMedium() {
 		momentary = false;
-		latch = true;
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-medium-off.svg")));
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-medium-on.svg")));
 		shadow->opacity = 0.f;
@@ -83,7 +81,6 @@ struct MacButtonMedium : app::SvgSwitch {
 struct MacButtonLarge : app::SvgSwitch {
 	MacButtonLarge() {
 		momentary = false;
-		latch = true;
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-large-off.svg")));
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-large-on.svg")));
 		shadow->opacity = 0.f;
@@ -94,7 +91,6 @@ struct MacButtonLarge : app::SvgSwitch {
 struct MacButtonExtraLarge : app::SvgSwitch {
 	MacButtonExtraLarge() {
 		momentary = false;
-		latch = true;
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-extra-large-off.svg")));
 		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-extra-large-on.svg")));
 		shadow->opacity = 0.f;

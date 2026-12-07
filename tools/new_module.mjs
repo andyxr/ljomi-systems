@@ -100,6 +100,7 @@ struct ${slug}Widget : ModuleWidget {
 	${slug}Widget(${slug}* module) {
 		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/${slug}.svg")));
+		brand::addScrews(this);
 
 		// Panel text from the skin (Rack's SVG renderer ignores <text>).
 		${slug}SkinLabels* labels = new ${slug}SkinLabels;

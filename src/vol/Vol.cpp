@@ -510,6 +510,7 @@ struct VolWidget : ModuleWidget {
 	VolWidget(Vol* module) : vmodule(module) {
 		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/Vol.svg")));
+		brand::addScrews(this);
 
 		// Panel text from the skin (Rack's SVG renderer ignores <text>).
 		VolSkinLabels* labels = new VolSkinLabels;
