@@ -107,6 +107,18 @@
       "minAngle": -135,
       "maxAngle": 135,
       "shadow": false
+    },
+    "McButtonSmallMomentary": {
+      "type": "button",
+      "frames": [
+        "res/components/button-small-off.svg",
+        "res/components/button-small-on.svg"
+      ],
+      "below": [
+        "res/components/button-small-off.svg"
+      ],
+      "footprint": 6.5,
+      "shadow": false
     }
   }
 }

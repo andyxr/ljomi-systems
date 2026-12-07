@@ -95,7 +95,9 @@ function componentsHeader(lib, from) {
       h.push('\t\tmaxAngle = ' + rad(c.maxAngle ?? 150) + '; // ' + (c.maxAngle ?? 150) + ' degrees');
     }
     if (c.type === 'button') {
-      if (c.latch) { h.push('\t\tmomentary = false;'); h.push('\t\tlatch = true;'); } else h.push('\t\tmomentary = true;');
+      // Skin "latch" = a toggle whose frame shows the value. (Rack's SvgSwitch::latch is something else: it shows frame 1 only
+      // while the mouse is held, so a latched-on button would look unlit.)
+      h.push(c.latch ? '\t\tmomentary = false;' : '\t\tmomentary = true;');
     }
     if (c.type === 'knob' || c.type === 'port') h.push('\t\tsetSvg(' + load(c.svg) + ');');
     else for (const f of c.frames) h.push('\t\taddFrame(' + load(f) + ');');

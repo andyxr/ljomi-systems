@@ -73,4 +73,20 @@ inline void screen(NVGcontext* vg, Vec size) {
 	nvgStroke(vg);
 }
 
+// Rack screws at the standard positions (as in Rack's plugin template). The panel templates
+// (tools/templates/<N>hp.svg) leave the top and bottom 5.08 mm clear for them. Narrow panels get two.
+inline void addScrews(ModuleWidget* w) {
+	float right = w->box.size.x - 2 * RACK_GRID_WIDTH;
+	float bottom = RACK_GRID_HEIGHT - RACK_GRID_WIDTH;
+	if (w->box.size.x < 6 * RACK_GRID_WIDTH) {
+		w->addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+		w->addChild(createWidget<ScrewSilver>(Vec(right, bottom)));
+		return;
+	}
+	w->addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
+	w->addChild(createWidget<ScrewSilver>(Vec(right, 0)));
+	w->addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, bottom)));
+	w->addChild(createWidget<ScrewSilver>(Vec(right, bottom)));
+}
+
 } // namespace brand
