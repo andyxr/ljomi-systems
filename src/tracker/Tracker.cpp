@@ -5,6 +5,7 @@
 #include "TrackerSkin.hpp"
 #include "WavLoad.hpp"
 #include "common/Brand.hpp"
+#include "TrackerComponents.hpp"
 #include <osdialog.h>
 #include <algorithm>
 #include <atomic>
@@ -21,6 +22,10 @@ static double dclamp(double x, double lo, double hi) {
 	return std::max(lo, std::min(hi, x));
 }
 
+// Panel ink on the platinum artwork (same as Vol's title / label colours).
+static NVGcolor inkTitle() { return nvgRGB(0x4b, 0x5f, 0x63); }
+static NVGcolor ink() { return nvgRGB(0x24, 0x44, 0x5a); }
+
 static NVGcolor fxColor(int fx) {
 	switch (fx) {
 		case FX_ROLL: return nvgRGB(0x34, 0xd2, 0xff);
@@ -29,6 +34,11 @@ static NVGcolor fxColor(int fx) {
 		case FX_STUTTER: return nvgRGB(0xf5, 0xe1, 0x4a);
 		default: return nvgRGB(0xe8, 0xe8, 0xe8);
 	}
+}
+
+// Effect names over the columns: as fxColor, but STUT's yellow is darkened to read on the platinum panel (as on Vol).
+static NVGcolor fxLabelColor(int fx) {
+	return fx == FX_STUTTER ? nvgRGB(0xb7, 0xa9, 0x38) : fxColor(fx);
 }
 
 template <int FX>
@@ -787,37 +797,40 @@ struct PanelLabels : Widget {
 		auto font = textFont();
 		if (!title || !font)
 			return;
-		NVGcolor dim = brand::dim();
+		using brand::label;
+		const bool linked = module && module->dispUnit > 0;
+		// Title centred in the striped title bar; LJOMI / SYSTEMS either side of the footer logo (as on Vol).
 		nvgFontFaceId(args.vg, title->handle);
-		brand::label(args.vg, 5.f, 7.5f, module && module->dispUnit > 0 ? "LJOMI TRACKER+" : "LJOMI TRACKER", 13.f, brand::accent(), NVG_ALIGN_LEFT);
-		nvgFontFaceId(args.vg, font->handle);
-		// Linked units add a "+" to the title; the subtitle steps right to make room.
-		brand::label(args.vg, module && module->dispUnit > 0 ? 51.6f : 50.f, 7.5f, "flux stem player", 9.f, dim, NVG_ALIGN_LEFT);
-		brand::byline(args.vg, 5.f, 13.6f);
+		label(args.vg, W / 2, TITLE_Y, linked ? "T R A C K E R +" : "T R A C K E R", 17.7f, inkTitle());
+		label(args.vg, W / 2 - 10.5f, FOOT_Y, "LJOMI", 7.1f, ink());
+		label(args.vg, W / 2 + 12.5f, FOOT_Y, "SYSTEMS", 7.1f, ink());
+		// Column headers and transport labels in the display font too (as on Vol); lane numbers in the text font.
 		for (int f = 0; f < NUM_FX; f++)
-			brand::label(args.vg, fxJackX(f) + FX_BTN_DX / 2, 12.5f, FX_SHORT[f], 9.f, fxColor(f));
-		brand::label(args.vg, LEN_X, 12.5f, "LEN", 9.f, dim);
-		brand::label(args.vg, LEN_CV_X, 12.5f, "CV", 9.f, dim);
-		brand::label(args.vg, LVL_X, 12.5f, "LVL", 9.f, dim);
-		brand::label(args.vg, LVL_CV_X, 12.5f, "CV", 9.f, dim);
-		brand::label(args.vg, MIX_X, 12.5f, "MIX", 9.f, dim);
-		brand::label(args.vg, MIX_CV_X, 12.5f, "CV", 9.f, dim);
-		brand::label(args.vg, MUTE_X, 12.5f, "MUTE", 9.f, dim);
-		brand::label(args.vg, MUTE_CV_X, 12.5f, "CV", 9.f, dim);
-		brand::label(args.vg, OUTL_X, 12.5f, "L", 9.f, dim);
-		brand::label(args.vg, OUTR_X, 12.5f, "R", 9.f, dim);
+			label(args.vg, fxJackX(f) + FX_BTN_DX / 2, HDR_Y, FX_SHORT[f], 9.f, fxLabelColor(f));
+		label(args.vg, LEN_X, HDR_Y, "LEN", 9.f, ink());
+		label(args.vg, LEN_CV_X, HDR_Y, "CV", 9.f, ink());
+		label(args.vg, LVL_X, HDR_Y, "LVL", 9.f, ink());
+		label(args.vg, LVL_CV_X, HDR_Y, "CV", 9.f, ink());
+		label(args.vg, MIX_X, HDR_Y, "MIX", 9.f, ink());
+		label(args.vg, MIX_CV_X, HDR_Y, "CV", 9.f, ink());
+		label(args.vg, MUTE_X, HDR_Y, "MUTE", 9.f, ink());
+		label(args.vg, MUTE_CV_X, HDR_Y, "CV", 9.f, ink());
+		label(args.vg, OUTL_X, HDR_Y, "L", 9.f, ink());
+		label(args.vg, OUTR_X, HDR_Y, "R", 9.f, ink());
+		nvgFontFaceId(args.vg, font->handle);
 		for (int i = 0; i < NUM_LANES; i++)
-			brand::label(args.vg, 4.f, laneY(i), string::f("%d", (module ? module->dispUnit : 0) * NUM_LANES + i + 1).c_str(), 11.f, dim);
+			label(args.vg, LANE_NUM_X, laneY(i), string::f("%d", (module ? module->dispUnit : 0) * NUM_LANES + i + 1).c_str(), 10.f, ink());
+		nvgFontFaceId(args.vg, title->handle);
 		const float y = TR_LABEL_Y;
-		brand::label(args.vg, CLOCK_X, y, "CLOCK", 8.f, dim);
-		brand::label(args.vg, BPM_X, y, "BPM", 8.f, dim);
-		brand::label(args.vg, OFFSET_X, y, "OFFS", 8.f, dim);
-		brand::label(args.vg, SYNC_X, y, "SYNC", 8.f, dim);
-		brand::label(args.vg, (PLAY_BTN_X + PLAY_IN_X) / 2, y, "PLAY", 8.f, dim);
-		brand::label(args.vg, (RESET_BTN_X + RESET_IN_X) / 2, y, "RESET", 8.f, dim);
-		brand::label(args.vg, SEEK_CV_X, y, "SEEK", 8.f, dim);
-		brand::label(args.vg, SEEK_TRIG_X, y, "TRIG", 8.f, dim);
-		brand::label(args.vg, POS_X, y, "POS", 8.f, dim);
+		label(args.vg, CLOCK_X, y, "CLOCK", 8.f, ink());
+		label(args.vg, BPM_X, y, "BPM", 8.f, ink());
+		label(args.vg, OFFSET_X, y, "OFFS", 8.f, ink());
+		label(args.vg, SYNC_X, y, "SYNC", 8.f, ink());
+		label(args.vg, (PLAY_BTN_X + PLAY_IN_X) / 2, y, "PLAY", 8.f, ink());
+		label(args.vg, (RESET_BTN_X + RESET_IN_X) / 2, y, "RESET", 8.f, ink());
+		label(args.vg, SEEK_CV_X, y, "SEEK", 8.f, ink());
+		label(args.vg, SEEK_TRIG_X, y, "TRIG", 8.f, ink());
+		label(args.vg, POS_X, y, "POS", 8.f, ink());
 	}
 };
 
@@ -830,14 +843,14 @@ struct LinkedShade : Widget {
 			return;
 		nvgBeginPath(args.vg);
 		nvgRoundedRect(args.vg, 0, 0, box.size.x, box.size.y, 2.f);
-		nvgFillColor(args.vg, nvgRGBA(0x05, 0x0a, 0x14, 0xb0));
+		nvgFillColor(args.vg, nvgRGBA(0xdd, 0xdd, 0xdd, 0xc8)); // greyed out, like a disabled Mac control
 		nvgFill(args.vg);
 	}
 };
 
 template <typename TLight>
 static void addFxButton(ModuleWidget* w, Module* m, Vec pos, int paramId, int lightId) {
-	w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TLight>>>(pos, m, paramId, lightId));
+	w->addParam(createLightParamCentered<trackercomponents::LightButton<TLight>>(pos, m, paramId, lightId));
 }
 
 struct TrackerWidget : ModuleWidget {
@@ -845,6 +858,7 @@ struct TrackerWidget : ModuleWidget {
 		using namespace layout;
 		setModule(module);
 		setPanel(createPanel(asset::plugin(pluginInstance, "res/Tracker.svg")));
+		brand::addScrews(this);
 
 		PanelLabels* labels = new PanelLabels;
 		labels->module = module;
@@ -862,7 +876,7 @@ struct TrackerWidget : ModuleWidget {
 
 			for (int f = 0; f < NUM_FX; f++) {
 				int k = i * NUM_FX + f;
-				addInput(createInputCentered<PJ301MPort>(mm2px(Vec(fxJackX(f), y)), module, Tracker::FX_INPUT + k));
+				addInput(createInputCentered<McJackIn>(mm2px(Vec(fxJackX(f), y)), module, Tracker::FX_INPUT + k));
 				Vec bp = mm2px(Vec(fxBtnX(f), y));
 				switch (f) {
 					case FX_ROLL: addFxButton<FxLight<FX_ROLL>>(this, module, bp, Tracker::FX_PARAM + k, Tracker::FX_LIGHT + k); break;
@@ -871,30 +885,30 @@ struct TrackerWidget : ModuleWidget {
 					default: addFxButton<FxLight<FX_STUTTER>>(this, module, bp, Tracker::FX_PARAM + k, Tracker::FX_LIGHT + k); break;
 				}
 			}
-			addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(LEN_X, y)), module, Tracker::LEN_PARAM + i));
-			addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(LVL_X, y)), module, Tracker::LEVEL_PARAM + i));
-			addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(MIX_X, y)), module, Tracker::MIX_PARAM + i));
-			addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(MUTE_X, y)), module, Tracker::MUTE_PARAM + i, Tracker::MUTE_LIGHT + i));
-			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(LEN_CV_X, y)), module, Tracker::LEN_INPUT + i));
-			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(LVL_CV_X, y)), module, Tracker::LEVEL_INPUT + i));
-			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(MIX_CV_X, y)), module, Tracker::MIX_INPUT + i));
-			addInput(createInputCentered<PJ301MPort>(mm2px(Vec(MUTE_CV_X, y)), module, Tracker::MUTE_INPUT + i));
-			addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(OUTL_X, y)), module, Tracker::L_OUTPUT + i));
-			addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(OUTR_X, y)), module, Tracker::R_OUTPUT + i));
+			addParam(createParamCentered<McMedKnob>(mm2px(Vec(LEN_X, y)), module, Tracker::LEN_PARAM + i));
+			addParam(createParamCentered<McMedKnob>(mm2px(Vec(LVL_X, y)), module, Tracker::LEVEL_PARAM + i));
+			addParam(createParamCentered<McMedKnob>(mm2px(Vec(MIX_X, y)), module, Tracker::MIX_PARAM + i));
+			addParam(createLightParamCentered<trackercomponents::LightLatch<RedLight>>(mm2px(Vec(MUTE_X, y)), module, Tracker::MUTE_PARAM + i, Tracker::MUTE_LIGHT + i));
+			addInput(createInputCentered<McJackIn>(mm2px(Vec(LEN_CV_X, y)), module, Tracker::LEN_INPUT + i));
+			addInput(createInputCentered<McJackIn>(mm2px(Vec(LVL_CV_X, y)), module, Tracker::LEVEL_INPUT + i));
+			addInput(createInputCentered<McJackIn>(mm2px(Vec(MIX_CV_X, y)), module, Tracker::MIX_INPUT + i));
+			addInput(createInputCentered<McJackIn>(mm2px(Vec(MUTE_CV_X, y)), module, Tracker::MUTE_INPUT + i));
+			addOutput(createOutputCentered<McJackIn>(mm2px(Vec(OUTL_X, y)), module, Tracker::L_OUTPUT + i));
+			addOutput(createOutputCentered<McJackIn>(mm2px(Vec(OUTR_X, y)), module, Tracker::R_OUTPUT + i));
 		}
 
 		const float y = TR_Y;
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(CLOCK_X, y)), module, Tracker::CLOCK_INPUT));
-		addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(BPM_X, y)), module, Tracker::BPM_PARAM));
-		addParam(createParamCentered<Trimpot>(mm2px(Vec(OFFSET_X, y)), module, Tracker::OFFSET_PARAM));
-		addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<YellowLight>>>(mm2px(Vec(SYNC_X, y)), module, Tracker::SYNC_PARAM, Tracker::SYNC_LIGHT));
-		addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<GreenLight>>>(mm2px(Vec(PLAY_BTN_X, y)), module, Tracker::PLAY_PARAM, Tracker::PLAY_LIGHT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(PLAY_IN_X, y)), module, Tracker::PLAY_INPUT));
-		addParam(createParamCentered<VCVButton>(mm2px(Vec(RESET_BTN_X, y)), module, Tracker::RESET_PARAM));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(RESET_IN_X, y)), module, Tracker::RESET_INPUT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(SEEK_CV_X, y)), module, Tracker::SEEK_INPUT));
-		addInput(createInputCentered<PJ301MPort>(mm2px(Vec(SEEK_TRIG_X, y)), module, Tracker::SEEK_TRIG_INPUT));
-		addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(POS_X, y)), module, Tracker::POS_OUTPUT));
+		addInput(createInputCentered<McJackIn>(mm2px(Vec(CLOCK_X, y)), module, Tracker::CLOCK_INPUT));
+		addParam(createParamCentered<McMedKnob>(mm2px(Vec(BPM_X, y)), module, Tracker::BPM_PARAM));
+		addParam(createParamCentered<trackercomponents::Trimpot>(mm2px(Vec(OFFSET_X, y)), module, Tracker::OFFSET_PARAM));
+		addParam(createLightParamCentered<trackercomponents::LightLatch<YellowLight>>(mm2px(Vec(SYNC_X, y)), module, Tracker::SYNC_PARAM, Tracker::SYNC_LIGHT));
+		addParam(createLightParamCentered<trackercomponents::LightButton<GreenLight>>(mm2px(Vec(PLAY_BTN_X, y)), module, Tracker::PLAY_PARAM, Tracker::PLAY_LIGHT));
+		addInput(createInputCentered<McJackIn>(mm2px(Vec(PLAY_IN_X, y)), module, Tracker::PLAY_INPUT));
+		addParam(createParamCentered<trackercomponents::LightButton<GrayModuleLightWidget>>(mm2px(Vec(RESET_BTN_X, y)), module, Tracker::RESET_PARAM));
+		addInput(createInputCentered<McJackIn>(mm2px(Vec(RESET_IN_X, y)), module, Tracker::RESET_INPUT));
+		addInput(createInputCentered<McJackIn>(mm2px(Vec(SEEK_CV_X, y)), module, Tracker::SEEK_INPUT));
+		addInput(createInputCentered<McJackIn>(mm2px(Vec(SEEK_TRIG_X, y)), module, Tracker::SEEK_TRIG_INPUT));
+		addOutput(createOutputCentered<McJackIn>(mm2px(Vec(POS_X, y)), module, Tracker::POS_OUTPUT));
 
 		LinkedShade* shade = new LinkedShade;
 		shade->module = module;
@@ -904,8 +918,8 @@ struct TrackerWidget : ModuleWidget {
 
 		TransportDisplay* td = new TransportDisplay;
 		td->module = module;
-		td->box.pos = mm2px(Vec(TRD_X0, TR_LABEL_Y - 3.f));
-		td->box.size = mm2px(Vec(TRD_X1 - TRD_X0, 14.f));
+		td->box.pos = mm2px(Vec(TRD_X0, TRD_Y0));
+		td->box.size = mm2px(Vec(TRD_X1 - TRD_X0, TRD_H));
 		addChild(td);
 	}
 

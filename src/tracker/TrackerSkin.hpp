@@ -9,7 +9,7 @@
 #pragma once
 #include "plugin.hpp"
 
-// Tracker: Six-lane stem player with Flux-mode DJ effects. 42 HP (213.36 x 128.5 mm).
+// Tracker: Six-lane stem player with Flux-mode DJ effects. 43 HP (218.44 x 128.5 mm).
 namespace TrackerTheme {
 inline NVGcolor accent() { return nvgRGB(0x9e, 0xe4, 0xaa); }
 inline NVGcolor dim() { return nvgRGB(0x8b, 0x9d, 0xb3); }
@@ -20,6 +20,9 @@ inline NVGcolor roll() { return nvgRGB(0x34, 0xd2, 0xff); }
 inline NVGcolor rev() { return nvgRGB(0xff, 0x52, 0xd9); }
 inline NVGcolor stop() { return nvgRGB(0xff, 0x9a, 0x2e); }
 inline NVGcolor stut() { return nvgRGB(0xf5, 0xe1, 0x4a); }
+inline NVGcolor title() { return nvgRGB(0x4b, 0x5f, 0x63); }
+inline NVGcolor ink() { return nvgRGB(0x24, 0x44, 0x5a); }
+inline NVGcolor stutLabel() { return nvgRGB(0xb7, 0xa9, 0x38); }
 inline std::shared_ptr<window::Font> displayFont() { return APP->window->loadFont(asset::plugin(pluginInstance, "res/fonts/Unbounded-Light.ttf")); }
 inline std::shared_ptr<window::Font> textFont() { return APP->window->loadFont(asset::plugin(pluginInstance, "res/fonts/HankenGrotesk-Medium.ttf")); }
 } // namespace TrackerTheme
@@ -38,7 +41,7 @@ struct TrackerLight_stut : GrayModuleLightWidget {
 };
 
 struct TrackerSkin {
-	static const int HP = 42;
+	static const int HP = 43;
 
 	// Enum order is patch-file order: append only. Entries before published[] shipped in 2.1.0.
 	enum ParamId {
@@ -240,132 +243,132 @@ struct TrackerSkin {
 	// Places every control. W is the module widget type; it defines add<DisplayClass>(int index, math::Rect box).
 	template <class W>
 	static void addWidgets(W* w, Module* m) {
-		w->addLaneDisplay(0, math::Rect(mm2px(Vec(8.0f, 16.5f)), mm2px(Vec(32.0f, 11.0f))));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(48.0f, 22.0f)), m, FX_INPUT + 0));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(55.5f, 22.0f)), m, FX_PARAM + 0, FX_LIGHT + 0));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(63.0f, 22.0f)), m, FX_INPUT + 1));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(70.5f, 22.0f)), m, FX_PARAM + 1, FX_LIGHT + 1));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(78.0f, 22.0f)), m, FX_INPUT + 2));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(85.5f, 22.0f)), m, FX_PARAM + 2, FX_LIGHT + 2));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(93.0f, 22.0f)), m, FX_INPUT + 3));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(100.5f, 22.0f)), m, FX_PARAM + 3, FX_LIGHT + 3));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(110.0f, 22.0f)), m, LEN_PARAM + 0));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(119.5f, 22.0f)), m, LEN_INPUT + 0));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(130.0f, 22.0f)), m, LEVEL_PARAM + 0));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(139.5f, 22.0f)), m, LEVEL_INPUT + 0));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(150.0f, 22.0f)), m, MIX_PARAM + 0));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(159.5f, 22.0f)), m, MIX_INPUT + 0));
-		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(169.5f, 22.0f)), m, MUTE_PARAM + 0, MUTE_LIGHT + 0));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(179.0f, 22.0f)), m, MUTE_INPUT + 0));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(191.0f, 22.0f)), m, L_OUTPUT + 0));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(203.0f, 22.0f)), m, R_OUTPUT + 0));
-		w->addLaneDisplay(1, math::Rect(mm2px(Vec(8.0f, 31.5f)), mm2px(Vec(32.0f, 11.0f))));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(48.0f, 37.0f)), m, FX_INPUT + 4));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(55.5f, 37.0f)), m, FX_PARAM + 4, FX_LIGHT + 4));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(63.0f, 37.0f)), m, FX_INPUT + 5));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(70.5f, 37.0f)), m, FX_PARAM + 5, FX_LIGHT + 5));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(78.0f, 37.0f)), m, FX_INPUT + 6));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(85.5f, 37.0f)), m, FX_PARAM + 6, FX_LIGHT + 6));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(93.0f, 37.0f)), m, FX_INPUT + 7));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(100.5f, 37.0f)), m, FX_PARAM + 7, FX_LIGHT + 7));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(110.0f, 37.0f)), m, LEN_PARAM + 1));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(119.5f, 37.0f)), m, LEN_INPUT + 1));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(130.0f, 37.0f)), m, LEVEL_PARAM + 1));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(139.5f, 37.0f)), m, LEVEL_INPUT + 1));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(150.0f, 37.0f)), m, MIX_PARAM + 1));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(159.5f, 37.0f)), m, MIX_INPUT + 1));
-		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(169.5f, 37.0f)), m, MUTE_PARAM + 1, MUTE_LIGHT + 1));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(179.0f, 37.0f)), m, MUTE_INPUT + 1));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(191.0f, 37.0f)), m, L_OUTPUT + 1));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(203.0f, 37.0f)), m, R_OUTPUT + 1));
-		w->addLaneDisplay(2, math::Rect(mm2px(Vec(8.0f, 46.5f)), mm2px(Vec(32.0f, 11.0f))));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(48.0f, 52.0f)), m, FX_INPUT + 8));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(55.5f, 52.0f)), m, FX_PARAM + 8, FX_LIGHT + 8));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(63.0f, 52.0f)), m, FX_INPUT + 9));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(70.5f, 52.0f)), m, FX_PARAM + 9, FX_LIGHT + 9));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(78.0f, 52.0f)), m, FX_INPUT + 10));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(85.5f, 52.0f)), m, FX_PARAM + 10, FX_LIGHT + 10));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(93.0f, 52.0f)), m, FX_INPUT + 11));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(100.5f, 52.0f)), m, FX_PARAM + 11, FX_LIGHT + 11));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(110.0f, 52.0f)), m, LEN_PARAM + 2));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(119.5f, 52.0f)), m, LEN_INPUT + 2));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(130.0f, 52.0f)), m, LEVEL_PARAM + 2));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(139.5f, 52.0f)), m, LEVEL_INPUT + 2));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(150.0f, 52.0f)), m, MIX_PARAM + 2));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(159.5f, 52.0f)), m, MIX_INPUT + 2));
-		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(169.5f, 52.0f)), m, MUTE_PARAM + 2, MUTE_LIGHT + 2));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(179.0f, 52.0f)), m, MUTE_INPUT + 2));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(191.0f, 52.0f)), m, L_OUTPUT + 2));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(203.0f, 52.0f)), m, R_OUTPUT + 2));
-		w->addLaneDisplay(3, math::Rect(mm2px(Vec(8.0f, 61.5f)), mm2px(Vec(32.0f, 11.0f))));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(48.0f, 67.0f)), m, FX_INPUT + 12));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(55.5f, 67.0f)), m, FX_PARAM + 12, FX_LIGHT + 12));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(63.0f, 67.0f)), m, FX_INPUT + 13));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(70.5f, 67.0f)), m, FX_PARAM + 13, FX_LIGHT + 13));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(78.0f, 67.0f)), m, FX_INPUT + 14));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(85.5f, 67.0f)), m, FX_PARAM + 14, FX_LIGHT + 14));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(93.0f, 67.0f)), m, FX_INPUT + 15));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(100.5f, 67.0f)), m, FX_PARAM + 15, FX_LIGHT + 15));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(110.0f, 67.0f)), m, LEN_PARAM + 3));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(119.5f, 67.0f)), m, LEN_INPUT + 3));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(130.0f, 67.0f)), m, LEVEL_PARAM + 3));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(139.5f, 67.0f)), m, LEVEL_INPUT + 3));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(150.0f, 67.0f)), m, MIX_PARAM + 3));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(159.5f, 67.0f)), m, MIX_INPUT + 3));
-		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(169.5f, 67.0f)), m, MUTE_PARAM + 3, MUTE_LIGHT + 3));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(179.0f, 67.0f)), m, MUTE_INPUT + 3));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(191.0f, 67.0f)), m, L_OUTPUT + 3));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(203.0f, 67.0f)), m, R_OUTPUT + 3));
-		w->addLaneDisplay(4, math::Rect(mm2px(Vec(8.0f, 76.5f)), mm2px(Vec(32.0f, 11.0f))));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(48.0f, 82.0f)), m, FX_INPUT + 16));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(55.5f, 82.0f)), m, FX_PARAM + 16, FX_LIGHT + 16));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(63.0f, 82.0f)), m, FX_INPUT + 17));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(70.5f, 82.0f)), m, FX_PARAM + 17, FX_LIGHT + 17));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(78.0f, 82.0f)), m, FX_INPUT + 18));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(85.5f, 82.0f)), m, FX_PARAM + 18, FX_LIGHT + 18));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(93.0f, 82.0f)), m, FX_INPUT + 19));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(100.5f, 82.0f)), m, FX_PARAM + 19, FX_LIGHT + 19));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(110.0f, 82.0f)), m, LEN_PARAM + 4));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(119.5f, 82.0f)), m, LEN_INPUT + 4));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(130.0f, 82.0f)), m, LEVEL_PARAM + 4));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(139.5f, 82.0f)), m, LEVEL_INPUT + 4));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(150.0f, 82.0f)), m, MIX_PARAM + 4));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(159.5f, 82.0f)), m, MIX_INPUT + 4));
-		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(169.5f, 82.0f)), m, MUTE_PARAM + 4, MUTE_LIGHT + 4));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(179.0f, 82.0f)), m, MUTE_INPUT + 4));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(191.0f, 82.0f)), m, L_OUTPUT + 4));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(203.0f, 82.0f)), m, R_OUTPUT + 4));
-		w->addLaneDisplay(5, math::Rect(mm2px(Vec(8.0f, 91.5f)), mm2px(Vec(32.0f, 11.0f))));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(48.0f, 97.0f)), m, FX_INPUT + 20));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(55.5f, 97.0f)), m, FX_PARAM + 20, FX_LIGHT + 20));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(63.0f, 97.0f)), m, FX_INPUT + 21));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(70.5f, 97.0f)), m, FX_PARAM + 21, FX_LIGHT + 21));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(78.0f, 97.0f)), m, FX_INPUT + 22));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(85.5f, 97.0f)), m, FX_PARAM + 22, FX_LIGHT + 22));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(93.0f, 97.0f)), m, FX_INPUT + 23));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(100.5f, 97.0f)), m, FX_PARAM + 23, FX_LIGHT + 23));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(110.0f, 97.0f)), m, LEN_PARAM + 5));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(119.5f, 97.0f)), m, LEN_INPUT + 5));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(130.0f, 97.0f)), m, LEVEL_PARAM + 5));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(139.5f, 97.0f)), m, LEVEL_INPUT + 5));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(150.0f, 97.0f)), m, MIX_PARAM + 5));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(159.5f, 97.0f)), m, MIX_INPUT + 5));
-		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(169.5f, 97.0f)), m, MUTE_PARAM + 5, MUTE_LIGHT + 5));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(179.0f, 97.0f)), m, MUTE_INPUT + 5));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(191.0f, 97.0f)), m, L_OUTPUT + 5));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(203.0f, 97.0f)), m, R_OUTPUT + 5));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(10.0f, 120.0f)), m, CLOCK_INPUT));
-		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(22.0f, 120.0f)), m, BPM_PARAM));
-		w->addParam(createParamCentered<Trimpot>(mm2px(Vec(33.0f, 120.0f)), m, OFFSET_PARAM));
-		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<YellowLight>>>(mm2px(Vec(43.0f, 120.0f)), m, SYNC_PARAM, SYNC_LIGHT));
-		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<GreenLight>>>(mm2px(Vec(56.0f, 120.0f)), m, PLAY_PARAM, PLAY_LIGHT));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(65.0f, 120.0f)), m, PLAY_INPUT));
-		w->addParam(createParamCentered<VCVButton>(mm2px(Vec(78.0f, 120.0f)), m, RESET_PARAM));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(87.0f, 120.0f)), m, RESET_INPUT));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(100.0f, 120.0f)), m, SEEK_INPUT));
-		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(110.0f, 120.0f)), m, SEEK_TRIG_INPUT));
-		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(122.0f, 120.0f)), m, POS_OUTPUT));
-		w->addTransportDisplay(0, math::Rect(mm2px(Vec(131.0f, 108.0f)), mm2px(Vec(78.0f, 14.0f))));
+		w->addLaneDisplay(0, math::Rect(mm2px(Vec(9.08f, 20.06f)), mm2px(Vec(32.0f, 11.0f))));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(49.08f, 25.56f)), m, FX_INPUT + 0));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(56.58f, 25.56f)), m, FX_PARAM + 0, FX_LIGHT + 0));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(64.08f, 25.56f)), m, FX_INPUT + 1));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(71.58f, 25.56f)), m, FX_PARAM + 1, FX_LIGHT + 1));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(79.08f, 25.56f)), m, FX_INPUT + 2));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(86.58f, 25.56f)), m, FX_PARAM + 2, FX_LIGHT + 2));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(94.08f, 25.56f)), m, FX_INPUT + 3));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(101.58f, 25.56f)), m, FX_PARAM + 3, FX_LIGHT + 3));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(111.08f, 25.56f)), m, LEN_PARAM + 0));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(120.58f, 25.56f)), m, LEN_INPUT + 0));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(131.08f, 25.56f)), m, LEVEL_PARAM + 0));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(140.58f, 25.56f)), m, LEVEL_INPUT + 0));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(151.08f, 25.56f)), m, MIX_PARAM + 0));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(160.58f, 25.56f)), m, MIX_INPUT + 0));
+		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(170.58f, 25.56f)), m, MUTE_PARAM + 0, MUTE_LIGHT + 0));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(180.08f, 25.56f)), m, MUTE_INPUT + 0));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(192.08f, 25.56f)), m, L_OUTPUT + 0));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(204.08f, 25.56f)), m, R_OUTPUT + 0));
+		w->addLaneDisplay(1, math::Rect(mm2px(Vec(9.08f, 33.14f)), mm2px(Vec(32.0f, 11.0f))));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(49.08f, 38.64f)), m, FX_INPUT + 4));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(56.58f, 38.64f)), m, FX_PARAM + 4, FX_LIGHT + 4));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(64.08f, 38.64f)), m, FX_INPUT + 5));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(71.58f, 38.64f)), m, FX_PARAM + 5, FX_LIGHT + 5));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(79.08f, 38.64f)), m, FX_INPUT + 6));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(86.58f, 38.64f)), m, FX_PARAM + 6, FX_LIGHT + 6));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(94.08f, 38.64f)), m, FX_INPUT + 7));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(101.58f, 38.64f)), m, FX_PARAM + 7, FX_LIGHT + 7));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(111.08f, 38.64f)), m, LEN_PARAM + 1));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(120.58f, 38.64f)), m, LEN_INPUT + 1));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(131.08f, 38.64f)), m, LEVEL_PARAM + 1));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(140.58f, 38.64f)), m, LEVEL_INPUT + 1));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(151.08f, 38.64f)), m, MIX_PARAM + 1));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(160.58f, 38.64f)), m, MIX_INPUT + 1));
+		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(170.58f, 38.64f)), m, MUTE_PARAM + 1, MUTE_LIGHT + 1));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(180.08f, 38.64f)), m, MUTE_INPUT + 1));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(192.08f, 38.64f)), m, L_OUTPUT + 1));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(204.08f, 38.64f)), m, R_OUTPUT + 1));
+		w->addLaneDisplay(2, math::Rect(mm2px(Vec(9.08f, 46.22f)), mm2px(Vec(32.0f, 11.0f))));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(49.08f, 51.72f)), m, FX_INPUT + 8));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(56.58f, 51.72f)), m, FX_PARAM + 8, FX_LIGHT + 8));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(64.08f, 51.72f)), m, FX_INPUT + 9));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(71.58f, 51.72f)), m, FX_PARAM + 9, FX_LIGHT + 9));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(79.08f, 51.72f)), m, FX_INPUT + 10));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(86.58f, 51.72f)), m, FX_PARAM + 10, FX_LIGHT + 10));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(94.08f, 51.72f)), m, FX_INPUT + 11));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(101.58f, 51.72f)), m, FX_PARAM + 11, FX_LIGHT + 11));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(111.08f, 51.72f)), m, LEN_PARAM + 2));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(120.58f, 51.72f)), m, LEN_INPUT + 2));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(131.08f, 51.72f)), m, LEVEL_PARAM + 2));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(140.58f, 51.72f)), m, LEVEL_INPUT + 2));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(151.08f, 51.72f)), m, MIX_PARAM + 2));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(160.58f, 51.72f)), m, MIX_INPUT + 2));
+		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(170.58f, 51.72f)), m, MUTE_PARAM + 2, MUTE_LIGHT + 2));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(180.08f, 51.72f)), m, MUTE_INPUT + 2));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(192.08f, 51.72f)), m, L_OUTPUT + 2));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(204.08f, 51.72f)), m, R_OUTPUT + 2));
+		w->addLaneDisplay(3, math::Rect(mm2px(Vec(9.08f, 59.3f)), mm2px(Vec(32.0f, 11.0f))));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(49.08f, 64.8f)), m, FX_INPUT + 12));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(56.58f, 64.8f)), m, FX_PARAM + 12, FX_LIGHT + 12));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(64.08f, 64.8f)), m, FX_INPUT + 13));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(71.58f, 64.8f)), m, FX_PARAM + 13, FX_LIGHT + 13));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(79.08f, 64.8f)), m, FX_INPUT + 14));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(86.58f, 64.8f)), m, FX_PARAM + 14, FX_LIGHT + 14));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(94.08f, 64.8f)), m, FX_INPUT + 15));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(101.58f, 64.8f)), m, FX_PARAM + 15, FX_LIGHT + 15));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(111.08f, 64.8f)), m, LEN_PARAM + 3));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(120.58f, 64.8f)), m, LEN_INPUT + 3));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(131.08f, 64.8f)), m, LEVEL_PARAM + 3));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(140.58f, 64.8f)), m, LEVEL_INPUT + 3));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(151.08f, 64.8f)), m, MIX_PARAM + 3));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(160.58f, 64.8f)), m, MIX_INPUT + 3));
+		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(170.58f, 64.8f)), m, MUTE_PARAM + 3, MUTE_LIGHT + 3));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(180.08f, 64.8f)), m, MUTE_INPUT + 3));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(192.08f, 64.8f)), m, L_OUTPUT + 3));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(204.08f, 64.8f)), m, R_OUTPUT + 3));
+		w->addLaneDisplay(4, math::Rect(mm2px(Vec(9.08f, 72.38f)), mm2px(Vec(32.0f, 11.0f))));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(49.08f, 77.88f)), m, FX_INPUT + 16));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(56.58f, 77.88f)), m, FX_PARAM + 16, FX_LIGHT + 16));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(64.08f, 77.88f)), m, FX_INPUT + 17));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(71.58f, 77.88f)), m, FX_PARAM + 17, FX_LIGHT + 17));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(79.08f, 77.88f)), m, FX_INPUT + 18));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(86.58f, 77.88f)), m, FX_PARAM + 18, FX_LIGHT + 18));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(94.08f, 77.88f)), m, FX_INPUT + 19));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(101.58f, 77.88f)), m, FX_PARAM + 19, FX_LIGHT + 19));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(111.08f, 77.88f)), m, LEN_PARAM + 4));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(120.58f, 77.88f)), m, LEN_INPUT + 4));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(131.08f, 77.88f)), m, LEVEL_PARAM + 4));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(140.58f, 77.88f)), m, LEVEL_INPUT + 4));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(151.08f, 77.88f)), m, MIX_PARAM + 4));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(160.58f, 77.88f)), m, MIX_INPUT + 4));
+		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(170.58f, 77.88f)), m, MUTE_PARAM + 4, MUTE_LIGHT + 4));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(180.08f, 77.88f)), m, MUTE_INPUT + 4));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(192.08f, 77.88f)), m, L_OUTPUT + 4));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(204.08f, 77.88f)), m, R_OUTPUT + 4));
+		w->addLaneDisplay(5, math::Rect(mm2px(Vec(9.08f, 85.46f)), mm2px(Vec(32.0f, 11.0f))));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(49.08f, 90.96f)), m, FX_INPUT + 20));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_roll>>>(mm2px(Vec(56.58f, 90.96f)), m, FX_PARAM + 20, FX_LIGHT + 20));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(64.08f, 90.96f)), m, FX_INPUT + 21));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_rev>>>(mm2px(Vec(71.58f, 90.96f)), m, FX_PARAM + 21, FX_LIGHT + 21));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(79.08f, 90.96f)), m, FX_INPUT + 22));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stop>>>(mm2px(Vec(86.58f, 90.96f)), m, FX_PARAM + 22, FX_LIGHT + 22));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(94.08f, 90.96f)), m, FX_INPUT + 23));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<TrackerLight_stut>>>(mm2px(Vec(101.58f, 90.96f)), m, FX_PARAM + 23, FX_LIGHT + 23));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(111.08f, 90.96f)), m, LEN_PARAM + 5));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(120.58f, 90.96f)), m, LEN_INPUT + 5));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(131.08f, 90.96f)), m, LEVEL_PARAM + 5));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(140.58f, 90.96f)), m, LEVEL_INPUT + 5));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(151.08f, 90.96f)), m, MIX_PARAM + 5));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(160.58f, 90.96f)), m, MIX_INPUT + 5));
+		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<RedLight>>>(mm2px(Vec(170.58f, 90.96f)), m, MUTE_PARAM + 5, MUTE_LIGHT + 5));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(180.08f, 90.96f)), m, MUTE_INPUT + 5));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(192.08f, 90.96f)), m, L_OUTPUT + 5));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(204.08f, 90.96f)), m, R_OUTPUT + 5));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(11.0f, 107.5f)), m, CLOCK_INPUT));
+		w->addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(22.0f, 107.5f)), m, BPM_PARAM));
+		w->addParam(createParamCentered<Trimpot>(mm2px(Vec(33.0f, 107.5f)), m, OFFSET_PARAM));
+		w->addParam(createLightParamCentered<VCVLightLatch<MediumSimpleLight<YellowLight>>>(mm2px(Vec(43.0f, 107.5f)), m, SYNC_PARAM, SYNC_LIGHT));
+		w->addParam(createLightParamCentered<VCVLightButton<MediumSimpleLight<GreenLight>>>(mm2px(Vec(56.0f, 107.5f)), m, PLAY_PARAM, PLAY_LIGHT));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(65.0f, 107.5f)), m, PLAY_INPUT));
+		w->addParam(createParamCentered<VCVButton>(mm2px(Vec(78.0f, 107.5f)), m, RESET_PARAM));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(87.0f, 107.5f)), m, RESET_INPUT));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(100.0f, 107.5f)), m, SEEK_INPUT));
+		w->addInput(createInputCentered<PJ301MPort>(mm2px(Vec(110.0f, 107.5f)), m, SEEK_TRIG_INPUT));
+		w->addOutput(createOutputCentered<DarkPJ301MPort>(mm2px(Vec(122.0f, 107.5f)), m, POS_OUTPUT));
+		w->addTransportDisplay(0, math::Rect(mm2px(Vec(131.0f, 97.33f)), mm2px(Vec(78.0f, 14.0f))));
 	}
 
 	// Compile-time check that module M's own enums match the skin: static_assert(TrackerSkin::SameInterface<M>::ok, "");
@@ -413,38 +416,38 @@ struct TrackerSkinLabels : Widget {
 		std::shared_ptr<window::Font> font_text = TrackerTheme::textFont();
 		if (!font_display || !font_text)
 			return;
-		drawText(args.vg, font_display, 5.0f, 7.5f, "LJOMI TRACKER", 4.403f, TrackerTheme::accent(), NVG_ALIGN_LEFT, 0.0f);
-		drawText(args.vg, font_text, 50.0f, 7.5f, "flux stem player", 3.048f, TrackerTheme::dim(), NVG_ALIGN_LEFT, 0.0f);
-		drawText(args.vg, font_text, 5.0f, 13.6f, "LJOMI SYSTEMS", 2.371f, TrackerTheme::byline(), NVG_ALIGN_LEFT, 0.508f);
-		drawText(args.vg, font_text, 51.75f, 12.5f, "ROLL", 3.048f, TrackerTheme::roll(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 66.75f, 12.5f, "REV", 3.048f, TrackerTheme::rev(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 81.75f, 12.5f, "STOP", 3.048f, TrackerTheme::stop(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 96.75f, 12.5f, "STUT", 3.048f, TrackerTheme::stut(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 110.0f, 12.5f, "LEN", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 119.5f, 12.5f, "CV", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 130.0f, 12.5f, "LVL", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 139.5f, 12.5f, "CV", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 150.0f, 12.5f, "MIX", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 159.5f, 12.5f, "CV", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 169.5f, 12.5f, "MUTE", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 179.0f, 12.5f, "CV", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 191.0f, 12.5f, "L", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 203.0f, 12.5f, "R", 3.048f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 4.0f, 22.0f, "1", 3.725f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 4.0f, 37.0f, "2", 3.725f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 4.0f, 52.0f, "3", 3.725f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 4.0f, 67.0f, "4", 3.725f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 4.0f, 82.0f, "5", 3.725f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 4.0f, 97.0f, "6", 3.725f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 10.0f, 111.0f, "CLOCK", 2.709f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 22.0f, 111.0f, "BPM", 2.709f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 33.0f, 111.0f, "OFFS", 2.709f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 43.0f, 111.0f, "SYNC", 2.709f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 60.5f, 111.0f, "PLAY", 2.709f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 82.5f, 111.0f, "RESET", 2.709f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 100.0f, 111.0f, "SEEK", 2.709f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 110.0f, 111.0f, "TRIG", 2.709f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_text, 122.0f, 111.0f, "POS", 2.709f, TrackerTheme::dim(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 109.22f, 10.2f, "T R A C K E R", 5.994f, TrackerTheme::title(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 98.72f, 125.0f, "LJOMI", 2.405f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 121.72f, 125.0f, "SYSTEMS", 2.405f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 52.83f, 19.5f, "ROLL", 3.048f, TrackerTheme::roll(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 67.83f, 19.5f, "REV", 3.048f, TrackerTheme::rev(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 82.83f, 19.5f, "STOP", 3.048f, TrackerTheme::stop(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 97.83f, 19.5f, "STUT", 3.048f, TrackerTheme::stutLabel(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 111.08f, 19.5f, "LEN", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 120.58f, 19.5f, "CV", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 131.08f, 19.5f, "LVL", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 140.58f, 19.5f, "CV", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 151.08f, 19.5f, "MIX", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 160.58f, 19.5f, "CV", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 170.58f, 19.5f, "MUTE", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 180.08f, 19.5f, "CV", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 192.08f, 19.5f, "L", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 204.08f, 19.5f, "R", 3.048f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_text, 6.6f, 25.56f, "1", 3.387f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_text, 6.6f, 38.64f, "2", 3.387f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_text, 6.6f, 51.72f, "3", 3.387f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_text, 6.6f, 64.8f, "4", 3.387f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_text, 6.6f, 77.88f, "5", 3.387f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_text, 6.6f, 90.96f, "6", 3.387f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 11.0f, 100.33f, "CLOCK", 2.709f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 22.0f, 100.33f, "BPM", 2.709f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 33.0f, 100.33f, "OFFS", 2.709f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 43.0f, 100.33f, "SYNC", 2.709f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 60.5f, 100.33f, "PLAY", 2.709f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 82.5f, 100.33f, "RESET", 2.709f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 100.0f, 100.33f, "SEEK", 2.709f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 110.0f, 100.33f, "TRIG", 2.709f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 122.0f, 100.33f, "POS", 2.709f, TrackerTheme::ink(), NVG_ALIGN_CENTER, 0.0f);
 	}
 
 	// Text vertically centred at (xmm, ymm); size and spacing in mm.
