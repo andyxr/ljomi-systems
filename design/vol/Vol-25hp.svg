@@ -1,0 +1,600 @@
+<?xml version="1.0"?>
+<svg width="127mm" height="128.5mm" viewBox="0 0 127 128.5" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+ <title>Vol layout</title>
+ <defs>
+ </defs>
+ <g id="layer-artwork" class="layer" display="inline">
+  <title>Artwork</title>
+  <g id="mm-scale" transform="scale(0.338666667)">
+   <g id="platinum-panel">
+    <rect width="330" height="379.43" fill="#c6c6c6" id="svg_1"/>
+    <path d="m0.5,378.93l0,-378.43l329,0" fill="none" stroke="#ffffff" id="svg_2"/>
+    <path d="m329.5,0.5l0,378.43l-329,0" fill="none" stroke="#666666" id="svg_3"/>
+    <path d="m2,377.43l0,-375.43l326,0" fill="none" stroke="#dedede" id="svg_4"/>
+    <path d="m328,2l0,375.43l-326,0" fill="none" stroke="#999999" id="svg_5"/>
+   </g>
+   <g id="window-frame">
+    <rect x="7.5" y="19.5" width="316" height="340" fill="#777777" id="svg_6"/>
+    <rect x="5.5" y="17.5" width="316" height="340" fill="#cccccc" stroke="#333333" id="svg_7"/>
+    <path d="m6.5,356.5l0,-338l314,0" fill="none" stroke="#ffffff" id="svg_8"/>
+    <path d="m320.5,18.5l0,338l-314,0" fill="none" stroke="#888888" id="svg_9"/>
+   </g>
+   <g id="striped-title-bar">
+    <rect x="8" y="20" width="311" height="23" fill="#cccccc" id="svg_10"/>
+    <path d="m11,23.5l305,0m-305,3l305,0m-305,3l305,0m-305,3l305,0m-305,3l305,0m-305,3l305,0" fill="none" stroke="#888888" id="svg_11"/>
+    <path d="m11,24.5l305,0m-305,3l305,0m-305,3l305,0m-305,3l305,0m-305,3l305,0m-305,3l305,0" fill="none" stroke="#eeeeee" id="svg_12"/>
+    <rect x="80.85" y="21" width="168.3" height="20" fill="#cccccc" id="svg_13"/>
+    <path d="m8,43.5l311,0" stroke="#555555" id="svg_14"/>
+    <path d="m8,44.5l311,0" stroke="#ffffff" id="svg_15"/>
+   </g>
+   <g id="recessed-control-field">
+    <rect x="11.5" y="50.5" width="304" height="282" fill="#b5b5b5" stroke="#888888" id="svg_16"/>
+    <path d="m12.5,331.5l0,-280l302,0" fill="none" stroke="#666666" id="svg_17"/>
+    <rect x="14" y="53" width="299" height="277" fill="#dddddd" id="svg_18"/>
+    <path d="m11.5,333.5l305,0l0,-283" fill="none" stroke="#ffffff" id="svg_19"/>
+    <path d="m14.5,329.5l298,0l0,-276" fill="none" stroke="#eeeeee" id="svg_20"/>
+   </g>
+   <g id="footer-detail">
+    <path d="m10,340.5l307,0" stroke="#888888" id="svg_21"/>
+    <path d="m10,341.5l307,0" stroke="#ffffff" id="svg_22"/>
+    <rect x="14" y="347" width="5" height="3" fill="#64a54b" id="svg_23"/>
+    <rect x="19" y="347" width="5" height="3" fill="#efd24e" id="svg_24"/>
+    <rect x="24" y="347" width="5" height="3" fill="#df9344" id="svg_25"/>
+    <rect x="29" y="347" width="5" height="3" fill="#c85c58" id="svg_26"/>
+    <rect x="34" y="347" width="5" height="3" fill="#a36caa" id="svg_27"/>
+    <rect x="39" y="347" width="5" height="3" fill="#5e91bd" id="svg_28"/>
+    <path d="m305,351l8,-8m-4,8l4,-4" stroke="#888888" fill="none" id="svg_29"/>
+    <path d="m306,351l7,-7m-3,7l3,-3" stroke="#ffffff" fill="none" id="svg_30"/>
+   </g>
+   <g id="aurora-logo" transform="translate(148.564541 360.7) scale(0.024883359) translate(-5 -10)">
+    <defs>
+     <linearGradient id="outer" x1="0.46" y1="0.05" x2="0.2" y2="0.98">
+      <stop stop-color="#104957"/>
+      <stop offset="0.24" stop-color="#087675"/>
+      <stop offset="0.35" stop-color="#05a879"/>
+      <stop offset="0.53" stop-color="#044b5c"/>
+      <stop offset="0.76" stop-color="#063f50"/>
+      <stop offset="1" stop-color="#19636a"/>
+     </linearGradient>
+     <linearGradient id="purple" x1="0.28" y1="0.02" x2="0.77" y2="1.03">
+      <stop stop-color="#28204c"/>
+      <stop offset="0.35" stop-color="#4a3068"/>
+      <stop offset="0.69" stop-color="#87438e"/>
+      <stop offset="1" stop-color="#c749bf"/>
+     </linearGradient>
+     <linearGradient id="under" x1="0.43" y1="0.09" x2="0.19" y2="0.98">
+      <stop stop-color="#4d1d64"/>
+      <stop offset="0.55" stop-color="#863092"/>
+      <stop offset="1" stop-color="#bd40bf"/>
+     </linearGradient>
+     <linearGradient id="green" x1="0.36" y1="0.02" x2="0.72" y2="1.01">
+      <stop stop-color="#07825c"/>
+      <stop offset="0.23" stop-color="#0ab36a"/>
+      <stop offset="0.48" stop-color="#006b5d"/>
+      <stop offset="0.73" stop-color="#128d51"/>
+      <stop offset="1" stop-color="#449d45"/>
+     </linearGradient>
+     <radialGradient id="crest" cx="0.5" cy="0.5" r="0.5">
+      <stop stop-color="#53ec6e" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#2bd86d" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#0eb778" stop-opacity="0"/>
+     </radialGradient>
+     <radialGradient id="glow">
+      <stop stop-color="#d1ff8b"/>
+      <stop offset="0.27" stop-color="#a6f77d" stop-opacity="0.95"/>
+      <stop offset="0.62" stop-color="#64e669" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#30d75b" stop-opacity="0"/>
+     </radialGradient>
+     <radialGradient id="lime">
+      <stop stop-color="#bdff48" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#81e833" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#45c53b" stop-opacity="0"/>
+     </radialGradient>
+     <clipPath id="front">
+      <path d="m177,587c103,-73 126,-199 220,-308c74,-87 170,-178 261,-161c123,10 191,136 246,253c53,116 99,181 198,154c91,-21 163,-83 224,-130c-97,82 -208,158 -321,189c-94,27 -159,-7 -196,-57c-39,-49 -58,-122 -92,-184c-42,-82 -88,-122 -152,-112c-85,12 -132,118 -199,216c-54,76 -108,119 -189,140z" id="svg_31"/>
+     </clipPath>
+    </defs>
+    <path d="m5,653c87,-67 125,-137 169,-230c76,-168 154,-286 286,-363c162,-97 336,-51 445,63c27,27 51,53 72,84c-128,-101 -236,-133 -339,-98c-145,-23 -258,154 -336,297c-77,143 -135,198 -297,247z" fill="url(#outer)" id="svg_32"/>
+    <path d="m530,133c138,-95 275,-69 375,-7c78,49 96,119 146,209c41,74 90,126 161,114c44,-7 80,-30 114,-54c-82,71 -168,128 -239,125c-84,1 -132,-68 -173,-159c-63,-139 -124,-239 -233,-252c-55,-8 -103,2 -151,24z" fill="url(#purple)" id="svg_33"/>
+    <path d="m713,120c107,-5 198,29 264,87c-25,-38 -49,-62 -72,-81c-110,-73 -245,-67 -375,7c63,-27 123,-30 183,-13z" fill="#291c50" opacity="0.25" id="svg_34"/>
+    <path d="m177,587c103,-73 126,-199 220,-308c70,-62 152,-72 224,-38c-99,-30 -163,70 -255,206c-54,76 -108,119 -189,140z" fill="url(#under)" id="svg_35"/>
+    <path d="m177,587c85,-54 125,-133 174,-221c51,-88 140,-138 214,-135c-94,-20 -173,39 -219,114c-62,105 -81,180 -169,242z" fill="#501e68" opacity="0.38" id="svg_36"/>
+    <g clip-path="url(#front)" id="svg_37">
+     <path d="m177,587c103,-73 126,-199 220,-308c74,-87 170,-178 261,-161c123,10 191,136 246,253c53,116 99,181 198,154c91,-21 163,-83 224,-130c-97,82 -208,158 -321,189c-94,27 -159,-7 -196,-57c-39,-49 -58,-122 -92,-184c-42,-82 -88,-122 -152,-112c-85,12 -132,118 -199,216c-54,76 -108,119 -189,140z" fill="url(#green)" id="svg_38"/>
+     <ellipse cx="636" cy="229" rx="250" ry="84" transform="rotate(15 636 229)" fill="url(#crest)" id="svg_39"/>
+     <ellipse cx="818" cy="371" rx="89" ry="177" transform="rotate(-24 818 371)" fill="url(#glow)" id="svg_40"/>
+     <ellipse cx="814" cy="489" rx="43" ry="100" transform="rotate(-23 814 489)" fill="url(#lime)" id="svg_41"/>
+     <ellipse cx="996" cy="551" rx="176" ry="34" transform="rotate(-7 996 551)" fill="url(#lime)" opacity="0.32" id="svg_42"/>
+     <path d="m382,294c97,-133 210,-192 311,-151c-128,-32 -224,73 -271,119l-40,32z" fill="#00a773" opacity="0.38" id="svg_43"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <g class="layer">
+  <title>Flourishes</title>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="45.79" y="53.71" width="39.08" height="2.79" id="svg_315"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0" x="84.75" y="25.23" width="18.43" height="72.75" id="svg_260" stroke-opacity="0" stroke-linecap="round" stroke-linejoin="bevel" rx="1" ry="1"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="45.68" y="92.12" width="39.08" height="2.79" id="svg_287"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="45.38" y="79.32" width="39.38" height="2.79" id="svg_286"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="45.54" y="66.51" width="39.23" height="2.79" id="svg_285"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="45.69" y="40.9" width="39.08" height="2.79" id="svg_283"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="44.4" y="28.09" width="40.37" height="2.79" id="svg_282"/>
+ </g>
+ <g id="layer-controls" class="layer" display="none">
+  <title>Controls</title>
+  <g id="display-DISPLAY_1-0">
+   <title>display DISPLAY_1 (Display1Widget)</title>
+   <rect x="7" y="25" width="30" height="9" fill="#05080f" fill-opacity="0.85" id="svg_44"/>
+  </g>
+  <g id="param-BUTTON_5-0" transform="translate(43 29.5)">
+   <title>param BUTTON_5 (MacButtonSmall) at 43, 29.5</title>
+  </g>
+  <g id="param-BUTTON_6-0" transform="translate(54.667 29.5)">
+   <title>param BUTTON_6 (MacButtonSmall) at 54.667, 29.5</title>
+  </g>
+  <g id="param-BUTTON_7-0" transform="translate(66.333 29.5)">
+   <title>param BUTTON_7 (MacButtonSmall) at 66.333, 29.5</title>
+  </g>
+  <g id="param-BUTTON_8-0" transform="translate(78 29.5)">
+   <title>param BUTTON_8 (MacButtonSmall) at 78, 29.5</title>
+  </g>
+  <g id="output-OUT_1-0" transform="translate(89 29.5)">
+   <title>output OUT_1 (McJackIn) at 89, 29.5</title>
+  </g>
+  <g id="output-OUT_2-0" transform="translate(99 29.5)">
+   <title>output OUT_2 (McJackIn) at 99, 29.5</title>
+  </g>
+  <g id="display-DISPLAY_1-1">
+   <title>display DISPLAY_1[1] (Display1Widget)</title>
+   <rect x="7" y="37.8" width="30" height="9" fill="#05080f" fill-opacity="0.85" id="svg_51"/>
+  </g>
+  <g id="output-OUT_3-0" transform="translate(89 42.3)">
+   <title>output OUT_3 (McJackIn) at 89, 42.3</title>
+  </g>
+  <g id="output-OUT_4-0" transform="translate(99 42.3)">
+   <title>output OUT_4 (McJackIn) at 99, 42.3</title>
+  </g>
+  <g id="param-BUTTON_9-0" transform="translate(43 42.3)">
+   <title>param BUTTON_9 (MacButtonSmall) at 43, 42.3</title>
+  </g>
+  <g id="param-BUTTON_10-0" transform="translate(54.667 42.3)">
+   <title>param BUTTON_10 (MacButtonSmall) at 54.667, 42.3</title>
+  </g>
+  <g id="param-BUTTON_11-0" transform="translate(66.333 42.3)">
+   <title>param BUTTON_11 (MacButtonSmall) at 66.333, 42.3</title>
+  </g>
+  <g id="param-BUTTON_12-0" transform="translate(78 42.3)">
+   <title>param BUTTON_12 (MacButtonSmall) at 78, 42.3</title>
+  </g>
+  <g id="display-DISPLAY_1-2">
+   <title>display DISPLAY_1[2] (Display1Widget)</title>
+   <rect x="7" y="50.6" width="30" height="9" fill="#05080f" fill-opacity="0.85" id="svg_58"/>
+  </g>
+  <g id="output-OUT_5-0" transform="translate(89 55.1)">
+   <title>output OUT_5 (McJackIn) at 89, 55.1</title>
+  </g>
+  <g id="output-OUT_6-0" transform="translate(99 55.1)">
+   <title>output OUT_6 (McJackIn) at 99, 55.1</title>
+  </g>
+  <g id="param-BUTTON_14-0" transform="translate(66.333 55.1)">
+   <title>param BUTTON_14 (MacButtonSmall) at 66.333, 55.1</title>
+  </g>
+  <g id="param-BUTTON_15-0" transform="translate(78 55.1)">
+   <title>param BUTTON_15 (MacButtonSmall) at 78, 55.1</title>
+  </g>
+  <g id="param-BUTTON_16-0" transform="translate(43 55.1)">
+   <title>param BUTTON_16 (MacButtonSmall) at 43, 55.1</title>
+  </g>
+  <g id="display-DISPLAY_1-3">
+   <title>display DISPLAY_1[3] (Display1Widget)</title>
+   <rect x="7" y="63.4" width="30" height="9" fill="#05080f" fill-opacity="0.85" id="svg_65"/>
+  </g>
+  <g id="output-OUT_7-0" transform="translate(89 67.9)">
+   <title>output OUT_7 (McJackIn) at 89, 67.9</title>
+  </g>
+  <g id="output-OUT_8-0" transform="translate(99 67.9)">
+   <title>output OUT_8 (McJackIn) at 99, 67.9</title>
+  </g>
+  <g id="param-BUTTON_17-0" transform="translate(54.667 67.9)">
+   <title>param BUTTON_17 (MacButtonSmall) at 54.667, 67.9</title>
+  </g>
+  <g id="param-BUTTON_18-0" transform="translate(66.333 67.9)">
+   <title>param BUTTON_18 (MacButtonSmall) at 66.333, 67.9</title>
+  </g>
+  <g id="param-BUTTON_19-0" transform="translate(78 67.9)">
+   <title>param BUTTON_19 (MacButtonSmall) at 78, 67.9</title>
+  </g>
+  <g id="param-BUTTON_20-0" transform="translate(43 67.9)">
+   <title>param BUTTON_20 (MacButtonSmall) at 43, 67.9</title>
+  </g>
+  <g id="display-DISPLAY_1-4">
+   <title>display DISPLAY_1[4] (Display1Widget)</title>
+   <rect x="7" y="76.2" width="30" height="9" fill="#05080f" fill-opacity="0.85" id="svg_72"/>
+  </g>
+  <g id="output-OUT_9-0" transform="translate(89 80.7)">
+   <title>output OUT_9 (McJackIn) at 89, 80.7</title>
+  </g>
+  <g id="output-OUT_10-0" transform="translate(99 80.7)">
+   <title>output OUT_10 (McJackIn) at 99, 80.7</title>
+  </g>
+  <g id="param-BUTTON_21-0" transform="translate(54.667 80.7)">
+   <title>param BUTTON_21 (MacButtonSmall) at 54.667, 80.7</title>
+  </g>
+  <g id="param-BUTTON_22-0" transform="translate(66.333 80.7)">
+   <title>param BUTTON_22 (MacButtonSmall) at 66.333, 80.7</title>
+  </g>
+  <g id="param-BUTTON_23-0" transform="translate(78 80.7)">
+   <title>param BUTTON_23 (MacButtonSmall) at 78, 80.7</title>
+  </g>
+  <g id="param-BUTTON_24-0" transform="translate(43 80.7)">
+   <title>param BUTTON_24 (MacButtonSmall) at 43, 80.7</title>
+  </g>
+  <g id="display-DISPLAY_1-5">
+   <title>display DISPLAY_1[5] (Display1Widget)</title>
+   <rect x="7" y="89" width="30" height="9" fill="#05080f" fill-opacity="0.85" id="svg_79"/>
+  </g>
+  <g id="output-OUT_11-0" transform="translate(99 93.5)">
+   <title>output OUT_11 (McJackIn) at 99, 93.5</title>
+  </g>
+  <g id="output-OUT_12-0" transform="translate(89 93.5)">
+   <title>output OUT_12 (McJackIn) at 89, 93.5</title>
+  </g>
+  <g id="param-BUTTON_25-0" transform="translate(54.667 93.5)">
+   <title>param BUTTON_25 (MacButtonSmall) at 54.667, 93.5</title>
+  </g>
+  <g id="param-BUTTON_26-0" transform="translate(66.333 93.5)">
+   <title>param BUTTON_26 (MacButtonSmall) at 66.333, 93.5</title>
+  </g>
+  <g id="param-BUTTON_27-0" transform="translate(78 93.5)">
+   <title>param BUTTON_27 (MacButtonSmall) at 78, 93.5</title>
+  </g>
+  <g id="param-BUTTON_28-0" transform="translate(43 93.5)">
+   <title>param BUTTON_28 (MacButtonSmall) at 43, 93.5</title>
+  </g>
+  <g id="param-KNOB_1-0" transform="translate(43 107)">
+   <title>param KNOB_1 (McMedKnob) at 43, 107</title>
+  </g>
+  <g id="param-KNOB_2-0" transform="translate(66.333 107)">
+   <title>param KNOB_2 (McMedKnob) at 66.333, 107</title>
+  </g>
+  <g id="param-KNOB_3-0" transform="translate(78 107)">
+   <title>param KNOB_3 (McMedKnob) at 78, 107</title>
+  </g>
+  <g id="input-IN_1-0" transform="translate(11 107)">
+   <title>input IN_1 (McJackIn) at 11, 107</title>
+  </g>
+  <g id="param-KNOB_4-0" transform="translate(21 107)">
+   <title>param KNOB_4 (McMedKnob) at 21, 107</title>
+  </g>
+  <g transform="matrix(1 0 0 1 54.667 42.3)" id="svg_276">
+   <title id="svg_277">param BUTTON_10 (MacButtonSmall) at 54.667, 42.3</title>
+  </g>
+ </g>
+ <g id="layer-labels" class="layer" display="none">
+  <title>Labels</title>
+  <text x="55.88" y="12.1" font-size="6" text-anchor="middle" font-family="display, sans-serif" fill="#24445a" id="svg_95">VOL</text>
+  <text x="43" y="23.19" font-size="3.4" text-anchor="middle" font-family="display, sans-serif" fill="#34d2ff" id="svg_96">ROLL</text>
+  <text x="78" y="23.19" font-size="3.4" text-anchor="middle" font-family="display, sans-serif" fill="#b7a938" id="svg_97">STUT</text>
+  <text x="54.67" y="23.19" font-size="3.4" text-anchor="middle" font-family="display, sans-serif" fill="#ff52d9" id="svg_98">REV</text>
+  <text x="66.33" y="23.19" font-size="3.4" text-anchor="middle" font-family="display, sans-serif" fill="#ff9a2e" id="svg_99">STOP</text>
+  <text x="21.5" y="101.84" font-size="2.4" text-anchor="middle" font-family="display, sans-serif" fill="#24445a" id="svg_100">THRSH</text>
+ </g>
+ <g id="layer-marks" class="layer" display="none">
+  <title>Footprints and centres</title>
+  <rect x="7" y="25" width="30" height="9" fill="none" stroke="#ffb000" stroke-width="0.15" id="svg_101">
+   <title>display DISPLAY_1: 7, 25, 30 x 9</title>
+  </rect>
+  <g transform="translate(43 29.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_102">
+   <title>param BUTTON_5: centre 43, 29.5, 5.85 mm</title>
+   <circle r="2.92" id="svg_103"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_104"/>
+  </g>
+  <g transform="translate(54.667 29.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_105">
+   <title>param BUTTON_6: centre 54.667, 29.5, 5.85 mm</title>
+   <circle r="2.92" id="svg_106"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_107"/>
+  </g>
+  <g transform="translate(66.333 29.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_108">
+   <title>param BUTTON_7: centre 66.333, 29.5, 5.85 mm</title>
+   <circle r="2.92" id="svg_109"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_110"/>
+  </g>
+  <g transform="translate(78 29.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_111">
+   <title>param BUTTON_8: centre 78, 29.5, 5.85 mm</title>
+   <circle r="2.92" id="svg_112"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_113"/>
+  </g>
+  <g transform="translate(89 29.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_114">
+   <title>output OUT_1: centre 89, 29.5, 8 mm</title>
+   <circle r="4" id="svg_115"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_116"/>
+  </g>
+  <g transform="translate(99 29.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_117">
+   <title>output OUT_2: centre 99, 29.5, 8 mm</title>
+   <circle r="4" id="svg_118"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_119"/>
+  </g>
+  <rect x="7" y="37.8" width="30" height="9" fill="none" stroke="#ffb000" stroke-width="0.15" id="svg_120">
+   <title>display DISPLAY_1[1]: 7, 37.8, 30 x 9</title>
+  </rect>
+  <g transform="translate(89 42.3)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_121">
+   <title>output OUT_3: centre 89, 42.3, 8 mm</title>
+   <circle r="4" id="svg_122"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_123"/>
+  </g>
+  <g transform="translate(99 42.3)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_124">
+   <title>output OUT_4: centre 99, 42.3, 8 mm</title>
+   <circle r="4" id="svg_125"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_126"/>
+  </g>
+  <g transform="translate(43 42.3)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_127">
+   <title>param BUTTON_9: centre 43, 42.3, 5.85 mm</title>
+   <circle r="2.92" id="svg_128"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_129"/>
+  </g>
+  <g transform="translate(54.667 42.3)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_130">
+   <title>param BUTTON_10: centre 54.667, 42.3, 5.85 mm</title>
+   <circle r="2.92" id="svg_131"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_132"/>
+  </g>
+  <g transform="translate(66.333 42.3)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_133">
+   <title>param BUTTON_11: centre 66.333, 42.3, 5.85 mm</title>
+   <circle r="2.92" id="svg_134"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_135"/>
+  </g>
+  <g transform="translate(78 42.3)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_136">
+   <title>param BUTTON_12: centre 78, 42.3, 5.85 mm</title>
+   <circle r="2.92" id="svg_137"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_138"/>
+  </g>
+  <rect x="7" y="50.6" width="30" height="9" fill="none" stroke="#ffb000" stroke-width="0.15" id="svg_139">
+   <title>display DISPLAY_1[2]: 7, 50.6, 30 x 9</title>
+  </rect>
+  <g transform="translate(89 55.1)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_140">
+   <title>output OUT_5: centre 89, 55.1, 8 mm</title>
+   <circle r="4" id="svg_141"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_142"/>
+  </g>
+  <g transform="translate(99 55.1)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_143">
+   <title>output OUT_6: centre 99, 55.1, 8 mm</title>
+   <circle r="4" id="svg_144"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_145"/>
+  </g>
+  <g transform="translate(54.667 55.1)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_146">
+   <title>param BUTTON_13: centre 54.667, 55.1, 5.85 mm</title>
+   <circle r="2.92" id="svg_147"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_148"/>
+  </g>
+  <g transform="translate(66.333 55.1)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_149">
+   <title>param BUTTON_14: centre 66.333, 55.1, 5.85 mm</title>
+   <circle r="2.92" id="svg_150"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_151"/>
+  </g>
+  <g transform="translate(78 55.1)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_152">
+   <title>param BUTTON_15: centre 78, 55.1, 5.85 mm</title>
+   <circle r="2.92" id="svg_153"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_154"/>
+  </g>
+  <g transform="translate(43 55.1)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_155">
+   <title>param BUTTON_16: centre 43, 55.1, 5.85 mm</title>
+   <circle r="2.92" id="svg_156"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_157"/>
+  </g>
+  <rect x="7" y="63.4" width="30" height="9" fill="none" stroke="#ffb000" stroke-width="0.15" id="svg_158">
+   <title>display DISPLAY_1[3]: 7, 63.4, 30 x 9</title>
+  </rect>
+  <g transform="translate(89 67.9)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_159">
+   <title>output OUT_7: centre 89, 67.9, 8 mm</title>
+   <circle r="4" id="svg_160"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_161"/>
+  </g>
+  <g transform="translate(99 67.9)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_162">
+   <title>output OUT_8: centre 99, 67.9, 8 mm</title>
+   <circle r="4" id="svg_163"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_164"/>
+  </g>
+  <g transform="translate(54.667 67.9)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_165">
+   <title>param BUTTON_17: centre 54.667, 67.9, 5.85 mm</title>
+   <circle r="2.92" id="svg_166"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_167"/>
+  </g>
+  <g transform="translate(66.333 67.9)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_168">
+   <title>param BUTTON_18: centre 66.333, 67.9, 5.85 mm</title>
+   <circle r="2.92" id="svg_169"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_170"/>
+  </g>
+  <g transform="translate(78 67.9)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_171">
+   <title>param BUTTON_19: centre 78, 67.9, 5.85 mm</title>
+   <circle r="2.92" id="svg_172"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_173"/>
+  </g>
+  <g transform="translate(43 67.9)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_174">
+   <title>param BUTTON_20: centre 43, 67.9, 5.85 mm</title>
+   <circle r="2.92" id="svg_175"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_176"/>
+  </g>
+  <rect x="7" y="76.2" width="30" height="9" fill="none" stroke="#ffb000" stroke-width="0.15" id="svg_177">
+   <title>display DISPLAY_1[4]: 7, 76.2, 30 x 9</title>
+  </rect>
+  <g transform="translate(89 80.7)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_178">
+   <title>output OUT_9: centre 89, 80.7, 8 mm</title>
+   <circle r="4" id="svg_179"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_180"/>
+  </g>
+  <g transform="translate(99 80.7)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_181">
+   <title>output OUT_10: centre 99, 80.7, 8 mm</title>
+   <circle r="4" id="svg_182"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_183"/>
+  </g>
+  <g transform="translate(54.667 80.7)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_184">
+   <title>param BUTTON_21: centre 54.667, 80.7, 5.85 mm</title>
+   <circle r="2.92" id="svg_185"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_186"/>
+  </g>
+  <g transform="translate(66.333 80.7)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_187">
+   <title>param BUTTON_22: centre 66.333, 80.7, 5.85 mm</title>
+   <circle r="2.92" id="svg_188"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_189"/>
+  </g>
+  <g transform="translate(78 80.7)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_190">
+   <title>param BUTTON_23: centre 78, 80.7, 5.85 mm</title>
+   <circle r="2.92" id="svg_191"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_192"/>
+  </g>
+  <g transform="translate(43 80.7)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_193">
+   <title>param BUTTON_24: centre 43, 80.7, 5.85 mm</title>
+   <circle r="2.92" id="svg_194"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_195"/>
+  </g>
+  <rect x="7" y="89" width="30" height="9" fill="none" stroke="#ffb000" stroke-width="0.15" id="svg_196">
+   <title>display DISPLAY_1[5]: 7, 89, 30 x 9</title>
+  </rect>
+  <g transform="translate(99 93.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_197">
+   <title>output OUT_11: centre 99, 93.5, 8 mm</title>
+   <circle r="4" id="svg_198"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_199"/>
+  </g>
+  <g transform="translate(89 93.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_200">
+   <title>output OUT_12: centre 89, 93.5, 8 mm</title>
+   <circle r="4" id="svg_201"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_202"/>
+  </g>
+  <g transform="translate(54.667 93.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_203">
+   <title>param BUTTON_25: centre 54.667, 93.5, 5.85 mm</title>
+   <circle r="2.92" id="svg_204"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_205"/>
+  </g>
+  <g transform="translate(66.333 93.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_206">
+   <title>param BUTTON_26: centre 66.333, 93.5, 5.85 mm</title>
+   <circle r="2.92" id="svg_207"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_208"/>
+  </g>
+  <g transform="translate(78 93.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_209">
+   <title>param BUTTON_27: centre 78, 93.5, 5.85 mm</title>
+   <circle r="2.92" id="svg_210"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_211"/>
+  </g>
+  <g transform="translate(43 93.5)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_212">
+   <title>param BUTTON_28: centre 43, 93.5, 5.85 mm</title>
+   <circle r="2.92" id="svg_213"/>
+   <path d="m-3.92,0l7.84,0m-3.92,-3.92l0,7.84" id="svg_214"/>
+  </g>
+  <g transform="translate(43 107)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_215">
+   <title>param KNOB_1: centre 43, 107, 10 mm</title>
+   <circle r="5" id="svg_216"/>
+   <path d="m-6,0l12,0m-6,-6l0,12" id="svg_217"/>
+  </g>
+  <g transform="translate(66.333 107)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_218">
+   <title>param KNOB_2: centre 66.333, 107, 10 mm</title>
+   <circle r="5" id="svg_219"/>
+   <path d="m-6,0l12,0m-6,-6l0,12" id="svg_220"/>
+  </g>
+  <g transform="translate(78 107)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_221">
+   <title>param KNOB_3: centre 78, 107, 10 mm</title>
+   <circle r="5" id="svg_222"/>
+   <path d="m-6,0l12,0m-6,-6l0,12" id="svg_223"/>
+  </g>
+  <g transform="translate(11 107)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_224">
+   <title>input IN_1: centre 11, 107, 8 mm</title>
+   <circle r="4" id="svg_225"/>
+   <path d="m-5,0l10,0m-5,-5l0,10" id="svg_226"/>
+  </g>
+  <g transform="translate(21 107)" fill="none" stroke="#ff2d8a" stroke-width="0.12" id="svg_227">
+   <title>param KNOB_4: centre 21, 107, 10 mm</title>
+   <circle r="5" id="svg_228"/>
+   <path d="m-6,0l12,0m-6,-6l0,12" id="svg_229"/>
+  </g>
+ </g>
+ <g id="layer-guides" class="layer" display="none">
+  <title>Guides</title>
+  <g fill="none" stroke="#00b7ff" stroke-width="0.08" stroke-dasharray="0.8 0.6" id="svg_230">
+   <path d="m7,0l0,128.5" id="svg_231">
+    <title>x = 7</title>
+   </path>
+   <path d="m11,0l0,128.5" id="svg_232">
+    <title>x = 11</title>
+   </path>
+   <path d="m21,0l0,128.5" id="svg_233">
+    <title>x = 21</title>
+   </path>
+   <path d="m37,0l0,128.5" id="svg_234">
+    <title>x = 37</title>
+   </path>
+   <path d="m43,0l0,128.5" id="svg_235">
+    <title>x = 43</title>
+   </path>
+   <path d="m54.67,0l0,128.5" id="svg_236">
+    <title>x = 54.667</title>
+   </path>
+   <path d="m66.33,0l0,128.5" id="svg_237">
+    <title>x = 66.333</title>
+   </path>
+   <path d="m78,0l0,128.5" id="svg_238">
+    <title>x = 78</title>
+   </path>
+   <path d="m89,0l0,128.5" id="svg_239">
+    <title>x = 89</title>
+   </path>
+   <path d="m99,0l0,128.5" id="svg_240">
+    <title>x = 99</title>
+   </path>
+   <path d="m0,25l111.76,0" id="svg_241">
+    <title>y = 25</title>
+   </path>
+   <path d="m0,29.5l111.76,0" id="svg_242">
+    <title>y = 29.5</title>
+   </path>
+   <path d="m0,34l111.76,0" id="svg_243">
+    <title>y = 34</title>
+   </path>
+   <path d="m0,37.8l111.76,0" id="svg_244">
+    <title>y = 37.8</title>
+   </path>
+   <path d="m0,42.3l111.76,0" id="svg_245">
+    <title>y = 42.3</title>
+   </path>
+   <path d="m0,46.8l111.76,0" id="svg_246">
+    <title>y = 46.8</title>
+   </path>
+   <path d="m0,50.6l111.76,0" id="svg_247">
+    <title>y = 50.6</title>
+   </path>
+   <path d="m0,55.1l111.76,0" id="svg_248">
+    <title>y = 55.1</title>
+   </path>
+   <path d="m0,59.6l111.76,0" id="svg_249">
+    <title>y = 59.6</title>
+   </path>
+   <path d="m0,63.4l111.76,0" id="svg_250">
+    <title>y = 63.4</title>
+   </path>
+   <path d="m0,67.9l111.76,0" id="svg_251">
+    <title>y = 67.9</title>
+   </path>
+   <path d="m0,72.4l111.76,0" id="svg_252">
+    <title>y = 72.4</title>
+   </path>
+   <path d="m0,76.2l111.76,0" id="svg_253">
+    <title>y = 76.2</title>
+   </path>
+   <path d="m0,80.7l111.76,0" id="svg_254">
+    <title>y = 80.7</title>
+   </path>
+   <path d="m0,85.2l111.76,0" id="svg_255">
+    <title>y = 85.2</title>
+   </path>
+   <path d="m0,89l111.76,0" id="svg_256">
+    <title>y = 89</title>
+   </path>
+   <path d="m0,93.5l111.76,0" id="svg_257">
+    <title>y = 93.5</title>
+   </path>
+   <path d="m0,98l111.76,0" id="svg_258">
+    <title>y = 98</title>
+   </path>
+   <path d="m0,107l111.76,0" id="svg_259">
+    <title>y = 107</title>
+   </path>
+  </g>
+ </g>
+</svg>

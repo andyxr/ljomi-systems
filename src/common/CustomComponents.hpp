@@ -127,3 +127,14 @@ struct McMedKnob : app::SvgKnob {
 		shadow->opacity = 0.f;
 	}
 };
+
+// button
+struct McButtonSmallMomentary : app::SvgSwitch {
+	McButtonSmallMomentary() {
+		momentary = true;
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-small-off.svg")));
+		addFrame(Svg::load(asset::plugin(pluginInstance, "res/components/button-small-on.svg")));
+		fb->addChildBelow(customcomponents::layer("res/components/button-small-off.svg", box.size), sw);
+		shadow->opacity = 0.f;
+	}
+};

@@ -1,0 +1,1108 @@
+{
+  "specVersion": 1,
+  "module": {
+    "slug": "Vol",
+    "name": "Vol",
+    "hp": 25,
+    "description": "CV routing to samples",
+    "tags": [
+      "Sampler"
+    ]
+  },
+  "artwork": {
+    "src": "../../res/Vol.svg",
+    "runtimeLabels": true
+  },
+  "theme": {
+    "fonts": {
+      "display": "res/fonts/Unbounded-Light.ttf",
+      "text": "res/fonts/HankenGrotesk-Medium.ttf"
+    },
+    "colors": {
+      "accent": "#9ee4aa",
+      "dim": "#8b9db3",
+      "byline": "#5f9aa6",
+      "screenFill": "#080f1e",
+      "screenEdge": "#24445a",
+      "roll": "#34d2ff",
+      "rev": "#ff52d9",
+      "stop": "#ff9a2e",
+      "stut": "#b7a938",
+      "title": "#4b5f63"
+    }
+  },
+  "interface": {
+    "params": [
+      {
+        "id": "LANE1_REV",
+        "name": "Lane 1 reverse",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Reverse"
+      },
+      {
+        "id": "LANE1_ROLL",
+        "name": "Lane 1 roll",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Roll"
+      },
+      {
+        "id": "LANE1_STOP",
+        "name": "Lane 1 stop",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stop"
+      },
+      {
+        "id": "LANE1_STUT",
+        "name": "Lane 1 stutter",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stutter"
+      },
+      {
+        "id": "LANE2_REV",
+        "name": "Lane 2 reverse",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Reverse"
+      },
+      {
+        "id": "LANE2_ROLL",
+        "name": "Lane 2 roll",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Roll"
+      },
+      {
+        "id": "LANE2_STOP",
+        "name": "Lane 2 stop",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stop"
+      },
+      {
+        "id": "LANE2_STUT",
+        "name": "Lane 2 stutter",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stutter"
+      },
+      {
+        "id": "LANE3_REV",
+        "name": "Lane 3 reverse",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Reverse"
+      },
+      {
+        "id": "LANE3_ROLL",
+        "name": "Lane 3 roll",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Roll"
+      },
+      {
+        "id": "LANE3_STOP",
+        "name": "Lane 3 stop",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stop"
+      },
+      {
+        "id": "LANE3_STUT",
+        "name": "Lane 3 stutter",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stutter"
+      },
+      {
+        "id": "LANE4_REV",
+        "name": "Lane 4 reverse",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Reverse"
+      },
+      {
+        "id": "LANE4_ROLL",
+        "name": "Lane 4 roll",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Roll"
+      },
+      {
+        "id": "LANE4_STOP",
+        "name": "Lane 4 stop",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stop"
+      },
+      {
+        "id": "LANE4_STUT",
+        "name": "Lane 4 stutter",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stutter"
+      },
+      {
+        "id": "LANE5_REV",
+        "name": "Lane 5 reverse",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Reverse"
+      },
+      {
+        "id": "LANE5_ROLL",
+        "name": "Lane 5 roll",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Roll"
+      },
+      {
+        "id": "LANE5_STOP",
+        "name": "Lane 5 stop",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stop"
+      },
+      {
+        "id": "LANE5_STUT",
+        "name": "Lane 5 stutter",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stutter"
+      },
+      {
+        "id": "LANE6_REV",
+        "name": "Lane 6 reverse",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Reverse"
+      },
+      {
+        "id": "LANE6_ROLL",
+        "name": "Lane 6 roll",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Roll"
+      },
+      {
+        "id": "LANE6_STOP",
+        "name": "Lane 6 stop",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stop"
+      },
+      {
+        "id": "LANE6_STUT",
+        "name": "Lane 6 stutter",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Stutter"
+      },
+      {
+        "id": "ROLL_LEN_KNOB",
+        "name": "Roll length",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 7,
+          "default": 4,
+          "labels": [
+            "1/64",
+            "1/32",
+            "1/16",
+            "1/8",
+            "1/4",
+            "1/2",
+            "1 bar",
+            "2 bars"
+          ]
+        },
+        "description": "Roll Length"
+      },
+      {
+        "id": "TIME_KNOB",
+        "name": "Stop time",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 7,
+          "default": 4,
+          "labels": [
+            "1/64",
+            "1/32",
+            "1/16",
+            "1/8",
+            "1/4",
+            "1/2",
+            "1 bar",
+            "2 bars"
+          ]
+        },
+        "description": "Stop Time"
+      },
+      {
+        "id": "STUT_LEN_KNOB",
+        "name": "Stutter length",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 7,
+          "default": 4,
+          "labels": [
+            "1/64",
+            "1/32",
+            "1/16",
+            "1/8",
+            "1/4",
+            "1/2",
+            "1 bar",
+            "2 bars"
+          ]
+        },
+        "description": "Stutter Length"
+      },
+      {
+        "id": "THRESHOLD_KNOB",
+        "name": "Effect trigger threshold",
+        "config": {
+          "type": "param",
+          "min": -60,
+          "max": 0,
+          "default": -30,
+          "unit": " dB"
+        },
+        "description": "A CV event only goes to a lane whose upcoming effect audio is louder than this"
+      },
+      {
+        "id": "PLAY_BUTTON",
+        "name": "Play",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        },
+        "description": "Play / stop"
+      },
+      {
+        "id": "RESET_BUTTON",
+        "name": "Reset",
+        "config": {
+          "type": "button"
+        },
+        "description": "Jump to the start"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "CV_IN",
+        "name": "CV in",
+        "description": "Gate: routed to a random audible lane, which plays its selected effect while the gate is high"
+      },
+      {
+        "id": "PLAY_IN",
+        "name": "Play CV input",
+        "description": "Trigger toggles play / stop"
+      },
+      {
+        "id": "RESET_IN",
+        "name": "Reset CV in",
+        "description": "Trigger jumps to the start"
+      },
+      {
+        "id": "CLOCK_IN",
+        "name": "Clock CV input",
+        "description": "Sets the effect grid (PPQN in the context menu)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "LANE1_LEFT_OUT",
+        "name": "Lane 1 left output",
+        "description": "Mono sum (L+R)/2 when the right output is unpatched"
+      },
+      {
+        "id": "LANE1_RIGHT_OUT",
+        "name": "Lane 1 right output"
+      },
+      {
+        "id": "LANE2_LEFT_OUT",
+        "name": "Lane 2 left output",
+        "description": "Mono sum (L+R)/2 when the right output is unpatched"
+      },
+      {
+        "id": "LANE2_RIGHT_OUT",
+        "name": "Lane 2 right output"
+      },
+      {
+        "id": "LANE3_LEFT_OUT",
+        "name": "Lane 3 left output",
+        "description": "Mono sum (L+R)/2 when the right output is unpatched"
+      },
+      {
+        "id": "LANE3_RIGHT_OUT",
+        "name": "Lane 3 right output"
+      },
+      {
+        "id": "LANE4_LEFT_OUT",
+        "name": "Lane 4 left output",
+        "description": "Mono sum (L+R)/2 when the right output is unpatched"
+      },
+      {
+        "id": "LANE4_RIGHT_OUT",
+        "name": "Lane 4 right output"
+      },
+      {
+        "id": "LANE5_LEFT_OUT",
+        "name": "Lane 5 left output",
+        "description": "Mono sum (L+R)/2 when the right output is unpatched"
+      },
+      {
+        "id": "LANE5_RIGHT_OUT",
+        "name": "Lane 5 right output"
+      },
+      {
+        "id": "LANE6_LEFT_OUT",
+        "name": "Lane 6 left output",
+        "description": "Mono sum (L+R)/2 when the right output is unpatched"
+      },
+      {
+        "id": "LANE6_RIGHT_OUT",
+        "name": "Lane 6 right output"
+      }
+    ],
+    "lights": []
+  },
+  "widgets": [
+    {
+      "type": "display",
+      "widget": "Display1Widget",
+      "id": "DISPLAY_1",
+      "x": 7,
+      "y": 25,
+      "w": 30,
+      "h": 9
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE1_REV",
+      "x": 45,
+      "y": 29.5
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE1_ROLL",
+      "x": 59.667,
+      "y": 29.5
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE1_STOP",
+      "x": 74.333,
+      "y": 29.5
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE1_STUT",
+      "x": 89,
+      "y": 29.5
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE1_LEFT_OUT",
+      "x": 102.5,
+      "y": 29.5
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE1_RIGHT_OUT",
+      "x": 112.5,
+      "y": 29.5
+    },
+    {
+      "type": "display",
+      "widget": "Display1Widget",
+      "id": "DISPLAY_1",
+      "x": 7,
+      "y": 37.7,
+      "w": 30,
+      "h": 9,
+      "index": 1
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE2_LEFT_OUT",
+      "x": 102.5,
+      "y": 42.2
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE2_RIGHT_OUT",
+      "x": 112.5,
+      "y": 42.2
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE2_REV",
+      "x": 45,
+      "y": 42.2
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE2_ROLL",
+      "x": 59.667,
+      "y": 42.2
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE2_STOP",
+      "x": 74.333,
+      "y": 42.2
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE2_STUT",
+      "x": 89,
+      "y": 42.2
+    },
+    {
+      "type": "display",
+      "widget": "Display1Widget",
+      "id": "DISPLAY_1",
+      "x": 7,
+      "y": 50.4,
+      "w": 30,
+      "h": 9,
+      "index": 2
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE3_LEFT_OUT",
+      "x": 102.5,
+      "y": 54.9
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE3_RIGHT_OUT",
+      "x": 112.5,
+      "y": 54.9
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE3_ROLL",
+      "x": 59.667,
+      "y": 54.9
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE3_STOP",
+      "x": 74.333,
+      "y": 54.9
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE3_STUT",
+      "x": 89,
+      "y": 54.9
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE3_REV",
+      "x": 45,
+      "y": 54.9
+    },
+    {
+      "type": "display",
+      "widget": "Display1Widget",
+      "id": "DISPLAY_1",
+      "x": 7,
+      "y": 63.1,
+      "w": 30,
+      "h": 9,
+      "index": 3
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE4_LEFT_OUT",
+      "x": 102.5,
+      "y": 67.6
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE4_RIGHT_OUT",
+      "x": 112.5,
+      "y": 67.6
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE4_ROLL",
+      "x": 59.667,
+      "y": 67.6
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE4_STOP",
+      "x": 74.333,
+      "y": 67.6
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE4_STUT",
+      "x": 89,
+      "y": 67.6
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE4_REV",
+      "x": 45,
+      "y": 67.6
+    },
+    {
+      "type": "display",
+      "widget": "Display1Widget",
+      "id": "DISPLAY_1",
+      "x": 7,
+      "y": 75.8,
+      "w": 30,
+      "h": 9,
+      "index": 4
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE5_LEFT_OUT",
+      "x": 102.5,
+      "y": 80.3
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE5_RIGHT_OUT",
+      "x": 112.5,
+      "y": 80.3
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE5_ROLL",
+      "x": 59.667,
+      "y": 80.3
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE5_STOP",
+      "x": 74.333,
+      "y": 80.3
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE5_STUT",
+      "x": 89,
+      "y": 80.3
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE5_REV",
+      "x": 45,
+      "y": 80.3
+    },
+    {
+      "type": "display",
+      "widget": "Display1Widget",
+      "id": "DISPLAY_1",
+      "x": 7,
+      "y": 88.5,
+      "w": 30,
+      "h": 9,
+      "index": 5
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE6_RIGHT_OUT",
+      "x": 112.5,
+      "y": 93
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "LANE6_LEFT_OUT",
+      "x": 102.5,
+      "y": 93
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE6_ROLL",
+      "x": 59.667,
+      "y": 93
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE6_STOP",
+      "x": 74.333,
+      "y": 93
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE6_STUT",
+      "x": 89,
+      "y": 93
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "LANE6_REV",
+      "x": 45,
+      "y": 93
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "ROLL_LEN_KNOB",
+      "x": 59.667,
+      "y": 107
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "TIME_KNOB",
+      "x": 74.333,
+      "y": 107
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "STUT_LEN_KNOB",
+      "x": 89,
+      "y": 107
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "CV_IN",
+      "x": 11,
+      "y": 107
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "THRESHOLD_KNOB",
+      "x": 21.268,
+      "y": 107
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "PLAY_IN",
+      "x": 48.213,
+      "y": 107
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "PLAY_BUTTON",
+      "x": 40.713,
+      "y": 107
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "RESET_IN",
+      "x": 112.5,
+      "y": 107
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "CLOCK_IN",
+      "x": 32,
+      "y": 107
+    },
+    {
+      "type": "param",
+      "widget": "McButtonSmallMomentary",
+      "id": "RESET_BUTTON",
+      "x": 105,
+      "y": 107
+    }
+  ],
+  "labels": [
+    {
+      "text": "V O L",
+      "x": 63.5,
+      "y": 10,
+      "size": 6.003,
+      "font": "display",
+      "color": "@title"
+    },
+    {
+      "text": "ROLL",
+      "x": 59.667,
+      "y": 22,
+      "size": 3.403,
+      "font": "display",
+      "color": "@roll"
+    },
+    {
+      "text": "STUT",
+      "x": 89,
+      "y": 22,
+      "size": 3.403,
+      "font": "display",
+      "color": "@stut"
+    },
+    {
+      "text": "REV",
+      "x": 45,
+      "y": 22,
+      "size": 3.403,
+      "font": "display",
+      "color": "@rev"
+    },
+    {
+      "text": "STOP",
+      "x": 74.333,
+      "y": 22,
+      "size": 3.403,
+      "font": "display",
+      "color": "@stop"
+    },
+    {
+      "text": "THRSH",
+      "x": 21.268,
+      "y": 101,
+      "size": 2.303,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "L",
+      "x": 102.5,
+      "y": 22.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "R",
+      "x": 112.5,
+      "y": 22.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "CV IN",
+      "x": 11,
+      "y": 101,
+      "size": 2.303,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "LEN",
+      "x": 59.667,
+      "y": 101,
+      "size": 2.303,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "TIME",
+      "x": 74.333,
+      "y": 101,
+      "size": 2.303,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "LEN",
+      "x": 89,
+      "y": 101,
+      "size": 2.303,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "LJOMI",
+      "x": 53,
+      "y": 125,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "SYSTEMS",
+      "x": 76,
+      "y": 125,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "PLAY",
+      "x": 45,
+      "y": 101,
+      "size": 2.303,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "RESET",
+      "x": 109.125,
+      "y": 101,
+      "size": 2.303,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "CLOCK",
+      "x": 32,
+      "y": 101,
+      "size": 2.303,
+      "font": "display",
+      "color": "@screenEdge"
+    }
+  ],
+  "editor": {
+    "grid": 0.5,
+    "snap": true,
+    "groups": [
+      [
+        "label:14",
+        "param:PLAY_BUTTON[0]",
+        "input:PLAY_IN[0]"
+      ]
+    ]
+  },
+  "componentLibrary": "../components.json"
+}
