@@ -73,6 +73,7 @@ struct Vol : Module, VolSkin {
 	int dispFx[NUM_LANES] = {};        // effect playing now
 	int dispSel[NUM_LANES] = {};       // selected effect
 	float dispLevel[NUM_LANES] = {};   // RMS at the read position (linear)
+	double dispRead[NUM_LANES] = {};   // stem position the lane is reading (differs from dispT while an effect plays)
 	bool dispEligible[NUM_LANES] = {}; // a gate now could land here
 	float dispThreshold = 0.f;         // linear
 
@@ -261,6 +262,7 @@ struct Vol : Module, VolSkin {
 				dispFx[i] = lanes[i].activeFx();
 				dispSel[i] = selFx[i];
 				dispLevel[i] = stems[i] ? stems[i]->rmsAt(lanes[i].lastReadPos) : 0.f;
+				dispRead[i] = lanes[i].lastReadPos;
 			}
 			for (int k = 0; k < n; k++)
 				dispEligible[cand[k]] = true;
@@ -441,7 +443,7 @@ struct VolLaneDisplay : Widget {
 		nvgRestore(vg);
 
 		// Level meter: lit in the effect colour when a gate now would land here.
-		const float barY = H - 10.f, barH = 4.f, barW = W - 2 * pad;
+		const float barY = H - 11.f, barH = 4.f, barW = W - 2 * pad;
 		nvgBeginPath(vg);
 		nvgRect(vg, pad, barY, barW, barH);
 		nvgFillColor(vg, nvgRGB(0x14, 0x23, 0x3a));
@@ -459,13 +461,37 @@ struct VolLaneDisplay : Widget {
 		nvgFillColor(vg, nvgRGB(0xff, 0xff, 0xff));
 		nvgFill(vg);
 
-		// Position through the stem.
+		// Timeline, as on Tracker: progress and playhead; while an effect plays, a white tick where the lane
+		// returns on release (Flux position) and one in the effect colour where it is reading.
+		const float tlY = H - 4.f, tlH = 2.f;
+		nvgBeginPath(vg);
+		nvgRect(vg, pad, tlY, barW, tlH);
+		nvgFillColor(vg, nvgRGB(0x14, 0x23, 0x3a));
+		nvgFill(vg);
 		if (module && s && s->frames > 0) {
-			const float px = barW * (float) dclamp(module->dispT / s->duration(), 0.0, 1.0);
+			const double dur = s->duration();
+			const float mx = pad + barW * (float) dclamp(module->dispT / dur, 0.0, 1.0);
 			nvgBeginPath(vg);
-			nvgRect(vg, pad, H - 4.f, px, 1.f);
+			nvgRect(vg, pad, tlY, mx - pad, tlH);
 			nvgFillColor(vg, nvgRGB(0x2a, 0x6e, 0x82));
 			nvgFill(vg);
+			if (fx != FX_NONE) {
+				const float rx = pad + barW * (float) dclamp(module->dispRead[lane] / dur, 0.0, 1.0);
+				nvgBeginPath(vg);
+				nvgRect(vg, mx - 0.5f, tlY - 1.f, 1.f, tlH + 2.f);
+				nvgFillColor(vg, nvgRGB(0xff, 0xff, 0xff));
+				nvgFill(vg);
+				nvgBeginPath(vg);
+				nvgRect(vg, rx - 1.f, tlY - 1.f, 2.f, tlH + 2.f);
+				nvgFillColor(vg, fxColor(fx));
+				nvgFill(vg);
+			}
+			else {
+				nvgBeginPath(vg);
+				nvgRect(vg, mx - 0.75f, tlY - 1.f, 1.5f, tlH + 2.f);
+				nvgFillColor(vg, nvgRGB(0x9e, 0xe4, 0xaa));
+				nvgFill(vg);
+			}
 		}
 		Widget::drawLayer(args, layer);
 	}
