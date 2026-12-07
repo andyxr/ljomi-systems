@@ -1,0 +1,249 @@
+<?xml version="1.0"?>
+<svg width="218.43999999999997" height="128.5" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+ <g class="layer">
+  <title>Layer 1</title>
+  <g id="platinum-panel" transform="matrix(0.338667 0 0 0.338667 0 0)">
+   <rect width="645" height="379.43" fill="#c6c6c6" id="svg_1"/>
+   <path d="m0.5,378.93l0,-378.43l644,0" fill="none" stroke="#ffffff" id="svg_2"/>
+   <path d="m644.5,0.5l0,378.43l-644,0" fill="none" stroke="#666666" id="svg_3"/>
+   <path d="m2,377.43l0,-375.43l641,0" fill="none" stroke="#dedede" id="svg_4"/>
+   <path d="m643,2l0,375.43l-641,0" fill="none" stroke="#999999" id="svg_5"/>
+  </g>
+  <rect x="2.54" y="3.6" width="213.7" height="118.15" fill="#777777" id="svg_6"/>
+  <rect x="1.86" y="3.93" width="213.7" height="117.15" fill="#cccccc" stroke="#333333" id="svg_7"/>
+  <path d="m2.2,120.73l0,-116.47l213.02,0" fill="none" stroke="#ffffff" id="svg_8"/>
+  <path d="m215.22,4.27l0,116.47l-213.02,0" fill="none" stroke="#888888" id="svg_9"/>
+  <g id="striped-title-bar" transform="matrix(0.338667 0 0 0.300588 0 -1.27196)">
+   <rect x="8" y="20" width="626" height="23" fill="#cccccc" id="svg_10"/>
+   <path d="m11,23.5l620,0m-620,3l620,0m-620,3l620,0m-620,3l620,0m-620,3l620,0m-620,3l620,0" fill="none" stroke="#888888" id="svg_11"/>
+   <path d="m11,24.5l620,0m-620,3l620,0m-620,3l620,0m-620,3l620,0m-620,3l620,0m-620,3l620,0" fill="none" stroke="#eeeeee" id="svg_12"/>
+   <rect x="151.72" y="21" width="341.55" height="20" fill="#cccccc" id="svg_13"/>
+   <path d="m8,43.5l626,0" stroke="#555555" id="svg_14"/>
+   <path d="m8,44.5l626,0" stroke="#ffffff" id="svg_15"/>
+  </g>
+  <g id="recessed-control-field" transform="matrix(0.338667 0 0 0.356256 0 -3.8771)">
+   <rect x="11.5" y="50.5" width="619" height="282" fill="#b5b5b5" stroke="#888888" id="svg_16"/>
+   <path d="m12.5,331.5l0,-280l617,0" fill="none" stroke="#666666" id="svg_17"/>
+   <rect x="14" y="53" width="614" height="277" fill="#dddddd" id="svg_18"/>
+   <path d="m11.5,333.5l620,0l0,-283" fill="none" stroke="#ffffff" id="svg_19"/>
+   <path d="m14.5,329.5l613,0l0,-276" fill="none" stroke="#eeeeee" id="svg_20"/>
+  </g>
+  <g id="footer-detail" transform="matrix(0.338667 0 0 0.338667 0 0)">
+   <path d="m10,340.5l622,0" stroke="#888888" id="svg_21"/>
+   <path d="m10,341.5l622,0" stroke="#ffffff" id="svg_22"/>
+   <rect x="14" y="347" width="5" height="3" fill="#64a54b" id="svg_23"/>
+   <rect x="19" y="347" width="5" height="3" fill="#efd24e" id="svg_24"/>
+   <rect x="24" y="347" width="5" height="3" fill="#df9344" id="svg_25"/>
+   <rect x="29" y="347" width="5" height="3" fill="#c85c58" id="svg_26"/>
+   <rect x="34" y="347" width="5" height="3" fill="#a36caa" id="svg_27"/>
+   <rect x="39" y="347" width="5" height="3" fill="#5e91bd" id="svg_28"/>
+   <path d="m620,351l8,-8m-4,8l4,-4" stroke="#888888" fill="none" id="svg_29"/>
+   <path d="m621,351l7,-7m-3,7l3,-3" stroke="#ffffff" fill="none" id="svg_30"/>
+  </g>
+  <g id="aurora-logo" transform="matrix(0.00842717 0 0 0.00842717 103.612 122.073)">
+   <defs>
+    <linearGradient id="outer" x1="0.46" y1="0.05" x2="0.2" y2="0.98">
+     <stop stop-color="#104957"/>
+     <stop offset="0.24" stop-color="#087675"/>
+     <stop offset="0.35" stop-color="#05a879"/>
+     <stop offset="0.53" stop-color="#044b5c"/>
+     <stop offset="0.76" stop-color="#063f50"/>
+     <stop offset="1" stop-color="#19636a"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0.28" y1="0.02" x2="0.77" y2="1.03">
+     <stop stop-color="#28204c"/>
+     <stop offset="0.35" stop-color="#4a3068"/>
+     <stop offset="0.69" stop-color="#87438e"/>
+     <stop offset="1" stop-color="#c749bf"/>
+    </linearGradient>
+    <linearGradient id="under" x1="0.43" y1="0.09" x2="0.19" y2="0.98">
+     <stop stop-color="#4d1d64"/>
+     <stop offset="0.55" stop-color="#863092"/>
+     <stop offset="1" stop-color="#bd40bf"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0.36" y1="0.02" x2="0.72" y2="1.01">
+     <stop stop-color="#07825c"/>
+     <stop offset="0.23" stop-color="#0ab36a"/>
+     <stop offset="0.48" stop-color="#006b5d"/>
+     <stop offset="0.73" stop-color="#128d51"/>
+     <stop offset="1" stop-color="#449d45"/>
+    </linearGradient>
+    <radialGradient id="crest" cx="0.5" cy="0.5" r="0.5">
+     <stop stop-color="#53ec6e" stop-opacity="0.95"/>
+     <stop offset="0.5" stop-color="#2bd86d" stop-opacity="0.65"/>
+     <stop offset="1" stop-color="#0eb778" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+     <stop stop-color="#d1ff8b"/>
+     <stop offset="0.27" stop-color="#a6f77d" stop-opacity="0.95"/>
+     <stop offset="0.62" stop-color="#64e669" stop-opacity="0.7"/>
+     <stop offset="1" stop-color="#30d75b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lime">
+     <stop stop-color="#bdff48" stop-opacity="0.95"/>
+     <stop offset="0.45" stop-color="#81e833" stop-opacity="0.7"/>
+     <stop offset="1" stop-color="#45c53b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="front">
+     <path d="m177,587c103,-73 126,-199 220,-308c74,-87 170,-178 261,-161c123,10 191,136 246,253c53,116 99,181 198,154c91,-21 163,-83 224,-130c-97,82 -208,158 -321,189c-94,27 -159,-7 -196,-57c-39,-49 -58,-122 -92,-184c-42,-82 -88,-122 -152,-112c-85,12 -132,118 -199,216c-54,76 -108,119 -189,140z" id="svg_31"/>
+    </clipPath>
+   </defs>
+   <path d="m5,653c87,-67 125,-137 169,-230c76,-168 154,-286 286,-363c162,-97 336,-51 445,63c27,27 51,53 72,84c-128,-101 -236,-133 -339,-98c-145,-23 -258,154 -336,297c-77,143 -135,198 -297,247z" fill="url(#outer)" id="svg_32"/>
+   <path d="m530,133c138,-95 275,-69 375,-7c78,49 96,119 146,209c41,74 90,126 161,114c44,-7 80,-30 114,-54c-82,71 -168,128 -239,125c-84,1 -132,-68 -173,-159c-63,-139 -124,-239 -233,-252c-55,-8 -103,2 -151,24z" fill="url(#purple)" id="svg_33"/>
+   <path d="m713,120c107,-5 198,29 264,87c-25,-38 -49,-62 -72,-81c-110,-73 -245,-67 -375,7c63,-27 123,-30 183,-13z" fill="#291c50" opacity="0.25" id="svg_34"/>
+   <path d="m177,587c103,-73 126,-199 220,-308c70,-62 152,-72 224,-38c-99,-30 -163,70 -255,206c-54,76 -108,119 -189,140z" fill="url(#under)" id="svg_35"/>
+   <path d="m177,587c85,-54 125,-133 174,-221c51,-88 140,-138 214,-135c-94,-20 -173,39 -219,114c-62,105 -81,180 -169,242z" fill="#501e68" opacity="0.38" id="svg_36"/>
+   <g clip-path="url(#front)" id="svg_37">
+    <path d="m177,587c103,-73 126,-199 220,-308c74,-87 170,-178 261,-161c123,10 191,136 246,253c53,116 99,181 198,154c91,-21 163,-83 224,-130c-97,82 -208,158 -321,189c-94,27 -159,-7 -196,-57c-39,-49 -58,-122 -92,-184c-42,-82 -88,-122 -152,-112c-85,12 -132,118 -199,216c-54,76 -108,119 -189,140z" fill="url(#green)" id="svg_38"/>
+    <ellipse cx="636" cy="229" rx="250" ry="84" transform="rotate(15 636 229)" fill="url(#crest)" id="svg_39"/>
+    <ellipse cx="818" cy="371" rx="89" ry="177" transform="rotate(-24 818 371)" fill="url(#glow)" id="svg_40"/>
+    <ellipse cx="814" cy="489" rx="43" ry="100" transform="rotate(-23 814 489)" fill="url(#lime)" id="svg_41"/>
+    <ellipse cx="996" cy="551" rx="176" ry="34" transform="rotate(-7 996 551)" fill="url(#lime)" opacity="0.32" id="svg_42"/>
+    <path d="m382,294c97,-133 210,-192 311,-151c-128,-32 -224,73 -271,119l-40,32z" fill="#00a773" opacity="0.38" id="svg_43"/>
+   </g>
+  </g>
+ </g>
+ <g class="layer">
+  <title>Controls</title>
+  <g id="svg_158" transform="matrix(1 0 0 1 0.96556 -1.10822)">
+   <rect x="8.11" y="86.08" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25" id="svg_139"/>
+   <circle cx="48.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_140"/>
+   <circle cx="55.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_141"/>
+   <circle cx="63.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_142"/>
+   <circle cx="70.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_143"/>
+   <circle cx="78.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_144"/>
+   <circle cx="85.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_145"/>
+   <circle cx="93.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_146"/>
+   <circle cx="100.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_147"/>
+   <circle cx="110.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_148"/>
+   <circle cx="119.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_149"/>
+   <circle cx="130.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_150"/>
+   <circle cx="139.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_151"/>
+   <circle cx="150.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_152"/>
+   <circle cx="159.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_153"/>
+   <circle cx="169.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_154"/>
+   <circle cx="179.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_155"/>
+   <circle cx="191.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_156"/>
+   <circle cx="203.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_157"/>
+  </g>
+  <g id="svg_159" transform="matrix(1 0 0 1 0.96675 -67.0163)">
+   <rect x="8.11" y="86.08" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25" id="svg_160"/>
+   <circle cx="48.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_161"/>
+   <circle cx="55.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_162"/>
+   <circle cx="63.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_163"/>
+   <circle cx="70.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_164"/>
+   <circle cx="78.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_165"/>
+   <circle cx="85.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_166"/>
+   <circle cx="93.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_167"/>
+   <circle cx="100.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_168"/>
+   <circle cx="110.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_169"/>
+   <circle cx="119.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_170"/>
+   <circle cx="130.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_171"/>
+   <circle cx="139.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_172"/>
+   <circle cx="150.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_173"/>
+   <circle cx="159.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_174"/>
+   <circle cx="169.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_175"/>
+   <circle cx="179.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_176"/>
+   <circle cx="191.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_177"/>
+   <circle cx="203.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_178"/>
+  </g>
+  <g transform="matrix(1 0 0 1 0.967941 -53.8364)" id="svg_179">
+   <rect x="8.11" y="86.08" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25" id="svg_180"/>
+   <circle cx="48.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_181"/>
+   <circle cx="55.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_182"/>
+   <circle cx="63.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_183"/>
+   <circle cx="70.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_184"/>
+   <circle cx="78.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_185"/>
+   <circle cx="85.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_186"/>
+   <circle cx="93.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_187"/>
+   <circle cx="100.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_188"/>
+   <circle cx="110.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_189"/>
+   <circle cx="119.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_190"/>
+   <circle cx="130.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_191"/>
+   <circle cx="139.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_192"/>
+   <circle cx="150.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_193"/>
+   <circle cx="159.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_194"/>
+   <circle cx="169.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_195"/>
+   <circle cx="179.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_196"/>
+   <circle cx="191.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_197"/>
+   <circle cx="203.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_198"/>
+  </g>
+  <g transform="matrix(1 0 0 1 0.969133 -40.6572)" id="svg_199">
+   <rect x="8.11" y="86.08" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25" id="svg_200"/>
+   <circle cx="48.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_201"/>
+   <circle cx="55.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_202"/>
+   <circle cx="63.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_203"/>
+   <circle cx="70.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_204"/>
+   <circle cx="78.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_205"/>
+   <circle cx="85.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_206"/>
+   <circle cx="93.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_207"/>
+   <circle cx="100.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_208"/>
+   <circle cx="110.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_209"/>
+   <circle cx="119.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_210"/>
+   <circle cx="130.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_211"/>
+   <circle cx="139.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_212"/>
+   <circle cx="150.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_213"/>
+   <circle cx="159.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_214"/>
+   <circle cx="169.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_215"/>
+   <circle cx="179.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_216"/>
+   <circle cx="191.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_217"/>
+   <circle cx="203.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_218"/>
+  </g>
+  <g transform="matrix(1 0 0 1 0.970323 -27.478)" id="svg_219">
+   <rect x="8.11" y="86.08" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25" id="svg_220"/>
+   <circle cx="48.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_221"/>
+   <circle cx="55.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_222"/>
+   <circle cx="63.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_223"/>
+   <circle cx="70.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_224"/>
+   <circle cx="78.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_225"/>
+   <circle cx="85.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_226"/>
+   <circle cx="93.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_227"/>
+   <circle cx="100.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_228"/>
+   <circle cx="110.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_229"/>
+   <circle cx="119.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_230"/>
+   <circle cx="130.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_231"/>
+   <circle cx="139.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_232"/>
+   <circle cx="150.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_233"/>
+   <circle cx="159.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_234"/>
+   <circle cx="169.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_235"/>
+   <circle cx="179.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_236"/>
+   <circle cx="191.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_237"/>
+   <circle cx="203.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_238"/>
+  </g>
+  <g transform="matrix(1 0 0 1 0.971515 -14.2888)" id="svg_239">
+   <rect x="8.11" y="86.08" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25" id="svg_240"/>
+   <circle cx="48.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_241"/>
+   <circle cx="55.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_242"/>
+   <circle cx="63.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_243"/>
+   <circle cx="70.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_244"/>
+   <circle cx="78.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_245"/>
+   <circle cx="85.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_246"/>
+   <circle cx="93.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_247"/>
+   <circle cx="100.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_248"/>
+   <circle cx="110.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_249"/>
+   <circle cx="119.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_250"/>
+   <circle cx="130.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_251"/>
+   <circle cx="139.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_252"/>
+   <circle cx="150.11" cy="91.58" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_253"/>
+   <circle cx="159.61" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_254"/>
+   <circle cx="169.61" cy="91.58" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_255"/>
+   <circle cx="179.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_256"/>
+   <circle cx="191.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_257"/>
+   <circle cx="203.11" cy="91.58" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_258"/>
+  </g>
+  <g id="svg_57" transform="matrix(1 0 0 1 0 1.95908)">
+   <rect x="131" y="95.37" width="78" height="14" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25" id="svg_55"/>
+   <circle cx="10" cy="105.36" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_54"/>
+   <circle cx="22" cy="105.53" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25" id="svg_53"/>
+   <circle cx="33" cy="106.35" r="3.03" fill="#a6e35b" fill-opacity="0.25" stroke="#a6e35b" stroke-width="0.25" id="svg_52"/>
+   <circle cx="43" cy="106.32" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_51"/>
+   <circle cx="56" cy="106.32" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_50"/>
+   <circle cx="65" cy="105.36" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_49"/>
+   <circle cx="78" cy="106.32" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25" id="svg_48"/>
+   <circle cx="87" cy="105.36" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_47"/>
+   <circle cx="100" cy="105.36" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_46"/>
+   <circle cx="110" cy="105.36" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_45"/>
+   <circle cx="122" cy="105.36" r="4.01" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25" id="svg_44"/>
+  </g>
+ </g>
+</svg>

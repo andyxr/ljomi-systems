@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="213.36mm" height="128.5mm" viewBox="0 0 213.36 128.5">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="218.44mm" height="128.5mm" viewBox="0 0 218.44 128.5">
 <sodipodi:namedview id="namedview" inkscape:document-units="mm" pagecolor="#505050" inkscape:pagecheckerboard="false"/>
 <g id="artwork" inkscape:groupmode="layer" inkscape:label="Artwork">
-<rect x="0" y="0" width="213.36" height="128.5" fill="#1b1d22"/>
-<rect x="0" y="0" width="213.36" height="15" fill="#14161a"/>
-<rect x="0" y="0" width="213.36" height="1.2" fill="#e0703a"/>
-<rect x="0" y="15" width="213.36" height="14" fill="#23262d"/>
-<rect x="43" y="16" width="60" height="12" rx="1.5" fill="#2b2f37"/>
-<rect x="185.5" y="16" width="23" height="12" rx="1.5" fill="#33302b"/>
-<rect x="0" y="30" width="213.36" height="14" fill="#1f2127"/>
-<rect x="43" y="31" width="60" height="12" rx="1.5" fill="#2b2f37"/>
-<rect x="185.5" y="31" width="23" height="12" rx="1.5" fill="#33302b"/>
-<rect x="0" y="45" width="213.36" height="14" fill="#23262d"/>
-<rect x="43" y="46" width="60" height="12" rx="1.5" fill="#2b2f37"/>
-<rect x="185.5" y="46" width="23" height="12" rx="1.5" fill="#33302b"/>
-<rect x="0" y="60" width="213.36" height="14" fill="#1f2127"/>
-<rect x="43" y="61" width="60" height="12" rx="1.5" fill="#2b2f37"/>
-<rect x="185.5" y="61" width="23" height="12" rx="1.5" fill="#33302b"/>
-<rect x="0" y="75" width="213.36" height="14" fill="#23262d"/>
-<rect x="43" y="76" width="60" height="12" rx="1.5" fill="#2b2f37"/>
-<rect x="185.5" y="76" width="23" height="12" rx="1.5" fill="#33302b"/>
-<rect x="0" y="90" width="213.36" height="14" fill="#1f2127"/>
-<rect x="43" y="91" width="60" height="12" rx="1.5" fill="#2b2f37"/>
-<rect x="185.5" y="91" width="23" height="12" rx="1.5" fill="#33302b"/>
-<rect x="0" y="106.5" width="213.36" height="22" fill="#14161a"/>
-<rect x="0" y="106.5" width="213.36" height="0.4" fill="#e0703a"/>
-<rect x="116.5" y="114.5" width="11" height="11" rx="1.5" fill="#33302b"/>
+<rect x="0" y="0" width="218.44" height="128.5" fill="#1b1d22"/>
+<rect x="0" y="0" width="218.44" height="15" fill="#14161a"/>
+<rect x="0" y="0" width="218.44" height="1.2" fill="#e0703a"/>
+<rect x="0" y="18.56" width="218.44" height="14" fill="#23262d"/>
+<rect x="44.08" y="19.56" width="60" height="12" rx="1.5" fill="#2b2f37"/>
+<rect x="186.58" y="19.56" width="23" height="12" rx="1.5" fill="#33302b"/>
+<rect x="0" y="31.64" width="218.44" height="14" fill="#1f2127"/>
+<rect x="44.08" y="32.64" width="60" height="12" rx="1.5" fill="#2b2f37"/>
+<rect x="186.58" y="32.64" width="23" height="12" rx="1.5" fill="#33302b"/>
+<rect x="0" y="44.72" width="218.44" height="14" fill="#23262d"/>
+<rect x="44.08" y="45.72" width="60" height="12" rx="1.5" fill="#2b2f37"/>
+<rect x="186.58" y="45.72" width="23" height="12" rx="1.5" fill="#33302b"/>
+<rect x="0" y="57.8" width="218.44" height="14" fill="#1f2127"/>
+<rect x="44.08" y="58.8" width="60" height="12" rx="1.5" fill="#2b2f37"/>
+<rect x="186.58" y="58.8" width="23" height="12" rx="1.5" fill="#33302b"/>
+<rect x="0" y="70.88" width="218.44" height="14" fill="#23262d"/>
+<rect x="44.08" y="71.88" width="60" height="12" rx="1.5" fill="#2b2f37"/>
+<rect x="186.58" y="71.88" width="23" height="12" rx="1.5" fill="#33302b"/>
+<rect x="0" y="83.96000000000001" width="218.44" height="14" fill="#1f2127"/>
+<rect x="44.08" y="84.96000000000001" width="60" height="12" rx="1.5" fill="#2b2f37"/>
+<rect x="186.58" y="84.96000000000001" width="23" height="12" rx="1.5" fill="#33302b"/>
+<rect x="0" y="95.83" width="218.44" height="32.67" fill="#14161a"/>
+<rect x="0" y="95.83" width="218.44" height="0.4" fill="#e0703a"/>
+<rect x="116.5" y="102" width="11" height="11" rx="1.5" fill="#33302b"/>
 </g>
 <g id="guides" inkscape:groupmode="layer" inkscape:label="GUIDES - hide before saving to res" sodipodi:insensitive="true">
 <line x1="0" y1="0" x2="0" y2="128.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.15"/>
@@ -71,551 +71,552 @@
 <line x1="203.2" y1="0" x2="203.2" y2="128.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.15"/>
 <line x1="208.28" y1="0" x2="208.28" y2="128.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.15"/>
 <line x1="213.36" y1="0" x2="213.36" y2="128.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.15"/>
-<rect x="0.3" y="15" width="212.76" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
-<rect x="0.3" y="30" width="212.76" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
-<rect x="0.3" y="45" width="212.76" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
-<rect x="0.3" y="60" width="212.76" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
-<rect x="0.3" y="75" width="212.76" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
-<rect x="0.3" y="90" width="212.76" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
-<rect x="8" y="16.5" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
-<text x="24" y="22.6" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 1 display (opaque, drawn by code)</text>
-<rect x="8" y="31.5" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
-<text x="24" y="37.6" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 2 display (opaque, drawn by code)</text>
-<rect x="8" y="46.5" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
-<text x="24" y="52.6" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 3 display (opaque, drawn by code)</text>
-<rect x="8" y="61.5" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
-<text x="24" y="67.6" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 4 display (opaque, drawn by code)</text>
-<rect x="8" y="76.5" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
-<text x="24" y="82.6" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 5 display (opaque, drawn by code)</text>
-<rect x="8" y="91.5" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
-<text x="24" y="97.6" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 6 display (opaque, drawn by code)</text>
-<rect x="131" y="108" width="78" height="14" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
-<text x="170" y="115.6" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">transport display (opaque, drawn by code)</text>
-<circle cx="48" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="48" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M47,22H49M48,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="48" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 ROLL in</text>
-<circle cx="55.5" cy="22" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="55.5" cy="22" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M54.5,22H56.5M55.5,21V23" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="55.5" y="27.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 ROLL</text>
-<circle cx="63" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="63" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M62,22H64M63,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="63" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 REV in</text>
-<circle cx="70.5" cy="22" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="70.5" cy="22" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M69.5,22H71.5M70.5,21V23" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="70.5" y="27.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 REV</text>
-<circle cx="78" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="78" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M77,22H79M78,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="78" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 STOP in</text>
-<circle cx="85.5" cy="22" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="85.5" cy="22" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M84.5,22H86.5M85.5,21V23" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="85.5" y="27.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 STOP</text>
-<circle cx="93" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="93" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M92,22H94M93,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="93" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 STUT in</text>
-<circle cx="100.5" cy="22" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="100.5" cy="22" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M99.5,22H101.5M100.5,21V23" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="100.5" y="27.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 STUT</text>
-<circle cx="110" cy="22" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="110" cy="22" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M109,22H111M110,21V23" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="110" y="28.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">1 LEN</text>
-<circle cx="119.5" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="119.5" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M118.5,22H120.5M119.5,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="119.5" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 LEN cv</text>
-<circle cx="130" cy="22" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="130" cy="22" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M129,22H131M130,21V23" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="130" y="28.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">1 LVL</text>
-<circle cx="139.5" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="139.5" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M138.5,22H140.5M139.5,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="139.5" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 LVL cv</text>
-<circle cx="150" cy="22" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="150" cy="22" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M149,22H151M150,21V23" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="150" y="28.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">1 MIX</text>
-<circle cx="159.5" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="159.5" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M158.5,22H160.5M159.5,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="159.5" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 MIX cv</text>
-<circle cx="169.5" cy="22" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="169.5" cy="22" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M168.5,22H170.5M169.5,21V23" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="169.5" y="27.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 MUTE</text>
-<circle cx="179" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="179" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M178,22H180M179,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="179" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 MUTE cv</text>
-<circle cx="191" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="191" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M190,22H192M191,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="191" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 L out</text>
-<circle cx="203" cy="22" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="203" cy="22" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M202,22H204M203,21V23" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="203" y="28.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 R out</text>
-<circle cx="48" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="48" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M47,37H49M48,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="48" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 ROLL in</text>
-<circle cx="55.5" cy="37" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="55.5" cy="37" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M54.5,37H56.5M55.5,36V38" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="55.5" y="42.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 ROLL</text>
-<circle cx="63" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="63" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M62,37H64M63,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="63" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 REV in</text>
-<circle cx="70.5" cy="37" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="70.5" cy="37" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M69.5,37H71.5M70.5,36V38" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="70.5" y="42.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 REV</text>
-<circle cx="78" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="78" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M77,37H79M78,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="78" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 STOP in</text>
-<circle cx="85.5" cy="37" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="85.5" cy="37" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M84.5,37H86.5M85.5,36V38" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="85.5" y="42.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 STOP</text>
-<circle cx="93" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="93" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M92,37H94M93,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="93" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 STUT in</text>
-<circle cx="100.5" cy="37" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="100.5" cy="37" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M99.5,37H101.5M100.5,36V38" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="100.5" y="42.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 STUT</text>
-<circle cx="110" cy="37" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="110" cy="37" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M109,37H111M110,36V38" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="110" y="43.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">2 LEN</text>
-<circle cx="119.5" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="119.5" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M118.5,37H120.5M119.5,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="119.5" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 LEN cv</text>
-<circle cx="130" cy="37" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="130" cy="37" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M129,37H131M130,36V38" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="130" y="43.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">2 LVL</text>
-<circle cx="139.5" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="139.5" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M138.5,37H140.5M139.5,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="139.5" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 LVL cv</text>
-<circle cx="150" cy="37" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="150" cy="37" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M149,37H151M150,36V38" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="150" y="43.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">2 MIX</text>
-<circle cx="159.5" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="159.5" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M158.5,37H160.5M159.5,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="159.5" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 MIX cv</text>
-<circle cx="169.5" cy="37" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="169.5" cy="37" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M168.5,37H170.5M169.5,36V38" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="169.5" y="42.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 MUTE</text>
-<circle cx="179" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="179" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M178,37H180M179,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="179" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 MUTE cv</text>
-<circle cx="191" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="191" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M190,37H192M191,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="191" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 L out</text>
-<circle cx="203" cy="37" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="203" cy="37" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M202,37H204M203,36V38" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="203" y="43.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 R out</text>
-<circle cx="48" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="48" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M47,52H49M48,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="48" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 ROLL in</text>
-<circle cx="55.5" cy="52" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="55.5" cy="52" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M54.5,52H56.5M55.5,51V53" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="55.5" y="57.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 ROLL</text>
-<circle cx="63" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="63" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M62,52H64M63,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="63" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 REV in</text>
-<circle cx="70.5" cy="52" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="70.5" cy="52" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M69.5,52H71.5M70.5,51V53" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="70.5" y="57.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 REV</text>
-<circle cx="78" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="78" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M77,52H79M78,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="78" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 STOP in</text>
-<circle cx="85.5" cy="52" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="85.5" cy="52" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M84.5,52H86.5M85.5,51V53" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="85.5" y="57.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 STOP</text>
-<circle cx="93" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="93" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M92,52H94M93,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="93" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 STUT in</text>
-<circle cx="100.5" cy="52" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="100.5" cy="52" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M99.5,52H101.5M100.5,51V53" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="100.5" y="57.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 STUT</text>
-<circle cx="110" cy="52" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="110" cy="52" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M109,52H111M110,51V53" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="110" y="58.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">3 LEN</text>
-<circle cx="119.5" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="119.5" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M118.5,52H120.5M119.5,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="119.5" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 LEN cv</text>
-<circle cx="130" cy="52" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="130" cy="52" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M129,52H131M130,51V53" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="130" y="58.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">3 LVL</text>
-<circle cx="139.5" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="139.5" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M138.5,52H140.5M139.5,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="139.5" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 LVL cv</text>
-<circle cx="150" cy="52" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="150" cy="52" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M149,52H151M150,51V53" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="150" y="58.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">3 MIX</text>
-<circle cx="159.5" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="159.5" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M158.5,52H160.5M159.5,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="159.5" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 MIX cv</text>
-<circle cx="169.5" cy="52" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="169.5" cy="52" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M168.5,52H170.5M169.5,51V53" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="169.5" y="57.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 MUTE</text>
-<circle cx="179" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="179" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M178,52H180M179,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="179" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 MUTE cv</text>
-<circle cx="191" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="191" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M190,52H192M191,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="191" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 L out</text>
-<circle cx="203" cy="52" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="203" cy="52" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M202,52H204M203,51V53" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="203" y="58.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 R out</text>
-<circle cx="48" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="48" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M47,67H49M48,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="48" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 ROLL in</text>
-<circle cx="55.5" cy="67" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="55.5" cy="67" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M54.5,67H56.5M55.5,66V68" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="55.5" y="72.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 ROLL</text>
-<circle cx="63" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="63" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M62,67H64M63,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="63" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 REV in</text>
-<circle cx="70.5" cy="67" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="70.5" cy="67" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M69.5,67H71.5M70.5,66V68" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="70.5" y="72.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 REV</text>
-<circle cx="78" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="78" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M77,67H79M78,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="78" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 STOP in</text>
-<circle cx="85.5" cy="67" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="85.5" cy="67" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M84.5,67H86.5M85.5,66V68" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="85.5" y="72.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 STOP</text>
-<circle cx="93" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="93" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M92,67H94M93,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="93" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 STUT in</text>
-<circle cx="100.5" cy="67" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="100.5" cy="67" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M99.5,67H101.5M100.5,66V68" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="100.5" y="72.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 STUT</text>
-<circle cx="110" cy="67" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="110" cy="67" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M109,67H111M110,66V68" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="110" y="73.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">4 LEN</text>
-<circle cx="119.5" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="119.5" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M118.5,67H120.5M119.5,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="119.5" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 LEN cv</text>
-<circle cx="130" cy="67" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="130" cy="67" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M129,67H131M130,66V68" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="130" y="73.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">4 LVL</text>
-<circle cx="139.5" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="139.5" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M138.5,67H140.5M139.5,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="139.5" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 LVL cv</text>
-<circle cx="150" cy="67" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="150" cy="67" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M149,67H151M150,66V68" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="150" y="73.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">4 MIX</text>
-<circle cx="159.5" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="159.5" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M158.5,67H160.5M159.5,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="159.5" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 MIX cv</text>
-<circle cx="169.5" cy="67" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="169.5" cy="67" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M168.5,67H170.5M169.5,66V68" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="169.5" y="72.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 MUTE</text>
-<circle cx="179" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="179" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M178,67H180M179,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="179" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 MUTE cv</text>
-<circle cx="191" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="191" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M190,67H192M191,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="191" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 L out</text>
-<circle cx="203" cy="67" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="203" cy="67" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M202,67H204M203,66V68" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="203" y="73.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 R out</text>
-<circle cx="48" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="48" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M47,82H49M48,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="48" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 ROLL in</text>
-<circle cx="55.5" cy="82" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="55.5" cy="82" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M54.5,82H56.5M55.5,81V83" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="55.5" y="87.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 ROLL</text>
-<circle cx="63" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="63" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M62,82H64M63,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="63" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 REV in</text>
-<circle cx="70.5" cy="82" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="70.5" cy="82" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M69.5,82H71.5M70.5,81V83" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="70.5" y="87.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 REV</text>
-<circle cx="78" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="78" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M77,82H79M78,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="78" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 STOP in</text>
-<circle cx="85.5" cy="82" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="85.5" cy="82" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M84.5,82H86.5M85.5,81V83" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="85.5" y="87.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 STOP</text>
-<circle cx="93" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="93" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M92,82H94M93,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="93" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 STUT in</text>
-<circle cx="100.5" cy="82" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="100.5" cy="82" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M99.5,82H101.5M100.5,81V83" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="100.5" y="87.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 STUT</text>
-<circle cx="110" cy="82" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="110" cy="82" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M109,82H111M110,81V83" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="110" y="88.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">5 LEN</text>
-<circle cx="119.5" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="119.5" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M118.5,82H120.5M119.5,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="119.5" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 LEN cv</text>
-<circle cx="130" cy="82" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="130" cy="82" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M129,82H131M130,81V83" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="130" y="88.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">5 LVL</text>
-<circle cx="139.5" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="139.5" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M138.5,82H140.5M139.5,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="139.5" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 LVL cv</text>
-<circle cx="150" cy="82" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="150" cy="82" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M149,82H151M150,81V83" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="150" y="88.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">5 MIX</text>
-<circle cx="159.5" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="159.5" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M158.5,82H160.5M159.5,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="159.5" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 MIX cv</text>
-<circle cx="169.5" cy="82" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="169.5" cy="82" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M168.5,82H170.5M169.5,81V83" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="169.5" y="87.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 MUTE</text>
-<circle cx="179" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="179" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M178,82H180M179,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="179" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 MUTE cv</text>
-<circle cx="191" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="191" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M190,82H192M191,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="191" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 L out</text>
-<circle cx="203" cy="82" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="203" cy="82" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M202,82H204M203,81V83" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="203" y="88.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 R out</text>
-<circle cx="48" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="48" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M47,97H49M48,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="48" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 ROLL in</text>
-<circle cx="55.5" cy="97" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="55.5" cy="97" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M54.5,97H56.5M55.5,96V98" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="55.5" y="102.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 ROLL</text>
-<circle cx="63" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="63" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M62,97H64M63,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="63" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 REV in</text>
-<circle cx="70.5" cy="97" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="70.5" cy="97" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M69.5,97H71.5M70.5,96V98" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="70.5" y="102.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 REV</text>
-<circle cx="78" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="78" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M77,97H79M78,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="78" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 STOP in</text>
-<circle cx="85.5" cy="97" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="85.5" cy="97" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M84.5,97H86.5M85.5,96V98" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="85.5" y="102.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 STOP</text>
-<circle cx="93" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="93" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M92,97H94M93,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="93" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 STUT in</text>
-<circle cx="100.5" cy="97" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="100.5" cy="97" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M99.5,97H101.5M100.5,96V98" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="100.5" y="102.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 STUT</text>
-<circle cx="110" cy="97" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="110" cy="97" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M109,97H111M110,96V98" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="110" y="103.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">6 LEN</text>
-<circle cx="119.5" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="119.5" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M118.5,97H120.5M119.5,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="119.5" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 LEN cv</text>
-<circle cx="130" cy="97" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="130" cy="97" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M129,97H131M130,96V98" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="130" y="103.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">6 LVL</text>
-<circle cx="139.5" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="139.5" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M138.5,97H140.5M139.5,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="139.5" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 LVL cv</text>
-<circle cx="150" cy="97" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="150" cy="97" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M149,97H151M150,96V98" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="150" y="103.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">6 MIX</text>
-<circle cx="159.5" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="159.5" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M158.5,97H160.5M159.5,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="159.5" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 MIX cv</text>
-<circle cx="169.5" cy="97" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="169.5" cy="97" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M168.5,97H170.5M169.5,96V98" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="169.5" y="102.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 MUTE</text>
-<circle cx="179" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="179" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M178,97H180M179,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="179" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 MUTE cv</text>
-<circle cx="191" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="191" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M190,97H192M191,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="191" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 L out</text>
-<circle cx="203" cy="97" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="203" cy="97" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M202,97H204M203,96V98" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="203" y="103.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 R out</text>
-<circle cx="10" cy="120" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="10" cy="120" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M9,120H11M10,119V121" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="10" y="126.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">CLOCK in</text>
-<circle cx="22" cy="120" r="4.84" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="22" cy="120" r="3.84" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
-<path d="M21,120H23M22,119V121" stroke="#3ecf6a" stroke-width="0.15"/>
-<text x="22" y="126.04" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">BPM</text>
-<circle cx="33" cy="120" r="4.025" fill="none" stroke="#a6e35b" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="33" cy="120" r="3.025" fill="#a6e35b" fill-opacity="0.25" stroke="#a6e35b" stroke-width="0.25"/>
-<path d="M32,120H34M33,119V121" stroke="#a6e35b" stroke-width="0.15"/>
-<text x="33" y="125.225" font-family="monospace" font-size="1.4" fill="#a6e35b" text-anchor="middle">OFFSET</text>
-<circle cx="43" cy="120" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="43" cy="120" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M42,120H44M43,119V121" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="43" y="125.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">SYNC</text>
-<circle cx="56" cy="120" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="56" cy="120" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M55,120H57M56,119V121" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="56" y="125.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">PLAY</text>
-<circle cx="65" cy="120" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="65" cy="120" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M64,120H66M65,119V121" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="65" y="126.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">PLAY in</text>
-<circle cx="78" cy="120" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="78" cy="120" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M77,120H79M78,119V121" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="78" y="125.25" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">RESET</text>
-<circle cx="87" cy="120" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="87" cy="120" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M86,120H88M87,119V121" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="87" y="126.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">RESET in</text>
-<circle cx="100" cy="120" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="100" cy="120" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M99,120H101M100,119V121" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="100" y="126.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">SEEK cv</text>
-<circle cx="110" cy="120" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="110" cy="120" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M109,120H111M110,119V121" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="110" y="126.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">SEEK trig</text>
-<circle cx="122" cy="120" r="5.015" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="122" cy="120" r="4.015" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
-<path d="M121,120H123M122,119V121" stroke="#3d8bff" stroke-width="0.15"/>
-<text x="122" y="126.215" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">POS out</text>
-<text x="5" y="9.041" font-family="monospace" font-size="4.403" fill="#ffffff" fill-opacity="0.45" text-anchor="start">LJOMI TRACKER</text>
-<text x="50" y="8.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="start">flux stem player</text>
-<text x="5" y="14.43" font-family="monospace" font-size="2.371" fill="#ffffff" fill-opacity="0.45" text-anchor="start">LJOMI SYSTEMS</text>
-<text x="51.75" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">ROLL</text>
-<text x="66.75" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">REV</text>
-<text x="81.75" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">STOP</text>
-<text x="96.75" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">STUT</text>
-<text x="110" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">LEN</text>
-<text x="119.5" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CV</text>
-<text x="130" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">LVL</text>
-<text x="139.5" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CV</text>
-<text x="150" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">MIX</text>
-<text x="159.5" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CV</text>
-<text x="169.5" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">MUTE</text>
-<text x="179" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CV</text>
-<text x="191" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">L</text>
-<text x="203" y="13.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">R</text>
-<text x="4" y="23.304" font-family="monospace" font-size="3.725" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">1</text>
-<text x="4" y="38.304" font-family="monospace" font-size="3.725" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">2</text>
-<text x="4" y="53.304" font-family="monospace" font-size="3.725" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">3</text>
-<text x="4" y="68.304" font-family="monospace" font-size="3.725" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">4</text>
-<text x="4" y="83.304" font-family="monospace" font-size="3.725" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">5</text>
-<text x="4" y="98.304" font-family="monospace" font-size="3.725" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">6</text>
-<text x="10" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CLOCK</text>
-<text x="22" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">BPM</text>
-<text x="33" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">OFFS</text>
-<text x="43" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">SYNC</text>
-<text x="60.5" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">PLAY</text>
-<text x="82.5" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">RESET</text>
-<text x="100" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">SEEK</text>
-<text x="110" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">TRIG</text>
-<text x="122" y="111.948" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">POS</text>
-<text x="219.36" y="6" font-family="sans-serif" font-size="4" fill="#e0703a">LJOMI TRACKER panel template</text>
-<text x="219.36" y="12" font-family="sans-serif" font-size="2.6" fill="#cccccc">Page: 213.36 x 128.5 mm (42 HP). Draw in the "Artwork" layer.</text>
-<text x="219.36" y="15.9" font-family="sans-serif" font-size="2.6" fill="#cccccc">This GUIDES layer is locked; hide or delete it before saving to res/Tracker.svg.</text>
-<circle cx="220.86" cy="20.900000000000002" r="1.4" fill="#3d8bff" fill-opacity="0.4" stroke="#3d8bff" stroke-width="0.25"/>
-<text x="223.36" y="21.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">jack (PJ301M) 8.0 mm (dashed ring = 1 mm clearance)</text>
-<circle cx="220.86" cy="24.900000000000002" r="1.4" fill="#3ecf6a" fill-opacity="0.4" stroke="#3ecf6a" stroke-width="0.25"/>
-<text x="223.36" y="25.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">knob (RoundSmallBlack) 7.7 mm (dashed ring = 1 mm clearance)</text>
-<circle cx="220.86" cy="28.900000000000002" r="1.4" fill="#a6e35b" fill-opacity="0.4" stroke="#a6e35b" stroke-width="0.25"/>
-<text x="223.36" y="29.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">trimpot 6.0 mm (dashed ring = 1 mm clearance)</text>
-<circle cx="220.86" cy="32.9" r="1.4" fill="#ff8a3d" fill-opacity="0.4" stroke="#ff8a3d" stroke-width="0.25"/>
-<text x="223.36" y="33.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">lit button (VCVButton) 6.1 mm (dashed ring = 1 mm clearance)</text>
-<rect x="219.36" y="35.199999999999996" width="3" height="2.6" fill="#ff3030" fill-opacity="0.3" stroke="#ff3030" stroke-width="0.25"/>
-<text x="223.36" y="37.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">screen drawn by code: artwork under it is hidden</text>
-<text x="219.36" y="41.8" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Faint white text = labels currently drawn by code (runtimeLabels: true).</text>
-<text x="219.36" y="45.699999999999996" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Put your own lettering in the artwork as PATHS, then set runtimeLabels false.</text>
-<text x="219.36" y="51.599999999999994" font-family="sans-serif" font-size="2.6" fill="#ff8080">Rack cannot render: &lt;text>, embedded images, CSS &lt;style>, filters/blur,</text>
-<text x="219.36" y="55.49999999999999" font-family="sans-serif" font-size="2.6" fill="#ff8080">masks, clip paths, &lt;use>/symbols, patterns. Check with: node tools/check_panel.mjs</text>
-<text x="219.36" y="59.39999999999999" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Moving a control? Edit tools/tracker/layout.json and re-run tools/tracker/gen_panel.mjs.</text>
+<line x1="218.44" y1="0" x2="218.44" y2="128.5" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.15"/>
+<rect x="0.3" y="18.56" width="217.84" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
+<rect x="0.3" y="31.64" width="217.84" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
+<rect x="0.3" y="44.72" width="217.84" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
+<rect x="0.3" y="57.8" width="217.84" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
+<rect x="0.3" y="70.88" width="217.84" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
+<rect x="0.3" y="83.96000000000001" width="217.84" height="14" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.2" stroke-dasharray="1,1"/>
+<rect x="9.08" y="20.06" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
+<text x="25.08" y="26.16" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 1 display (opaque, drawn by code)</text>
+<rect x="9.08" y="33.14" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
+<text x="25.08" y="39.24" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 2 display (opaque, drawn by code)</text>
+<rect x="9.08" y="46.22" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
+<text x="25.08" y="52.32" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 3 display (opaque, drawn by code)</text>
+<rect x="9.08" y="59.3" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
+<text x="25.08" y="65.4" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 4 display (opaque, drawn by code)</text>
+<rect x="9.08" y="72.38" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
+<text x="25.08" y="78.48" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 5 display (opaque, drawn by code)</text>
+<rect x="9.08" y="85.46" width="32" height="11" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
+<text x="25.08" y="91.56" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">lane 6 display (opaque, drawn by code)</text>
+<rect x="131" y="97.33" width="78" height="14" fill="#ff3030" fill-opacity="0.18" stroke="#ff3030" stroke-width="0.25"/>
+<text x="170" y="104.93" font-family="monospace" font-size="1.8" fill="#ff8080" text-anchor="middle">transport display (opaque, drawn by code)</text>
+<circle cx="49.08" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="49.08" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M48.08,25.56H50.08M49.08,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="49.08" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 ROLL in</text>
+<circle cx="56.58" cy="25.56" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="56.58" cy="25.56" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M55.58,25.56H57.58M56.58,24.56V26.56" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="56.58" y="30.81" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 ROLL</text>
+<circle cx="64.08" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="64.08" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M63.08,25.56H65.08M64.08,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="64.08" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 REV in</text>
+<circle cx="71.58" cy="25.56" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="71.58" cy="25.56" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M70.58,25.56H72.58M71.58,24.56V26.56" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="71.58" y="30.81" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 REV</text>
+<circle cx="79.08" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="79.08" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M78.08,25.56H80.08M79.08,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="79.08" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 STOP in</text>
+<circle cx="86.58" cy="25.56" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="86.58" cy="25.56" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M85.58,25.56H87.58M86.58,24.56V26.56" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="86.58" y="30.81" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 STOP</text>
+<circle cx="94.08" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="94.08" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M93.08,25.56H95.08M94.08,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="94.08" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 STUT in</text>
+<circle cx="101.58" cy="25.56" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="101.58" cy="25.56" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M100.58,25.56H102.58M101.58,24.56V26.56" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="101.58" y="30.81" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 STUT</text>
+<circle cx="111.08" cy="25.56" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="111.08" cy="25.56" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M110.08,25.56H112.08M111.08,24.56V26.56" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="111.08" y="32.76" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">1 LEN</text>
+<circle cx="120.58" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="120.58" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M119.58,25.56H121.58M120.58,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="120.58" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 LEN cv</text>
+<circle cx="131.08" cy="25.56" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="131.08" cy="25.56" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M130.08,25.56H132.08M131.08,24.56V26.56" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="131.08" y="32.76" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">1 LVL</text>
+<circle cx="140.58" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="140.58" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M139.58,25.56H141.58M140.58,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="140.58" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 LVL cv</text>
+<circle cx="151.08" cy="25.56" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="151.08" cy="25.56" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M150.08,25.56H152.08M151.08,24.56V26.56" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="151.08" y="32.76" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">1 MIX</text>
+<circle cx="160.58" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="160.58" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M159.58,25.56H161.58M160.58,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="160.58" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 MIX cv</text>
+<circle cx="170.58" cy="25.56" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="170.58" cy="25.56" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M169.58,25.56H171.58M170.58,24.56V26.56" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="170.58" y="30.81" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">1 MUTE</text>
+<circle cx="180.08" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="180.08" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M179.08,25.56H181.08M180.08,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="180.08" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 MUTE cv</text>
+<circle cx="192.08" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="192.08" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M191.08,25.56H193.08M192.08,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="192.08" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 L out</text>
+<circle cx="204.08" cy="25.56" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="204.08" cy="25.56" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M203.08,25.56H205.08M204.08,24.56V26.56" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="204.08" y="31.76" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">1 R out</text>
+<circle cx="49.08" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="49.08" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M48.08,38.64H50.08M49.08,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="49.08" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 ROLL in</text>
+<circle cx="56.58" cy="38.64" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="56.58" cy="38.64" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M55.58,38.64H57.58M56.58,37.64V39.64" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="56.58" y="43.89" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 ROLL</text>
+<circle cx="64.08" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="64.08" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M63.08,38.64H65.08M64.08,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="64.08" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 REV in</text>
+<circle cx="71.58" cy="38.64" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="71.58" cy="38.64" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M70.58,38.64H72.58M71.58,37.64V39.64" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="71.58" y="43.89" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 REV</text>
+<circle cx="79.08" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="79.08" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M78.08,38.64H80.08M79.08,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="79.08" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 STOP in</text>
+<circle cx="86.58" cy="38.64" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="86.58" cy="38.64" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M85.58,38.64H87.58M86.58,37.64V39.64" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="86.58" y="43.89" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 STOP</text>
+<circle cx="94.08" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="94.08" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M93.08,38.64H95.08M94.08,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="94.08" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 STUT in</text>
+<circle cx="101.58" cy="38.64" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="101.58" cy="38.64" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M100.58,38.64H102.58M101.58,37.64V39.64" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="101.58" y="43.89" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 STUT</text>
+<circle cx="111.08" cy="38.64" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="111.08" cy="38.64" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M110.08,38.64H112.08M111.08,37.64V39.64" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="111.08" y="45.84" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">2 LEN</text>
+<circle cx="120.58" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="120.58" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M119.58,38.64H121.58M120.58,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="120.58" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 LEN cv</text>
+<circle cx="131.08" cy="38.64" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="131.08" cy="38.64" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M130.08,38.64H132.08M131.08,37.64V39.64" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="131.08" y="45.84" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">2 LVL</text>
+<circle cx="140.58" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="140.58" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M139.58,38.64H141.58M140.58,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="140.58" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 LVL cv</text>
+<circle cx="151.08" cy="38.64" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="151.08" cy="38.64" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M150.08,38.64H152.08M151.08,37.64V39.64" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="151.08" y="45.84" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">2 MIX</text>
+<circle cx="160.58" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="160.58" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M159.58,38.64H161.58M160.58,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="160.58" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 MIX cv</text>
+<circle cx="170.58" cy="38.64" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="170.58" cy="38.64" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M169.58,38.64H171.58M170.58,37.64V39.64" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="170.58" y="43.89" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">2 MUTE</text>
+<circle cx="180.08" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="180.08" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M179.08,38.64H181.08M180.08,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="180.08" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 MUTE cv</text>
+<circle cx="192.08" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="192.08" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M191.08,38.64H193.08M192.08,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="192.08" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 L out</text>
+<circle cx="204.08" cy="38.64" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="204.08" cy="38.64" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M203.08,38.64H205.08M204.08,37.64V39.64" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="204.08" y="44.84" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">2 R out</text>
+<circle cx="49.08" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="49.08" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M48.08,51.72H50.08M49.08,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="49.08" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 ROLL in</text>
+<circle cx="56.58" cy="51.72" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="56.58" cy="51.72" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M55.58,51.72H57.58M56.58,50.72V52.72" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="56.58" y="56.97" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 ROLL</text>
+<circle cx="64.08" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="64.08" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M63.08,51.72H65.08M64.08,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="64.08" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 REV in</text>
+<circle cx="71.58" cy="51.72" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="71.58" cy="51.72" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M70.58,51.72H72.58M71.58,50.72V52.72" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="71.58" y="56.97" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 REV</text>
+<circle cx="79.08" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="79.08" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M78.08,51.72H80.08M79.08,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="79.08" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 STOP in</text>
+<circle cx="86.58" cy="51.72" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="86.58" cy="51.72" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M85.58,51.72H87.58M86.58,50.72V52.72" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="86.58" y="56.97" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 STOP</text>
+<circle cx="94.08" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="94.08" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M93.08,51.72H95.08M94.08,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="94.08" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 STUT in</text>
+<circle cx="101.58" cy="51.72" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="101.58" cy="51.72" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M100.58,51.72H102.58M101.58,50.72V52.72" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="101.58" y="56.97" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 STUT</text>
+<circle cx="111.08" cy="51.72" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="111.08" cy="51.72" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M110.08,51.72H112.08M111.08,50.72V52.72" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="111.08" y="58.92" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">3 LEN</text>
+<circle cx="120.58" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="120.58" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M119.58,51.72H121.58M120.58,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="120.58" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 LEN cv</text>
+<circle cx="131.08" cy="51.72" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="131.08" cy="51.72" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M130.08,51.72H132.08M131.08,50.72V52.72" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="131.08" y="58.92" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">3 LVL</text>
+<circle cx="140.58" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="140.58" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M139.58,51.72H141.58M140.58,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="140.58" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 LVL cv</text>
+<circle cx="151.08" cy="51.72" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="151.08" cy="51.72" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M150.08,51.72H152.08M151.08,50.72V52.72" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="151.08" y="58.92" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">3 MIX</text>
+<circle cx="160.58" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="160.58" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M159.58,51.72H161.58M160.58,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="160.58" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 MIX cv</text>
+<circle cx="170.58" cy="51.72" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="170.58" cy="51.72" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M169.58,51.72H171.58M170.58,50.72V52.72" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="170.58" y="56.97" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">3 MUTE</text>
+<circle cx="180.08" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="180.08" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M179.08,51.72H181.08M180.08,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="180.08" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 MUTE cv</text>
+<circle cx="192.08" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="192.08" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M191.08,51.72H193.08M192.08,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="192.08" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 L out</text>
+<circle cx="204.08" cy="51.72" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="204.08" cy="51.72" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M203.08,51.72H205.08M204.08,50.72V52.72" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="204.08" y="57.92" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">3 R out</text>
+<circle cx="49.08" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="49.08" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M48.08,64.8H50.08M49.08,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="49.08" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 ROLL in</text>
+<circle cx="56.58" cy="64.8" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="56.58" cy="64.8" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M55.58,64.8H57.58M56.58,63.8V65.8" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="56.58" y="70.05" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 ROLL</text>
+<circle cx="64.08" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="64.08" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M63.08,64.8H65.08M64.08,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="64.08" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 REV in</text>
+<circle cx="71.58" cy="64.8" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="71.58" cy="64.8" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M70.58,64.8H72.58M71.58,63.8V65.8" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="71.58" y="70.05" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 REV</text>
+<circle cx="79.08" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="79.08" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M78.08,64.8H80.08M79.08,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="79.08" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 STOP in</text>
+<circle cx="86.58" cy="64.8" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="86.58" cy="64.8" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M85.58,64.8H87.58M86.58,63.8V65.8" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="86.58" y="70.05" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 STOP</text>
+<circle cx="94.08" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="94.08" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M93.08,64.8H95.08M94.08,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="94.08" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 STUT in</text>
+<circle cx="101.58" cy="64.8" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="101.58" cy="64.8" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M100.58,64.8H102.58M101.58,63.8V65.8" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="101.58" y="70.05" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 STUT</text>
+<circle cx="111.08" cy="64.8" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="111.08" cy="64.8" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M110.08,64.8H112.08M111.08,63.8V65.8" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="111.08" y="72" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">4 LEN</text>
+<circle cx="120.58" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="120.58" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M119.58,64.8H121.58M120.58,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="120.58" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 LEN cv</text>
+<circle cx="131.08" cy="64.8" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="131.08" cy="64.8" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M130.08,64.8H132.08M131.08,63.8V65.8" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="131.08" y="72" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">4 LVL</text>
+<circle cx="140.58" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="140.58" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M139.58,64.8H141.58M140.58,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="140.58" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 LVL cv</text>
+<circle cx="151.08" cy="64.8" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="151.08" cy="64.8" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M150.08,64.8H152.08M151.08,63.8V65.8" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="151.08" y="72" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">4 MIX</text>
+<circle cx="160.58" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="160.58" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M159.58,64.8H161.58M160.58,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="160.58" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 MIX cv</text>
+<circle cx="170.58" cy="64.8" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="170.58" cy="64.8" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M169.58,64.8H171.58M170.58,63.8V65.8" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="170.58" y="70.05" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">4 MUTE</text>
+<circle cx="180.08" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="180.08" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M179.08,64.8H181.08M180.08,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="180.08" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 MUTE cv</text>
+<circle cx="192.08" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="192.08" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M191.08,64.8H193.08M192.08,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="192.08" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 L out</text>
+<circle cx="204.08" cy="64.8" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="204.08" cy="64.8" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M203.08,64.8H205.08M204.08,63.8V65.8" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="204.08" y="71" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">4 R out</text>
+<circle cx="49.08" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="49.08" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M48.08,77.88H50.08M49.08,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="49.08" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 ROLL in</text>
+<circle cx="56.58" cy="77.88" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="56.58" cy="77.88" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M55.58,77.88H57.58M56.58,76.88V78.88" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="56.58" y="83.13" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 ROLL</text>
+<circle cx="64.08" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="64.08" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M63.08,77.88H65.08M64.08,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="64.08" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 REV in</text>
+<circle cx="71.58" cy="77.88" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="71.58" cy="77.88" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M70.58,77.88H72.58M71.58,76.88V78.88" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="71.58" y="83.13" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 REV</text>
+<circle cx="79.08" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="79.08" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M78.08,77.88H80.08M79.08,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="79.08" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 STOP in</text>
+<circle cx="86.58" cy="77.88" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="86.58" cy="77.88" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M85.58,77.88H87.58M86.58,76.88V78.88" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="86.58" y="83.13" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 STOP</text>
+<circle cx="94.08" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="94.08" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M93.08,77.88H95.08M94.08,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="94.08" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 STUT in</text>
+<circle cx="101.58" cy="77.88" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="101.58" cy="77.88" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M100.58,77.88H102.58M101.58,76.88V78.88" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="101.58" y="83.13" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 STUT</text>
+<circle cx="111.08" cy="77.88" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="111.08" cy="77.88" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M110.08,77.88H112.08M111.08,76.88V78.88" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="111.08" y="85.08" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">5 LEN</text>
+<circle cx="120.58" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="120.58" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M119.58,77.88H121.58M120.58,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="120.58" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 LEN cv</text>
+<circle cx="131.08" cy="77.88" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="131.08" cy="77.88" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M130.08,77.88H132.08M131.08,76.88V78.88" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="131.08" y="85.08" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">5 LVL</text>
+<circle cx="140.58" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="140.58" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M139.58,77.88H141.58M140.58,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="140.58" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 LVL cv</text>
+<circle cx="151.08" cy="77.88" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="151.08" cy="77.88" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M150.08,77.88H152.08M151.08,76.88V78.88" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="151.08" y="85.08" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">5 MIX</text>
+<circle cx="160.58" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="160.58" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M159.58,77.88H161.58M160.58,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="160.58" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 MIX cv</text>
+<circle cx="170.58" cy="77.88" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="170.58" cy="77.88" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M169.58,77.88H171.58M170.58,76.88V78.88" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="170.58" y="83.13" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">5 MUTE</text>
+<circle cx="180.08" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="180.08" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M179.08,77.88H181.08M180.08,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="180.08" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 MUTE cv</text>
+<circle cx="192.08" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="192.08" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M191.08,77.88H193.08M192.08,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="192.08" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 L out</text>
+<circle cx="204.08" cy="77.88" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="204.08" cy="77.88" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M203.08,77.88H205.08M204.08,76.88V78.88" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="204.08" y="84.08" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">5 R out</text>
+<circle cx="49.08" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="49.08" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M48.08,90.96H50.08M49.08,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="49.08" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 ROLL in</text>
+<circle cx="56.58" cy="90.96" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="56.58" cy="90.96" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M55.58,90.96H57.58M56.58,89.96V91.96" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="56.58" y="96.21" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 ROLL</text>
+<circle cx="64.08" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="64.08" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M63.08,90.96H65.08M64.08,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="64.08" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 REV in</text>
+<circle cx="71.58" cy="90.96" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="71.58" cy="90.96" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M70.58,90.96H72.58M71.58,89.96V91.96" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="71.58" y="96.21" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 REV</text>
+<circle cx="79.08" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="79.08" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M78.08,90.96H80.08M79.08,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="79.08" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 STOP in</text>
+<circle cx="86.58" cy="90.96" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="86.58" cy="90.96" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M85.58,90.96H87.58M86.58,89.96V91.96" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="86.58" y="96.21" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 STOP</text>
+<circle cx="94.08" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="94.08" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M93.08,90.96H95.08M94.08,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="94.08" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 STUT in</text>
+<circle cx="101.58" cy="90.96" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="101.58" cy="90.96" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M100.58,90.96H102.58M101.58,89.96V91.96" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="101.58" y="96.21" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 STUT</text>
+<circle cx="111.08" cy="90.96" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="111.08" cy="90.96" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M110.08,90.96H112.08M111.08,89.96V91.96" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="111.08" y="98.16" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">6 LEN</text>
+<circle cx="120.58" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="120.58" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M119.58,90.96H121.58M120.58,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="120.58" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 LEN cv</text>
+<circle cx="131.08" cy="90.96" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="131.08" cy="90.96" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M130.08,90.96H132.08M131.08,89.96V91.96" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="131.08" y="98.16" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">6 LVL</text>
+<circle cx="140.58" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="140.58" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M139.58,90.96H141.58M140.58,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="140.58" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 LVL cv</text>
+<circle cx="151.08" cy="90.96" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="151.08" cy="90.96" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M150.08,90.96H152.08M151.08,89.96V91.96" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="151.08" y="98.16" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">6 MIX</text>
+<circle cx="160.58" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="160.58" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M159.58,90.96H161.58M160.58,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="160.58" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 MIX cv</text>
+<circle cx="170.58" cy="90.96" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="170.58" cy="90.96" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M169.58,90.96H171.58M170.58,89.96V91.96" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="170.58" y="96.21" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">6 MUTE</text>
+<circle cx="180.08" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="180.08" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M179.08,90.96H181.08M180.08,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="180.08" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 MUTE cv</text>
+<circle cx="192.08" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="192.08" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M191.08,90.96H193.08M192.08,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="192.08" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 L out</text>
+<circle cx="204.08" cy="90.96" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="204.08" cy="90.96" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M203.08,90.96H205.08M204.08,89.96V91.96" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="204.08" y="97.16" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">6 R out</text>
+<circle cx="11" cy="107.5" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="11" cy="107.5" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M10,107.5H12M11,106.5V108.5" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="11" y="113.7" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">CLOCK in</text>
+<circle cx="22" cy="107.5" r="6" fill="none" stroke="#3ecf6a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="22" cy="107.5" r="5" fill="#3ecf6a" fill-opacity="0.25" stroke="#3ecf6a" stroke-width="0.25"/>
+<path d="M21,107.5H23M22,106.5V108.5" stroke="#3ecf6a" stroke-width="0.15"/>
+<text x="22" y="114.7" font-family="monospace" font-size="1.4" fill="#3ecf6a" text-anchor="middle">BPM</text>
+<circle cx="33" cy="107.5" r="4" fill="none" stroke="#a6e35b" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="33" cy="107.5" r="3" fill="#a6e35b" fill-opacity="0.25" stroke="#a6e35b" stroke-width="0.25"/>
+<path d="M32,107.5H34M33,106.5V108.5" stroke="#a6e35b" stroke-width="0.15"/>
+<text x="33" y="112.7" font-family="monospace" font-size="1.4" fill="#a6e35b" text-anchor="middle">OFFSET</text>
+<circle cx="43" cy="107.5" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="43" cy="107.5" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M42,107.5H44M43,106.5V108.5" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="43" y="112.75" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">SYNC</text>
+<circle cx="56" cy="107.5" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="56" cy="107.5" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M55,107.5H57M56,106.5V108.5" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="56" y="112.75" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">PLAY</text>
+<circle cx="65" cy="107.5" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="65" cy="107.5" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M64,107.5H66M65,106.5V108.5" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="65" y="113.7" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">PLAY in</text>
+<circle cx="78" cy="107.5" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="78" cy="107.5" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
+<path d="M77,107.5H79M78,106.5V108.5" stroke="#ff8a3d" stroke-width="0.15"/>
+<text x="78" y="112.75" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">RESET</text>
+<circle cx="87" cy="107.5" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="87" cy="107.5" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M86,107.5H88M87,106.5V108.5" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="87" y="113.7" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">RESET in</text>
+<circle cx="100" cy="107.5" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="100" cy="107.5" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M99,107.5H101M100,106.5V108.5" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="100" y="113.7" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">SEEK cv</text>
+<circle cx="110" cy="107.5" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="110" cy="107.5" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M109,107.5H111M110,106.5V108.5" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="110" y="113.7" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">SEEK trig</text>
+<circle cx="122" cy="107.5" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="122" cy="107.5" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
+<path d="M121,107.5H123M122,106.5V108.5" stroke="#3d8bff" stroke-width="0.15"/>
+<text x="122" y="113.7" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">POS out</text>
+<text x="109.22" y="12.298" font-family="monospace" font-size="5.994" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">T R A C K E R</text>
+<text x="98.72" y="125.842" font-family="monospace" font-size="2.405" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">LJOMI</text>
+<text x="121.72" y="125.842" font-family="monospace" font-size="2.405" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">SYSTEMS</text>
+<text x="52.83" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">ROLL</text>
+<text x="67.83" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">REV</text>
+<text x="82.83" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">STOP</text>
+<text x="97.83" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">STUT</text>
+<text x="111.08" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">LEN</text>
+<text x="120.58" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CV</text>
+<text x="131.08" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">LVL</text>
+<text x="140.58" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CV</text>
+<text x="151.08" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">MIX</text>
+<text x="160.58" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CV</text>
+<text x="170.58" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">MUTE</text>
+<text x="180.08" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CV</text>
+<text x="192.08" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">L</text>
+<text x="204.08" y="20.567" font-family="monospace" font-size="3.048" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">R</text>
+<text x="6.6" y="26.745" font-family="monospace" font-size="3.387" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">1</text>
+<text x="6.6" y="39.825" font-family="monospace" font-size="3.387" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">2</text>
+<text x="6.6" y="52.905" font-family="monospace" font-size="3.387" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">3</text>
+<text x="6.6" y="65.985" font-family="monospace" font-size="3.387" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">4</text>
+<text x="6.6" y="79.065" font-family="monospace" font-size="3.387" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">5</text>
+<text x="6.6" y="92.145" font-family="monospace" font-size="3.387" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">6</text>
+<text x="11" y="101.278" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">CLOCK</text>
+<text x="22" y="101.278" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">BPM</text>
+<text x="33" y="101.278" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">OFFS</text>
+<text x="43" y="101.278" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">SYNC</text>
+<text x="60.5" y="101.278" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">PLAY</text>
+<text x="82.5" y="101.278" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">RESET</text>
+<text x="100" y="101.278" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">SEEK</text>
+<text x="110" y="101.278" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">TRIG</text>
+<text x="122" y="101.278" font-family="monospace" font-size="2.709" fill="#ffffff" fill-opacity="0.45" text-anchor="middle">POS</text>
+<text x="224.44" y="6" font-family="sans-serif" font-size="4" fill="#e0703a">LJOMI TRACKER panel template</text>
+<text x="224.44" y="12" font-family="sans-serif" font-size="2.6" fill="#cccccc">Page: 218.44 x 128.5 mm (43 HP). Draw in the "Artwork" layer.</text>
+<text x="224.44" y="15.9" font-family="sans-serif" font-size="2.6" fill="#cccccc">This GUIDES layer is locked; hide or delete it before saving to res/Tracker.svg.</text>
+<circle cx="225.94" cy="20.900000000000002" r="1.4" fill="#3d8bff" fill-opacity="0.4" stroke="#3d8bff" stroke-width="0.25"/>
+<text x="228.44" y="21.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">jack (McJackIn) 8.0 mm (dashed ring = 1 mm clearance)</text>
+<circle cx="225.94" cy="24.900000000000002" r="1.4" fill="#3ecf6a" fill-opacity="0.4" stroke="#3ecf6a" stroke-width="0.25"/>
+<text x="228.44" y="25.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">knob (McMedKnob, ticks included) 10 mm (dashed ring = 1 mm clearance)</text>
+<circle cx="225.94" cy="28.900000000000002" r="1.4" fill="#a6e35b" fill-opacity="0.4" stroke="#a6e35b" stroke-width="0.25"/>
+<text x="228.44" y="29.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">trimpot (McTrimpot) 6.0 mm (dashed ring = 1 mm clearance)</text>
+<circle cx="225.94" cy="32.9" r="1.4" fill="#ff8a3d" fill-opacity="0.4" stroke="#ff8a3d" stroke-width="0.25"/>
+<text x="228.44" y="33.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">light button (McLightBezel) 6.1 mm (dashed ring = 1 mm clearance)</text>
+<rect x="224.44" y="35.199999999999996" width="3" height="2.6" fill="#ff3030" fill-opacity="0.3" stroke="#ff3030" stroke-width="0.25"/>
+<text x="228.44" y="37.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">screen drawn by code: artwork under it is hidden</text>
+<text x="224.44" y="41.8" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Faint white text = labels currently drawn by code (runtimeLabels: true).</text>
+<text x="224.44" y="45.699999999999996" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Put your own lettering in the artwork as PATHS, then set runtimeLabels false.</text>
+<text x="224.44" y="51.599999999999994" font-family="sans-serif" font-size="2.6" fill="#ff8080">Rack cannot render: &lt;text>, embedded images, CSS &lt;style>, filters/blur,</text>
+<text x="224.44" y="55.49999999999999" font-family="sans-serif" font-size="2.6" fill="#ff8080">masks, clip paths, &lt;use>/symbols, patterns. Check with: node tools/check_panel.mjs</text>
+<text x="224.44" y="59.39999999999999" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Moving a control? Edit tools/tracker/layout.json and re-run tools/tracker/gen_panel.mjs.</text>
 </g>
 </svg>

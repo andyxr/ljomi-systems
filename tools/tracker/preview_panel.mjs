@@ -34,7 +34,8 @@ const artInner = art.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '
 const compCache = {};
 function component(name) {
   if (compCache[name] !== undefined) return compCache[name];
-  const f = rackDir && path.join(rackDir, 'res/ComponentLibrary', name + '.svg');
+  const f = name.startsWith('plugin:') ? path.join(root, 'res/components', name.slice(7) + '.svg')
+    : rackDir && path.join(rackDir, 'res/ComponentLibrary', name + '.svg');
   if (!f || !fs.existsSync(f)) return (compCache[name] = null);
   const s = fs.readFileSync(f, 'utf8');
   const tag = s.match(/<svg[\s\S]*?>/)[0];
@@ -43,6 +44,13 @@ function component(name) {
 }
 
 let comps = '';
+// Screws at Rack's standard positions (brand::addScrews in src/common/Brand.hpp).
+{
+  const scr = component('ScrewSilver'), g = 5.08;
+  if (scr)
+    for (const [x, y] of [[g, 0], [L.W - 2 * g, 0], [g, L.H - g], [L.W - 2 * g, L.H - g]])
+      comps += '<image href="' + scr.href + '" x="' + r(x) + '" y="' + r(y) + '" width="' + r(scr.w) + '" height="' + r(scr.h) + '"/>\n';
+}
 for (const k of controls) {
   const f = FOOT[k.type];
   const imgs = f.svg.map(component);
@@ -99,8 +107,7 @@ for (const d of displays) {
 // ---- runtime labels ------------------------------------------------------
 let lbls = '';
 // A linked unit (PanelLabels): "+" on the title, lanes numbered from 7 or 13.
-const unitLabel = lb => UNIT > 0 && lb.t === 'LJOMI TRACKER' ? { ...lb, t: lb.t + '+' }
-  : UNIT > 0 && lb.t === 'flux stem player' ? { ...lb, x: 51.6 }
+const unitLabel = lb => UNIT > 0 && lb.t === 'T R A C K E R' ? { ...lb, t: lb.t + ' +' }
   : lb.lane !== undefined ? { ...lb, t: String(UNIT * 6 + lb.lane + 1) } : lb;
 if (L.runtimeLabels)
   for (const lb of labels.map(unitLabel))

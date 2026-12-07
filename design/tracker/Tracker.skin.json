@@ -8,7 +8,7 @@
       "Sampler",
       "Effect"
     ],
-    "hp": 42
+    "hp": 43
   },
   "artwork": {
     "src": "../../res/Tracker.svg",
@@ -28,7 +28,10 @@
       "roll": "#34d2ff",
       "rev": "#ff52d9",
       "stop": "#ff9a2e",
-      "stut": "#f5e14a"
+      "stut": "#f5e14a",
+      "title": "#4b5f63",
+      "ink": "#24445a",
+      "stutLabel": "#b7a938"
     }
   },
   "interface": {
@@ -298,8 +301,8 @@
       "widget": "LaneDisplay",
       "id": "LANE",
       "index": 0,
-      "x": 8,
-      "y": 16.5,
+      "x": 9.08,
+      "y": 20.06,
       "w": 32,
       "h": 11,
       "interactive": true
@@ -309,8 +312,8 @@
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 0,
-      "x": 48,
-      "y": 22
+      "x": 49.08,
+      "y": 25.56
     },
     {
       "type": "param",
@@ -323,16 +326,16 @@
         "size": "medium",
         "color": "@roll"
       },
-      "x": 55.5,
-      "y": 22
+      "x": 56.58,
+      "y": 25.56
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 1,
-      "x": 63,
-      "y": 22
+      "x": 64.08,
+      "y": 25.56
     },
     {
       "type": "param",
@@ -345,16 +348,16 @@
         "size": "medium",
         "color": "@rev"
       },
-      "x": 70.5,
-      "y": 22
+      "x": 71.58,
+      "y": 25.56
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 2,
-      "x": 78,
-      "y": 22
+      "x": 79.08,
+      "y": 25.56
     },
     {
       "type": "param",
@@ -367,16 +370,16 @@
         "size": "medium",
         "color": "@stop"
       },
-      "x": 85.5,
-      "y": 22
+      "x": 86.58,
+      "y": 25.56
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 3,
-      "x": 93,
-      "y": 22
+      "x": 94.08,
+      "y": 25.56
     },
     {
       "type": "param",
@@ -389,56 +392,56 @@
         "size": "medium",
         "color": "@stut"
       },
-      "x": 100.5,
-      "y": 22
+      "x": 101.58,
+      "y": 25.56
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEN",
       "index": 0,
-      "x": 110,
-      "y": 22
+      "x": 111.08,
+      "y": 25.56
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEN",
       "index": 0,
-      "x": 119.5,
-      "y": 22
+      "x": 120.58,
+      "y": 25.56
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEVEL",
       "index": 0,
-      "x": 130,
-      "y": 22
+      "x": 131.08,
+      "y": 25.56
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEVEL",
       "index": 0,
-      "x": 139.5,
-      "y": 22
+      "x": 140.58,
+      "y": 25.56
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "MIX",
       "index": 0,
-      "x": 150,
-      "y": 22
+      "x": 151.08,
+      "y": 25.56
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MIX",
       "index": 0,
-      "x": 159.5,
-      "y": 22
+      "x": 160.58,
+      "y": 25.56
     },
     {
       "type": "param",
@@ -451,40 +454,40 @@
         "size": "medium",
         "color": "red"
       },
-      "x": 169.5,
-      "y": 22
+      "x": 170.58,
+      "y": 25.56
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MUTE",
       "index": 0,
-      "x": 179,
-      "y": 22
+      "x": 180.08,
+      "y": 25.56
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "L",
       "index": 0,
-      "x": 191,
-      "y": 22
+      "x": 192.08,
+      "y": 25.56
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "R",
       "index": 0,
-      "x": 203,
-      "y": 22
+      "x": 204.08,
+      "y": 25.56
     },
     {
       "type": "display",
       "widget": "LaneDisplay",
       "id": "LANE",
       "index": 1,
-      "x": 8,
-      "y": 31.5,
+      "x": 9.08,
+      "y": 33.14,
       "w": 32,
       "h": 11,
       "interactive": true
@@ -494,8 +497,8 @@
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 4,
-      "x": 48,
-      "y": 37
+      "x": 49.08,
+      "y": 38.64
     },
     {
       "type": "param",
@@ -508,16 +511,16 @@
         "size": "medium",
         "color": "@roll"
       },
-      "x": 55.5,
-      "y": 37
+      "x": 56.58,
+      "y": 38.64
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 5,
-      "x": 63,
-      "y": 37
+      "x": 64.08,
+      "y": 38.64
     },
     {
       "type": "param",
@@ -530,16 +533,16 @@
         "size": "medium",
         "color": "@rev"
       },
-      "x": 70.5,
-      "y": 37
+      "x": 71.58,
+      "y": 38.64
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 6,
-      "x": 78,
-      "y": 37
+      "x": 79.08,
+      "y": 38.64
     },
     {
       "type": "param",
@@ -552,16 +555,16 @@
         "size": "medium",
         "color": "@stop"
       },
-      "x": 85.5,
-      "y": 37
+      "x": 86.58,
+      "y": 38.64
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 7,
-      "x": 93,
-      "y": 37
+      "x": 94.08,
+      "y": 38.64
     },
     {
       "type": "param",
@@ -574,56 +577,56 @@
         "size": "medium",
         "color": "@stut"
       },
-      "x": 100.5,
-      "y": 37
+      "x": 101.58,
+      "y": 38.64
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEN",
       "index": 1,
-      "x": 110,
-      "y": 37
+      "x": 111.08,
+      "y": 38.64
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEN",
       "index": 1,
-      "x": 119.5,
-      "y": 37
+      "x": 120.58,
+      "y": 38.64
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEVEL",
       "index": 1,
-      "x": 130,
-      "y": 37
+      "x": 131.08,
+      "y": 38.64
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEVEL",
       "index": 1,
-      "x": 139.5,
-      "y": 37
+      "x": 140.58,
+      "y": 38.64
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "MIX",
       "index": 1,
-      "x": 150,
-      "y": 37
+      "x": 151.08,
+      "y": 38.64
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MIX",
       "index": 1,
-      "x": 159.5,
-      "y": 37
+      "x": 160.58,
+      "y": 38.64
     },
     {
       "type": "param",
@@ -636,40 +639,40 @@
         "size": "medium",
         "color": "red"
       },
-      "x": 169.5,
-      "y": 37
+      "x": 170.58,
+      "y": 38.64
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MUTE",
       "index": 1,
-      "x": 179,
-      "y": 37
+      "x": 180.08,
+      "y": 38.64
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "L",
       "index": 1,
-      "x": 191,
-      "y": 37
+      "x": 192.08,
+      "y": 38.64
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "R",
       "index": 1,
-      "x": 203,
-      "y": 37
+      "x": 204.08,
+      "y": 38.64
     },
     {
       "type": "display",
       "widget": "LaneDisplay",
       "id": "LANE",
       "index": 2,
-      "x": 8,
-      "y": 46.5,
+      "x": 9.08,
+      "y": 46.22,
       "w": 32,
       "h": 11,
       "interactive": true
@@ -679,8 +682,8 @@
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 8,
-      "x": 48,
-      "y": 52
+      "x": 49.08,
+      "y": 51.72
     },
     {
       "type": "param",
@@ -693,16 +696,16 @@
         "size": "medium",
         "color": "@roll"
       },
-      "x": 55.5,
-      "y": 52
+      "x": 56.58,
+      "y": 51.72
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 9,
-      "x": 63,
-      "y": 52
+      "x": 64.08,
+      "y": 51.72
     },
     {
       "type": "param",
@@ -715,16 +718,16 @@
         "size": "medium",
         "color": "@rev"
       },
-      "x": 70.5,
-      "y": 52
+      "x": 71.58,
+      "y": 51.72
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 10,
-      "x": 78,
-      "y": 52
+      "x": 79.08,
+      "y": 51.72
     },
     {
       "type": "param",
@@ -737,16 +740,16 @@
         "size": "medium",
         "color": "@stop"
       },
-      "x": 85.5,
-      "y": 52
+      "x": 86.58,
+      "y": 51.72
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 11,
-      "x": 93,
-      "y": 52
+      "x": 94.08,
+      "y": 51.72
     },
     {
       "type": "param",
@@ -759,56 +762,56 @@
         "size": "medium",
         "color": "@stut"
       },
-      "x": 100.5,
-      "y": 52
+      "x": 101.58,
+      "y": 51.72
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEN",
       "index": 2,
-      "x": 110,
-      "y": 52
+      "x": 111.08,
+      "y": 51.72
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEN",
       "index": 2,
-      "x": 119.5,
-      "y": 52
+      "x": 120.58,
+      "y": 51.72
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEVEL",
       "index": 2,
-      "x": 130,
-      "y": 52
+      "x": 131.08,
+      "y": 51.72
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEVEL",
       "index": 2,
-      "x": 139.5,
-      "y": 52
+      "x": 140.58,
+      "y": 51.72
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "MIX",
       "index": 2,
-      "x": 150,
-      "y": 52
+      "x": 151.08,
+      "y": 51.72
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MIX",
       "index": 2,
-      "x": 159.5,
-      "y": 52
+      "x": 160.58,
+      "y": 51.72
     },
     {
       "type": "param",
@@ -821,40 +824,40 @@
         "size": "medium",
         "color": "red"
       },
-      "x": 169.5,
-      "y": 52
+      "x": 170.58,
+      "y": 51.72
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MUTE",
       "index": 2,
-      "x": 179,
-      "y": 52
+      "x": 180.08,
+      "y": 51.72
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "L",
       "index": 2,
-      "x": 191,
-      "y": 52
+      "x": 192.08,
+      "y": 51.72
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "R",
       "index": 2,
-      "x": 203,
-      "y": 52
+      "x": 204.08,
+      "y": 51.72
     },
     {
       "type": "display",
       "widget": "LaneDisplay",
       "id": "LANE",
       "index": 3,
-      "x": 8,
-      "y": 61.5,
+      "x": 9.08,
+      "y": 59.3,
       "w": 32,
       "h": 11,
       "interactive": true
@@ -864,8 +867,8 @@
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 12,
-      "x": 48,
-      "y": 67
+      "x": 49.08,
+      "y": 64.8
     },
     {
       "type": "param",
@@ -878,16 +881,16 @@
         "size": "medium",
         "color": "@roll"
       },
-      "x": 55.5,
-      "y": 67
+      "x": 56.58,
+      "y": 64.8
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 13,
-      "x": 63,
-      "y": 67
+      "x": 64.08,
+      "y": 64.8
     },
     {
       "type": "param",
@@ -900,16 +903,16 @@
         "size": "medium",
         "color": "@rev"
       },
-      "x": 70.5,
-      "y": 67
+      "x": 71.58,
+      "y": 64.8
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 14,
-      "x": 78,
-      "y": 67
+      "x": 79.08,
+      "y": 64.8
     },
     {
       "type": "param",
@@ -922,16 +925,16 @@
         "size": "medium",
         "color": "@stop"
       },
-      "x": 85.5,
-      "y": 67
+      "x": 86.58,
+      "y": 64.8
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 15,
-      "x": 93,
-      "y": 67
+      "x": 94.08,
+      "y": 64.8
     },
     {
       "type": "param",
@@ -944,56 +947,56 @@
         "size": "medium",
         "color": "@stut"
       },
-      "x": 100.5,
-      "y": 67
+      "x": 101.58,
+      "y": 64.8
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEN",
       "index": 3,
-      "x": 110,
-      "y": 67
+      "x": 111.08,
+      "y": 64.8
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEN",
       "index": 3,
-      "x": 119.5,
-      "y": 67
+      "x": 120.58,
+      "y": 64.8
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEVEL",
       "index": 3,
-      "x": 130,
-      "y": 67
+      "x": 131.08,
+      "y": 64.8
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEVEL",
       "index": 3,
-      "x": 139.5,
-      "y": 67
+      "x": 140.58,
+      "y": 64.8
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "MIX",
       "index": 3,
-      "x": 150,
-      "y": 67
+      "x": 151.08,
+      "y": 64.8
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MIX",
       "index": 3,
-      "x": 159.5,
-      "y": 67
+      "x": 160.58,
+      "y": 64.8
     },
     {
       "type": "param",
@@ -1006,40 +1009,40 @@
         "size": "medium",
         "color": "red"
       },
-      "x": 169.5,
-      "y": 67
+      "x": 170.58,
+      "y": 64.8
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MUTE",
       "index": 3,
-      "x": 179,
-      "y": 67
+      "x": 180.08,
+      "y": 64.8
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "L",
       "index": 3,
-      "x": 191,
-      "y": 67
+      "x": 192.08,
+      "y": 64.8
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "R",
       "index": 3,
-      "x": 203,
-      "y": 67
+      "x": 204.08,
+      "y": 64.8
     },
     {
       "type": "display",
       "widget": "LaneDisplay",
       "id": "LANE",
       "index": 4,
-      "x": 8,
-      "y": 76.5,
+      "x": 9.08,
+      "y": 72.38,
       "w": 32,
       "h": 11,
       "interactive": true
@@ -1049,8 +1052,8 @@
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 16,
-      "x": 48,
-      "y": 82
+      "x": 49.08,
+      "y": 77.88
     },
     {
       "type": "param",
@@ -1063,16 +1066,16 @@
         "size": "medium",
         "color": "@roll"
       },
-      "x": 55.5,
-      "y": 82
+      "x": 56.58,
+      "y": 77.88
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 17,
-      "x": 63,
-      "y": 82
+      "x": 64.08,
+      "y": 77.88
     },
     {
       "type": "param",
@@ -1085,16 +1088,16 @@
         "size": "medium",
         "color": "@rev"
       },
-      "x": 70.5,
-      "y": 82
+      "x": 71.58,
+      "y": 77.88
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 18,
-      "x": 78,
-      "y": 82
+      "x": 79.08,
+      "y": 77.88
     },
     {
       "type": "param",
@@ -1107,16 +1110,16 @@
         "size": "medium",
         "color": "@stop"
       },
-      "x": 85.5,
-      "y": 82
+      "x": 86.58,
+      "y": 77.88
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 19,
-      "x": 93,
-      "y": 82
+      "x": 94.08,
+      "y": 77.88
     },
     {
       "type": "param",
@@ -1129,56 +1132,56 @@
         "size": "medium",
         "color": "@stut"
       },
-      "x": 100.5,
-      "y": 82
+      "x": 101.58,
+      "y": 77.88
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEN",
       "index": 4,
-      "x": 110,
-      "y": 82
+      "x": 111.08,
+      "y": 77.88
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEN",
       "index": 4,
-      "x": 119.5,
-      "y": 82
+      "x": 120.58,
+      "y": 77.88
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEVEL",
       "index": 4,
-      "x": 130,
-      "y": 82
+      "x": 131.08,
+      "y": 77.88
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEVEL",
       "index": 4,
-      "x": 139.5,
-      "y": 82
+      "x": 140.58,
+      "y": 77.88
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "MIX",
       "index": 4,
-      "x": 150,
-      "y": 82
+      "x": 151.08,
+      "y": 77.88
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MIX",
       "index": 4,
-      "x": 159.5,
-      "y": 82
+      "x": 160.58,
+      "y": 77.88
     },
     {
       "type": "param",
@@ -1191,40 +1194,40 @@
         "size": "medium",
         "color": "red"
       },
-      "x": 169.5,
-      "y": 82
+      "x": 170.58,
+      "y": 77.88
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MUTE",
       "index": 4,
-      "x": 179,
-      "y": 82
+      "x": 180.08,
+      "y": 77.88
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "L",
       "index": 4,
-      "x": 191,
-      "y": 82
+      "x": 192.08,
+      "y": 77.88
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "R",
       "index": 4,
-      "x": 203,
-      "y": 82
+      "x": 204.08,
+      "y": 77.88
     },
     {
       "type": "display",
       "widget": "LaneDisplay",
       "id": "LANE",
       "index": 5,
-      "x": 8,
-      "y": 91.5,
+      "x": 9.08,
+      "y": 85.46,
       "w": 32,
       "h": 11,
       "interactive": true
@@ -1234,8 +1237,8 @@
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 20,
-      "x": 48,
-      "y": 97
+      "x": 49.08,
+      "y": 90.96
     },
     {
       "type": "param",
@@ -1248,16 +1251,16 @@
         "size": "medium",
         "color": "@roll"
       },
-      "x": 55.5,
-      "y": 97
+      "x": 56.58,
+      "y": 90.96
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 21,
-      "x": 63,
-      "y": 97
+      "x": 64.08,
+      "y": 90.96
     },
     {
       "type": "param",
@@ -1270,16 +1273,16 @@
         "size": "medium",
         "color": "@rev"
       },
-      "x": 70.5,
-      "y": 97
+      "x": 71.58,
+      "y": 90.96
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 22,
-      "x": 78,
-      "y": 97
+      "x": 79.08,
+      "y": 90.96
     },
     {
       "type": "param",
@@ -1292,16 +1295,16 @@
         "size": "medium",
         "color": "@stop"
       },
-      "x": 85.5,
-      "y": 97
+      "x": 86.58,
+      "y": 90.96
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "FX",
       "index": 23,
-      "x": 93,
-      "y": 97
+      "x": 94.08,
+      "y": 90.96
     },
     {
       "type": "param",
@@ -1314,56 +1317,56 @@
         "size": "medium",
         "color": "@stut"
       },
-      "x": 100.5,
-      "y": 97
+      "x": 101.58,
+      "y": 90.96
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEN",
       "index": 5,
-      "x": 110,
-      "y": 97
+      "x": 111.08,
+      "y": 90.96
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEN",
       "index": 5,
-      "x": 119.5,
-      "y": 97
+      "x": 120.58,
+      "y": 90.96
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "LEVEL",
       "index": 5,
-      "x": 130,
-      "y": 97
+      "x": 131.08,
+      "y": 90.96
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "LEVEL",
       "index": 5,
-      "x": 139.5,
-      "y": 97
+      "x": 140.58,
+      "y": 90.96
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "MIX",
       "index": 5,
-      "x": 150,
-      "y": 97
+      "x": 151.08,
+      "y": 90.96
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MIX",
       "index": 5,
-      "x": 159.5,
-      "y": 97
+      "x": 160.58,
+      "y": 90.96
     },
     {
       "type": "param",
@@ -1376,53 +1379,53 @@
         "size": "medium",
         "color": "red"
       },
-      "x": 169.5,
-      "y": 97
+      "x": 170.58,
+      "y": 90.96
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "MUTE",
       "index": 5,
-      "x": 179,
-      "y": 97
+      "x": 180.08,
+      "y": 90.96
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "L",
       "index": 5,
-      "x": 191,
-      "y": 97
+      "x": 192.08,
+      "y": 90.96
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "R",
       "index": 5,
-      "x": 203,
-      "y": 97
+      "x": 204.08,
+      "y": 90.96
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "CLOCK",
-      "x": 10,
-      "y": 120
+      "x": 11,
+      "y": 107.5
     },
     {
       "type": "param",
       "widget": "RoundSmallBlackKnob",
       "id": "BPM",
       "x": 22,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "param",
       "widget": "Trimpot",
       "id": "OFFSET",
       "x": 33,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "param",
@@ -1434,7 +1437,7 @@
         "color": "yellow"
       },
       "x": 43,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "param",
@@ -1446,324 +1449,454 @@
         "color": "green"
       },
       "x": 56,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "PLAY",
       "x": 65,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "param",
       "widget": "VCVButton",
       "id": "RESET",
       "x": 78,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "RESET",
       "x": 87,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "SEEK",
       "x": 100,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "input",
       "widget": "PJ301MPort",
       "id": "SEEK_TRIG",
       "x": 110,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "output",
       "widget": "DarkPJ301MPort",
       "id": "POS",
       "x": 122,
-      "y": 120
+      "y": 107.5
     },
     {
       "type": "display",
       "widget": "TransportDisplay",
       "id": "TRANSPORT",
       "x": 131,
-      "y": 108,
+      "y": 97.33,
       "w": 78,
       "h": 14
     }
   ],
   "labels": [
     {
-      "text": "LJOMI TRACKER",
-      "x": 5,
-      "y": 7.5,
-      "size": 4.403,
+      "text": "T R A C K E R",
+      "x": 109.22,
+      "y": 10.2,
+      "size": 5.994,
       "font": "display",
-      "color": "@accent",
-      "align": "left"
+      "color": "@title"
     },
     {
-      "text": "flux stem player",
-      "x": 50,
-      "y": 7.5,
-      "size": 3.048,
-      "font": "text",
-      "color": "@dim",
-      "align": "left"
+      "text": "LJOMI",
+      "x": 98.72,
+      "y": 125,
+      "size": 2.405,
+      "font": "display",
+      "color": "@ink"
     },
     {
-      "text": "LJOMI SYSTEMS",
-      "x": 5,
-      "y": 13.6,
-      "size": 2.371,
-      "font": "text",
-      "color": "@byline",
-      "align": "left",
-      "letterSpacing": 0.508
+      "text": "SYSTEMS",
+      "x": 121.72,
+      "y": 125,
+      "size": 2.405,
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "ROLL",
-      "x": 51.75,
-      "y": 12.5,
+      "x": 52.83,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
+      "font": "display",
       "color": "@roll"
     },
     {
       "text": "REV",
-      "x": 66.75,
-      "y": 12.5,
+      "x": 67.83,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
+      "font": "display",
       "color": "@rev"
     },
     {
       "text": "STOP",
-      "x": 81.75,
-      "y": 12.5,
+      "x": 82.83,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
+      "font": "display",
       "color": "@stop"
     },
     {
       "text": "STUT",
-      "x": 96.75,
-      "y": 12.5,
+      "x": 97.83,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@stut"
+      "font": "display",
+      "color": "@stutLabel"
     },
     {
       "text": "LEN",
-      "x": 110,
-      "y": 12.5,
+      "x": 111.08,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "CV",
-      "x": 119.5,
-      "y": 12.5,
+      "x": 120.58,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "LVL",
-      "x": 130,
-      "y": 12.5,
+      "x": 131.08,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "CV",
-      "x": 139.5,
-      "y": 12.5,
+      "x": 140.58,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "MIX",
-      "x": 150,
-      "y": 12.5,
+      "x": 151.08,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "CV",
-      "x": 159.5,
-      "y": 12.5,
+      "x": 160.58,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "MUTE",
-      "x": 169.5,
-      "y": 12.5,
+      "x": 170.58,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "CV",
-      "x": 179,
-      "y": 12.5,
+      "x": 180.08,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "L",
-      "x": 191,
-      "y": 12.5,
+      "x": 192.08,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "R",
-      "x": 203,
-      "y": 12.5,
+      "x": 204.08,
+      "y": 19.5,
       "size": 3.048,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "1",
-      "x": 4,
-      "y": 22,
-      "size": 3.725,
+      "x": 6.6,
+      "y": 25.56,
+      "size": 3.387,
       "font": "text",
-      "color": "@dim"
+      "color": "@ink"
     },
     {
       "text": "2",
-      "x": 4,
-      "y": 37,
-      "size": 3.725,
+      "x": 6.6,
+      "y": 38.64,
+      "size": 3.387,
       "font": "text",
-      "color": "@dim"
+      "color": "@ink"
     },
     {
       "text": "3",
-      "x": 4,
-      "y": 52,
-      "size": 3.725,
+      "x": 6.6,
+      "y": 51.72,
+      "size": 3.387,
       "font": "text",
-      "color": "@dim"
+      "color": "@ink"
     },
     {
       "text": "4",
-      "x": 4,
-      "y": 67,
-      "size": 3.725,
+      "x": 6.6,
+      "y": 64.8,
+      "size": 3.387,
       "font": "text",
-      "color": "@dim"
+      "color": "@ink"
     },
     {
       "text": "5",
-      "x": 4,
-      "y": 82,
-      "size": 3.725,
+      "x": 6.6,
+      "y": 77.88,
+      "size": 3.387,
       "font": "text",
-      "color": "@dim"
+      "color": "@ink"
     },
     {
       "text": "6",
-      "x": 4,
-      "y": 97,
-      "size": 3.725,
+      "x": 6.6,
+      "y": 90.96,
+      "size": 3.387,
       "font": "text",
-      "color": "@dim"
+      "color": "@ink"
     },
     {
       "text": "CLOCK",
-      "x": 10,
-      "y": 111,
+      "x": 11,
+      "y": 100.33,
       "size": 2.709,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "BPM",
       "x": 22,
-      "y": 111,
+      "y": 100.33,
       "size": 2.709,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "OFFS",
       "x": 33,
-      "y": 111,
+      "y": 100.33,
       "size": 2.709,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "SYNC",
       "x": 43,
-      "y": 111,
+      "y": 100.33,
       "size": 2.709,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "PLAY",
       "x": 60.5,
-      "y": 111,
+      "y": 100.33,
       "size": 2.709,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "RESET",
       "x": 82.5,
-      "y": 111,
+      "y": 100.33,
       "size": 2.709,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "SEEK",
       "x": 100,
-      "y": 111,
+      "y": 100.33,
       "size": 2.709,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "TRIG",
       "x": 110,
-      "y": 111,
+      "y": 100.33,
       "size": 2.709,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     },
     {
       "text": "POS",
       "x": 122,
-      "y": 111,
+      "y": 100.33,
       "size": 2.709,
-      "font": "text",
-      "color": "@dim"
+      "font": "display",
+      "color": "@ink"
     }
   ],
   "editor": {
     "grid": 0.5,
-    "snap": true
+    "snap": true,
+    "groups": [
+      [
+        "display:LANE[0]",
+        "input:FX[0]",
+        "param:FX[0]",
+        "input:FX[1]",
+        "param:FX[1]",
+        "input:FX[2]",
+        "param:FX[2]",
+        "input:FX[3]",
+        "param:FX[3]",
+        "param:LEN[0]",
+        "input:LEN[0]",
+        "param:LEVEL[0]",
+        "input:LEVEL[0]",
+        "param:MIX[0]",
+        "input:MIX[0]",
+        "param:MUTE[0]",
+        "input:MUTE[0]",
+        "output:L[0]",
+        "output:R[0]",
+        "label:17"
+      ],
+      [
+        "display:LANE[1]",
+        "input:FX[4]",
+        "param:FX[4]",
+        "input:FX[5]",
+        "param:FX[5]",
+        "input:FX[6]",
+        "param:FX[6]",
+        "input:FX[7]",
+        "param:FX[7]",
+        "param:LEN[1]",
+        "input:LEN[1]",
+        "param:LEVEL[1]",
+        "input:LEVEL[1]",
+        "param:MIX[1]",
+        "input:MIX[1]",
+        "param:MUTE[1]",
+        "input:MUTE[1]",
+        "output:L[1]",
+        "output:R[1]",
+        "label:18"
+      ],
+      [
+        "display:LANE[2]",
+        "input:FX[8]",
+        "param:FX[8]",
+        "input:FX[9]",
+        "param:FX[9]",
+        "input:FX[10]",
+        "param:FX[10]",
+        "input:FX[11]",
+        "param:FX[11]",
+        "param:LEN[2]",
+        "input:LEN[2]",
+        "param:LEVEL[2]",
+        "input:LEVEL[2]",
+        "param:MIX[2]",
+        "input:MIX[2]",
+        "param:MUTE[2]",
+        "input:MUTE[2]",
+        "output:L[2]",
+        "output:R[2]",
+        "label:19"
+      ],
+      [
+        "display:LANE[3]",
+        "input:FX[12]",
+        "param:FX[12]",
+        "input:FX[13]",
+        "param:FX[13]",
+        "input:FX[14]",
+        "param:FX[14]",
+        "input:FX[15]",
+        "param:FX[15]",
+        "param:LEN[3]",
+        "input:LEN[3]",
+        "param:LEVEL[3]",
+        "input:LEVEL[3]",
+        "param:MIX[3]",
+        "input:MIX[3]",
+        "param:MUTE[3]",
+        "input:MUTE[3]",
+        "output:L[3]",
+        "output:R[3]",
+        "label:20"
+      ],
+      [
+        "display:LANE[4]",
+        "input:FX[16]",
+        "param:FX[16]",
+        "input:FX[17]",
+        "param:FX[17]",
+        "input:FX[18]",
+        "param:FX[18]",
+        "input:FX[19]",
+        "param:FX[19]",
+        "param:LEN[4]",
+        "input:LEN[4]",
+        "param:LEVEL[4]",
+        "input:LEVEL[4]",
+        "param:MIX[4]",
+        "input:MIX[4]",
+        "param:MUTE[4]",
+        "input:MUTE[4]",
+        "output:L[4]",
+        "output:R[4]",
+        "label:21"
+      ],
+      [
+        "display:LANE[5]",
+        "input:FX[20]",
+        "param:FX[20]",
+        "input:FX[21]",
+        "param:FX[21]",
+        "input:FX[22]",
+        "param:FX[22]",
+        "input:FX[23]",
+        "param:FX[23]",
+        "param:LEN[5]",
+        "input:LEN[5]",
+        "param:LEVEL[5]",
+        "input:LEVEL[5]",
+        "param:MIX[5]",
+        "input:MIX[5]",
+        "param:MUTE[5]",
+        "input:MUTE[5]",
+        "output:L[5]",
+        "output:R[5]",
+        "label:22"
+      ]
+    ]
   }
 }
