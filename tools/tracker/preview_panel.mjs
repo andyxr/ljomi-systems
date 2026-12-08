@@ -63,6 +63,17 @@ for (const k of controls) {
   }
 }
 
+// Light windows (trackercomponents::SquareLight): 4 mm rounded square, unlit = dark grey tinted 22% toward the
+// light colour, lit = the colour. The demo is playing, so PLAY is lit.
+{
+  const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+  for (const k of controls) {
+    if (k.type !== 'button') continue;
+    const fill = k.name === 'PLAY' ? k.light : k.light ? mix('#2b2e33', k.light, 0.22) : '#2b2e33';
+    comps += '<rect x="' + r(k.x - 2) + '" y="' + r(k.y - 2) + '" width="4" height="4" rx="0.8" fill="' + fill + '" stroke="rgba(0,0,0,0.31)" stroke-width="' + r(0.5 * PX) + '"/>\n';
+  }
+}
+
 // ---- code-drawn screens (mirror LaneDisplay / TransportDisplay, in Rack px) --
 const fmtTime = s => { const m = Math.floor(s / 60); return m + ':' + (s - m * 60).toFixed(1).padStart(4, '0'); };
 const DEMO_NAMES = [['drums.wav', 'bass and synth stem.wav'], ['vocals.wav', 'pads.wav'], ['percussion.wav', 'fx and risers.wav']];

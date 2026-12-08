@@ -1,8 +1,9 @@
 <?xml version="1.0"?>
 <svg width="218.44mm" height="128.5mm" viewBox="0 0 218.44 128.5" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
  <title>Tracker layout</title>
- <g id="layer-artwork" class="layer">
+ <g id="layer-artwork-2" class="layer">
   <title>Artwork</title>
+  <title>Tracker layout</title>
   <g id="mm-scale" transform="scale(0.338666667)">
    <g id="platinum-panel">
     <rect width="645" height="379.43" fill="#c6c6c6" id="svg_1"/>
@@ -108,5 +109,11 @@
    </g>
   </g>
   <rect fill="#acc3d4" stroke="#000000" stroke-width="0" x="187.41" y="21.23" width="21.43" height="74" id="svg_44" stroke-opacity="0" stroke-linecap="round" stroke-linejoin="bevel" rx="1" ry="1"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="51.58" y="24.19" width="137.32" height="2.79" id="svg_674"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="51.91" y="37.29" width="137.32" height="2.79" id="svg_675"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="52.13" y="50.34" width="137.32" height="2.79" id="svg_676"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="52.44" y="63.4" width="137.32" height="2.79" id="svg_677"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="52.2" y="76.5" width="137.32" height="2.79" id="svg_678"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0.05" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="52.19" y="89.55" width="137.32" height="2.79" id="svg_679"/>
  </g>
 </svg>

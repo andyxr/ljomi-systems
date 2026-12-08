@@ -7,8 +7,15 @@ Modules for VCV Rack 2 by [Ljomi Systems](https://ljomi-systems.com).
 | Module | What it does | Manual |
 |---|---|---|
 | **Tracker** | Six-lane stem player with Traktor-style Flux effects: roll, reverse, tape stop and stutter that drop back exactly in time | [docs/Tracker.md](docs/Tracker.md) |
+| **Vol** | Six synced stems driven by one gate input: each gate plays an effect on a random lane that would actually be heard, then drops back in time | [docs/Vol.md](docs/Vol.md) |
+
+### Tracker
 
 ![Tracker panel](docs/images/tracker/panel.png)
+
+### Vol
+
+![Vol panel](docs/images/vol/panel.png)
 
 ## Development
 
@@ -50,9 +57,15 @@ One folder per module, shared code in `common`:
 - `docs/<Module>.md`: user manuals; images in `docs/images/<module>/`
 - `src/tracker/`: Tracker. `FluxEngine.hpp` is the playback/effects engine (no Rack dependency, unit-tested),
   `Chain.hpp` the expander chaining, `Tracker.cpp` the module and widgets
+- `src/vol/`: Vol. `VolEngine.hpp` is the look-ahead loudness check and gate routing (no Rack dependency,
+  unit-tested), `Vol.cpp` the module and widgets; it reuses Tracker's lane engine from `src/tracker/`
 - `tools/tracker/`: Tracker's panel pipeline. `layout.json` is the single source of truth for panel geometry;
-  `node tools/tracker/gen_panel.mjs` regenerates `src/tracker/Layout.hpp` and the design template, and
-  `node tools/tracker/preview_panel.mjs` renders the panel as Rack will show it
+  `node tools/tracker/gen_panel.mjs` regenerates `src/tracker/Layout.hpp` and the design template,
+  `node tools/tracker/preview_panel.mjs` renders the panel as Rack will show it, and
+  `node tools/tracker/skin_to_layout.mjs` copies moves made in rack-skin-editor into `layout.json`
+- `design/<module>/<Module>.skin.json`: each module's skin (interface, placement, theme, labels) for rack-skin-editor.
+  `node tools/gen_skin.mjs design/vol/Vol.skin.json` regenerates Vol's `src/vol/VolSkin.hpp`; Tracker's skin is a
+  checked description only
 - `design/tracker/`: Tracker's panel design template and re-skinning guide
 - `tests/<module>/`: offline tests, all run by `tests/run.sh`
 

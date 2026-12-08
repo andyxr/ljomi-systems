@@ -111,7 +111,7 @@ the units link as soon as they touch, and every lane plays from one clock.
 
 - **Lane numbers.** The numbers beside the screens, the "LANE n" placeholders, the tooltips and the context menu all
   count on from the unit to the left.
-- **Title.** A linked unit reads **LJOMI TRACKER+**. The first unit in the chain keeps the plain title.
+- **Title.** A linked unit reads **TRACKER+**. The first unit in the chain keeps the plain title.
 - **Transport screen.** It shows the same song position as the first unit, with **LINKED: LANES 7-12** (or 13-18) where the
   tempo would be. The scope still shows that unit's own output.
 
