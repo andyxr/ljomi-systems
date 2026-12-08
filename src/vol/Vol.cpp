@@ -7,17 +7,23 @@
 #include <osdialog.h>
 #include <algorithm>
 #include <atomic>
+#include <cctype>
 #include <thread>
 
 // Vol: six stems in sync (as in Tracker); a gate at CV IN plays the selected effect of a random lane that is
 // audible right where that effect will play. Engine: src/vol/VolEngine.hpp, tests: tests/vol/.
+// Chaining as on Tracker: a Vol touching the right side of another follows its clock and becomes lanes 7-12
+// (13-18 for a third). Its CV IN, THRSH and effect settings stay its own; CLOCK, PLAY and RESET are ignored.
 // Panel: design/vol/Vol.skin.json (edit it in rack-skin-editor), 25 HP, regenerated into VolSkin.hpp with
 //   node tools/gen_skin.mjs design/vol/Vol.skin.json
 // Enum order is patch-file order. The editor appends new entries and gen_skin refuses to change published ones.
 
 using namespace vol;
+using tapejam::ChainDown;
+using tapejam::ChainUp;
 using tapejam::ClockTracker;
 using tapejam::LENGTH_BEATS;
+using tapejam::MAX_UNITS;
 using tapejam::NUM_LENGTHS;
 using tapejam::Transport;
 
@@ -52,8 +58,11 @@ struct Vol : Module, VolSkin {
 
 	Lane lanes[NUM_LANES];
 	Router router;
-	Transport tr;
+	Transport tr; // master clock; followed from the left when chained (tracker/Chain.hpp, as on Tracker)
 	Grid grid;
+	// Expander message buffers: clock from the Vol on the left, chain info from the Vol on the right.
+	ChainDown downMsg[2];
+	ChainUp upMsg[2];
 	ClockTracker clock;
 	dsp::SchmittTrigger cvTrig, playIn, resetIn;
 	dsp::BooleanTrigger resetBtn;
@@ -70,6 +79,8 @@ struct Vol : Module, VolSkin {
 	// Read by the UI (benign races on plain values).
 	double dispT = 0.0, dispBpm = 120.0;
 	bool dispClock = false;
+	bool dispLoop = false;
+	int dispUnit = 0; // position in a chain: 0 = leader (lanes 1-6), 1 = lanes 7-12, 2 = lanes 13-18
 	int dispFx[NUM_LANES] = {};        // effect playing now
 	int dispSel[NUM_LANES] = {};       // selected effect
 	float dispLevel[NUM_LANES] = {};   // RMS at the read position (linear)
@@ -90,6 +101,42 @@ struct Vol : Module, VolSkin {
 		tr.lanes = lanes;
 		tr.numLanes = NUM_LANES;
 		uiDivider.setDivision(256);
+		leftExpander.producerMessage = &downMsg[0];
+		leftExpander.consumerMessage = &downMsg[1];
+		rightExpander.producerMessage = &upMsg[0];
+		rightExpander.consumerMessage = &upMsg[1];
+		for (int i = 0; i < PARAMS_LEN; i++)
+			baseParamNames[i] = paramQuantities[i]->name;
+		for (int i = 0; i < INPUTS_LEN; i++)
+			baseInputNames[i] = inputInfos[i]->name;
+		for (int i = 0; i < OUTPUTS_LEN; i++)
+			baseOutputNames[i] = outputInfos[i]->name;
+	}
+
+	// Tooltip names from the skin, renumbered for the unit's place in a chain. UI thread (widget step).
+	std::string baseParamNames[PARAMS_LEN], baseInputNames[INPUTS_LEN], baseOutputNames[OUTPUTS_LEN];
+
+	static std::string renumber(const std::string& s, int unit) {
+		if (unit == 0 || s.compare(0, 5, "Lane ") != 0 || s.size() < 6 || !std::isdigit((unsigned char) s[5]))
+			return s;
+		size_t end = 5;
+		while (end < s.size() && std::isdigit((unsigned char) s[end]))
+			end++;
+		return "Lane " + std::to_string(unit * NUM_LANES + std::stoi(s.substr(5, end - 5))) + s.substr(end);
+	}
+
+	void nameControls(int unit) {
+		const std::string linked = unit > 0 ? " (ignored: the first Vol in the chain sets this)" : "";
+		for (int i = 0; i < PARAMS_LEN; i++)
+			paramQuantities[i]->name = renumber(baseParamNames[i], unit);
+		for (int i = 0; i < INPUTS_LEN; i++)
+			inputInfos[i]->name = renumber(baseInputNames[i], unit);
+		for (int i = 0; i < OUTPUTS_LEN; i++)
+			outputInfos[i]->name = renumber(baseOutputNames[i], unit);
+		for (int p : {PLAY_BUTTON_PARAM, RESET_BUTTON_PARAM})
+			paramQuantities[p]->name += linked;
+		for (int p : {PLAY_IN_INPUT, RESET_IN_INPUT, CLOCK_IN_INPUT})
+			inputInfos[p]->name += linked;
 	}
 
 	~Vol() {
@@ -176,15 +223,58 @@ struct Vol : Module, VolSkin {
 				maxDur = std::max(maxDur, stems[i]->duration());
 		}
 
+		// Chain: a Vol touching our left side leads us, unless it is already the last unit a chain allows.
+		// Same messages and timing as Tracker (tracker/Chain.hpp); only Vols chain with Vols.
+		Module* leftM = leftExpander.module;
+		Module* rightM = rightExpander.module;
+		const bool leftIsVol = leftM && leftM->model == modelVol;
+		const bool rightIsVol = rightM && rightM->model == modelVol;
+		const ChainDown* in = nullptr;
+		if (leftIsVol) {
+			const ChainDown* m = (const ChainDown*) leftExpander.consumerMessage;
+			if (m->frame == args.frame - 1 && m->unit + 1 < MAX_UNITS)
+				in = m;
+		}
+		const ChainUp* fromRight = nullptr;
+		if (rightIsVol) {
+			const ChainUp* m = (const ChainUp*) rightExpander.consumerMessage;
+			if (m->frame == args.frame - 1 && m->following)
+				fromRight = m;
+		}
+		const int unit = in ? in->unit + 1 : 0;
+		// Longest stem here and in every unit to our right.
+		const double tailMax = std::max(maxDur, fromRight ? fromRight->chainMax : 0.0);
+
 		// Tempo: the menu BPM, or the clock when one is patched and running. It sets the effect grid only.
-		if (inputs[CLOCK_IN_INPUT].isConnected())
-			clock.process(inputs[CLOCK_IN_INPUT].getVoltage(), sr, ppqn);
-		else if (clock.seenEdge)
-			clock.reset();
-		const bool clockOk = inputs[CLOCK_IN_INPUT].isConnected() && clock.valid;
-		const double tempo = clockOk ? clock.bpm : bpm;
-		grid.beatLen = 60.0 / tempo;
-		grid.offset = 0.0;
+		// A follower takes its leader's grid, position and play state; its CLOCK, PLAY and RESET are ignored.
+		double tempo, chainMax;
+		bool clockOk, loopShown;
+		if (in) {
+			tr.follow(*in);
+			if (clock.seenEdge)
+				clock.reset();
+			grid.beatLen = in->beatLen;
+			grid.offset = in->offset;
+			chainMax = in->chainMax;
+			tempo = in->bpm;
+			clockOk = in->clock;
+			loopShown = in->loop;
+		}
+		else {
+			if (tr.following)
+				params[PLAY_BUTTON_PARAM].setValue(0.f); // detached: stop rather than drift out of time
+			tr.unfollow();
+			if (inputs[CLOCK_IN_INPUT].isConnected())
+				clock.process(inputs[CLOCK_IN_INPUT].getVoltage(), sr, ppqn);
+			else if (clock.seenEdge)
+				clock.reset();
+			clockOk = inputs[CLOCK_IN_INPUT].isConnected() && clock.valid;
+			tempo = clockOk ? clock.bpm : bpm;
+			grid.beatLen = 60.0 / tempo;
+			grid.offset = 0.0;
+			chainMax = tailMax;
+			loopShown = loop;
+		}
 
 		// One effect per lane: a newly lit button switches the others in its lane off.
 		int selFx[NUM_LANES];
@@ -207,18 +297,21 @@ struct Vol : Module, VolSkin {
 		lenBeats[FX_STOP] = lenAt(TIME_KNOB_PARAM);
 		lenBeats[FX_STUTTER] = lenAt(STUT_LEN_KNOB_PARAM);
 
-		// Transport. PLAY is a latching button; a trigger at PLAY toggles it.
+		// Transport. PLAY is a latching button; a trigger at PLAY toggles it. Read now, applied after rendering
+		// (as on Tracker) so the unit to our right, a frame behind, starts and resets on the same sample.
+		// The triggers run on a follower too, so a gate held while linked doesn't fire on unlinking.
 		bool playOn = params[PLAY_BUTTON_PARAM].getValue() > 0.5f;
-		if (playIn.process(inputs[PLAY_IN_INPUT].getVoltage(), 0.1f, 1.f)) {
-			playOn = !playOn;
-			params[PLAY_BUTTON_PARAM].setValue(playOn ? 1.f : 0.f);
-		}
-		if (playOn && !tr.playing && maxDur > 0.0 && tr.t >= maxDur)
-			tr.seekTo(0.0);
-		tr.playing = playOn;
+		const bool playTrig = playIn.process(inputs[PLAY_IN_INPUT].getVoltage(), 0.1f, 1.f);
 		bool rst = resetBtn.process(params[RESET_BUTTON_PARAM].getValue() > 0.f);
 		if (resetIn.process(inputs[RESET_IN_INPUT].getVoltage(), 0.1f, 1.f))
 			rst = true;
+		if (in)
+			rst = false;
+		else if (playTrig) {
+			playOn = !playOn;
+			params[PLAY_BUTTON_PARAM].setValue(playOn ? 1.f : 0.f);
+		}
+		const bool wasPlaying = tr.playing;
 
 		const double t = tr.t;
 
@@ -247,11 +340,50 @@ struct Vol : Module, VolSkin {
 			outputs[ro].setVoltage(r);
 		}
 
-		tr.advance(sr, maxDur, loop);
-		if (!tr.playing && playOn)
-			params[PLAY_BUTTON_PARAM].setValue(0.f); // reached the end without Loop
-		if (rst)
-			tr.seekTo(0.0);
+		tr.advance(sr, chainMax, loop);
+		if (in) {
+			// Show the leader's play state (the button is shaded and ignored here).
+			if ((params[PLAY_BUTTON_PARAM].getValue() > 0.5f) != tr.playing)
+				params[PLAY_BUTTON_PARAM].setValue(tr.playing ? 1.f : 0.f);
+		}
+		else {
+			if (wasPlaying && !tr.playing) {
+				playOn = false; // reached the end without Loop
+				params[PLAY_BUTTON_PARAM].setValue(0.f);
+			}
+			// Starting at the end rewinds first (Transport::control).
+			tr.control(playOn != tr.playing, rst, false, 0.f, chainMax);
+		}
+
+		// Next frame's clock to the unit on the right, chain info to the unit on the left.
+		if (rightIsVol) {
+			ChainDown* m = (ChainDown*) rightM->leftExpander.producerMessage;
+			m->frame = args.frame;
+			m->unit = unit;
+			m->t = tr.t;
+			m->seekSeq = tr.seekSeq;
+			m->playing = tr.playing;
+			m->speed = tr.speed;
+			m->beatLen = grid.beatLen;
+			m->offset = grid.offset;
+			m->chainMax = chainMax;
+			m->loop = loopShown;
+			m->clock = clockOk;
+			m->sync = false;
+			m->bpm = tempo;
+			rightM->leftExpander.requestMessageFlip();
+		}
+		if (leftIsVol) {
+			ChainUp* m = (ChainUp*) leftM->rightExpander.producerMessage;
+			m->frame = args.frame;
+			m->following = in != nullptr;
+			m->chainMax = tailMax;
+			m->play = m->reset = m->seek = false; // Vol followers don't drive the leader
+			m->seekFrac = 0.f;
+			leftM->rightExpander.requestMessageFlip();
+		}
+		dispUnit = unit;
+		dispLoop = loopShown;
 
 		if (uiDivider.process()) {
 			const float thr = dbToLin(params[THRESHOLD_KNOB_PARAM].getValue());
@@ -379,7 +511,7 @@ struct VolLaneDisplay : Widget {
 			return;
 		const float pad = 4.f, W = box.size.x, H = box.size.y;
 
-		std::string name = string::f("LANE %d", lane + 1);
+		std::string name = string::f("LANE %d", (module ? module->dispUnit : 0) * NUM_LANES + lane + 1);
 		NVGcolor nameCol = nvgRGB(0x64, 0x8d, 0xa6);
 		const Stem* s = nullptr;
 		int sel = FX_NONE, fx = FX_NONE;
@@ -528,6 +660,39 @@ struct BpmField : ui::TextField {
 	}
 };
 
+// The skin's panel text; a linked unit's title reads "V O L +" (as Tracker's does).
+struct VolLabels : VolSkinLabels {
+	Vol* module = nullptr;
+
+	void draw(const DrawArgs& args) override {
+		if (!module || module->dispUnit == 0)
+			return VolSkinLabels::draw(args);
+		// Everything below the title bar from the skin, then the title redrawn with the "+" and centred.
+		// Title position, size and colour as in design/vol/Vol.skin.json.
+		nvgSave(args.vg);
+		nvgIntersectScissor(args.vg, 0.f, mm2px(16.f), box.size.x, box.size.y);
+		VolSkinLabels::draw(args);
+		nvgRestore(args.vg);
+		std::shared_ptr<window::Font> font = VolTheme::displayFont();
+		if (font)
+			drawText(args.vg, font, 63.5f, 10.0f, "V O L +", 6.003f, VolTheme::title(), NVG_ALIGN_CENTER, 0.0f);
+	}
+};
+
+// Over CLOCK, PLAY and RESET while chained: the first Vol's transport and tempo rule, these are ignored.
+struct LinkedShade : Widget {
+	Vol* module = nullptr;
+
+	void draw(const DrawArgs& args) override {
+		if (!module || module->dispUnit == 0)
+			return;
+		nvgBeginPath(args.vg);
+		nvgRoundedRect(args.vg, 0, 0, box.size.x, box.size.y, 2.f);
+		nvgFillColor(args.vg, nvgRGBA(0xdd, 0xdd, 0xdd, 0xc8)); // greyed out, like a disabled Mac control
+		nvgFill(args.vg);
+	}
+};
+
 } // namespace
 
 struct VolWidget : ModuleWidget {
@@ -539,12 +704,24 @@ struct VolWidget : ModuleWidget {
 		brand::addScrews(this);
 
 		// Panel text from the skin (Rack's SVG renderer ignores <text>).
-		VolSkinLabels* labels = new VolSkinLabels;
+		VolLabels* labels = new VolLabels;
+		labels->module = module;
 		labels->box.size = box.size;
 		addChild(labels);
 
 		VolSkin::addWidgets(this, module);
+
+		// CLOCK + PLAY (x 27-53 mm) and RESET (100.5-117 mm), labels included; positions from the skin.
+		for (math::Vec span : {math::Vec(27.f, 53.f), math::Vec(100.5f, 117.f)}) {
+			LinkedShade* shade = new LinkedShade;
+			shade->module = module;
+			shade->box.pos = mm2px(Vec(span.x, 98.5f));
+			shade->box.size = mm2px(Vec(span.y - span.x, 13.f));
+			addChild(shade);
+		}
 	}
+
+	int namedUnit = 0;
 
 	// Called by VolSkin::addWidgets for each lane screen.
 	void addDisplay1Widget(int index, math::Rect box) {
@@ -556,14 +733,18 @@ struct VolWidget : ModuleWidget {
 	}
 
 	void step() override {
-		if (Vol* m = getModule<Vol>())
+		if (Vol* m = getModule<Vol>()) {
 			m->collectGarbage();
+			if (m->dispUnit != namedUnit) {
+				namedUnit = m->dispUnit;
+				m->nameControls(namedUnit);
+			}
+		}
 		ModuleWidget::step();
 	}
 
-	void appendContextMenu(Menu* menu) override {
-		Vol* m = getModule<Vol>();
-		menu->addChild(new MenuSeparator);
+	// Loop, tempo and clock settings: the first Vol in a chain only.
+	static void appendTransportMenu(Menu* menu, Vol* m) {
 		menu->addChild(createBoolPtrMenuItem("Loop (wrap to start at the end of the longest stem)", "", &m->loop));
 		menu->addChild(createSubmenuItem("Tempo (stems' BPM)", m->dispClock ? string::f("clock %.1f", m->dispBpm) : string::f("%g", m->bpm), [=](Menu* sub) {
 			if (m->dispClock)
@@ -584,6 +765,16 @@ struct VolWidget : ModuleWidget {
 				return (size_t) 0;
 			},
 			[=](size_t k) { m->ppqn = PPQN_VALUES[k]; }));
+	}
+
+	void appendContextMenu(Menu* menu) override {
+		Vol* m = getModule<Vol>();
+		menu->addChild(new MenuSeparator);
+		const int unit = m->dispUnit;
+		if (unit > 0)
+			menu->addChild(createMenuLabel(string::f("Linked as lanes %d-%d: play, reset, tempo and loop follow the first Vol", unit * NUM_LANES + 1, unit * NUM_LANES + NUM_LANES)));
+		else
+			appendTransportMenu(menu, m);
 		menu->addChild(new MenuSeparator);
 		menu->addChild(createMenuItem("Load folder of stems (first 6 WAVs)...", "", [=]() { openFolderDialog(m); }));
 		menu->addChild(createMenuItem("Clear all stems", "", [=]() {
@@ -593,7 +784,7 @@ struct VolWidget : ModuleWidget {
 		for (int i = 0; i < NUM_LANES; i++) {
 			const Stem* s = m->current[i].load();
 			std::string name = (s && s->frames > 0) ? s->name : "empty";
-			menu->addChild(createSubmenuItem(string::f("Lane %d", i + 1), name, [=](Menu* sub) {
+			menu->addChild(createSubmenuItem(string::f("Lane %d", unit * NUM_LANES + i + 1), name, [=](Menu* sub) {
 				sub->addChild(createMenuItem("Load WAV...", "", [=]() { openLoadDialog(m, i); }));
 				sub->addChild(createMenuItem("Clear", "", [=]() { m->loadLane(i, ""); }));
 			}));

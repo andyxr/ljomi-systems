@@ -98,6 +98,24 @@ Turn THRSH down to let quieter passages take effects; turn it up so only the lou
 7. **Return point** (while an effect plays): the white tick shows where the song is, which is where the lane
    rejoins when the gate drops.
 
+## Chaining units (up to 18 lanes)
+
+Place a second Vol so it **touches the right side** of the first, and it becomes lanes **7-12**. A third touching the
+second becomes lanes **13-18**. There's nothing to patch: the units link as soon as they touch, and every stem in the
+chain plays from one clock.
+
+- **The first unit leads.** Its PLAY, RESET and CLOCK (and the Loop, Tempo and PPQN settings in its context menu) run
+  the whole chain. On linked units these controls are shaded and do nothing; a linked unit's PLAY button shows
+  whether the chain is playing.
+- **CV IN stays independent.** Each unit's CV IN, THRSH, effect buttons and LEN / TIME knobs work on its own six lanes
+  only. Patch a different gate source into each unit to have two (or three) sets of CV hitting one bank of stems.
+- **Title and numbering.** A linked unit's title reads **VOL +**, and its lane screens, tooltips and context menu count on
+  from the unit to its left.
+- **Longest stem wins.** Playback stops (or, with Loop on, restarts) at the end of the longest stem in the whole chain.
+
+Pull a unit away and it becomes a stand-alone Vol again, with lanes 1-6 and its own transport. It stops playing, so it
+doesn't drift out of time with the rest. A chain holds at most three units: a fourth in the same row starts a new chain.
+
 ## Context menu
 
 - **Loop**: wrap to the start at the end of the longest stem (otherwise play stops there).
