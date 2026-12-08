@@ -41,12 +41,15 @@ export const fxBtnX = f => fxJackX(f) + L.FX_BTN_DX;
 
 // ---- controls (mirrors TrackerWidget) -------------------------------------
 export const controls = [];
-const c = (type, x, y, name) => controls.push({ type, x, y, name });
+// light: the button's light colour (TrackerComponents SquareLight base colour); none = unlit grey window.
+const c = (type, x, y, name, light) => controls.push({ type, x, y, name, light });
+// Rack's SCHEME colours used by RedLight / YellowLight / GreenLight.
+export const LIGHT = { red: '#ed2c24', yellow: '#f9df1c', green: '#90c73e' };
 for (let i = 0; i < NUM_LANES; i++) {
   const y = laneY(i), n = i + 1;
   FX.forEach(([fx], f) => {
     c('jack', fxJackX(f), y, n + ' ' + fx + ' in');
-    c('button', fxBtnX(f), y, n + ' ' + fx);
+    c('button', fxBtnX(f), y, n + ' ' + fx, FX[f][1]);
   });
   c('knob', L.LEN_X, y, n + ' LEN');
   c('jack', L.LEN_CV_X, y, n + ' LEN cv');
@@ -54,7 +57,7 @@ for (let i = 0; i < NUM_LANES; i++) {
   c('jack', L.LVL_CV_X, y, n + ' LVL cv');
   c('knob', L.MIX_X, y, n + ' MIX');
   c('jack', L.MIX_CV_X, y, n + ' MIX cv');
-  c('button', L.MUTE_X, y, n + ' MUTE');
+  c('button', L.MUTE_X, y, n + ' MUTE', LIGHT.red);
   c('jack', L.MUTE_CV_X, y, n + ' MUTE cv');
   c('jackOut', L.OUTL_X, y, n + ' L out');
   c('jackOut', L.OUTR_X, y, n + ' R out');
@@ -63,8 +66,8 @@ const ty = L.TR_Y;
 c('jack', L.CLOCK_X, ty, 'CLOCK in');
 c('knob', L.BPM_X, ty, 'BPM');
 c('trim', L.OFFSET_X, ty, 'OFFSET');
-c('button', L.SYNC_X, ty, 'SYNC');
-c('button', L.PLAY_BTN_X, ty, 'PLAY');
+c('button', L.SYNC_X, ty, 'SYNC', LIGHT.yellow);
+c('button', L.PLAY_BTN_X, ty, 'PLAY', LIGHT.green);
 c('jack', L.PLAY_IN_X, ty, 'PLAY in');
 c('button', L.RESET_BTN_X, ty, 'RESET');
 c('jack', L.RESET_IN_X, ty, 'RESET in');
