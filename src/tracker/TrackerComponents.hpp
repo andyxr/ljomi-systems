@@ -61,6 +61,27 @@ struct LightLatch : LightButton<TLight> {
 	}
 };
 
+// MacButtonSmall for a button whose state the module owns: momentary, and its red "on" cap shows while the given
+// light is lit (or while held). PLAY uses it: a press toggles the transport, the cap shows that it is playing.
+struct MacButtonSmallLit : MacButtonSmall {
+	int lightId = -1;
+	MacButtonSmallLit() {
+		momentary = true;
+	}
+	void step() override {
+		engine::ParamQuantity* pq = getParamQuantity();
+		bool on = pq && pq->getValue() > 0.5f;
+		if (pq && pq->module && lightId >= 0 && pq->module->lights[lightId].getBrightness() > 0.5f)
+			on = true;
+		std::shared_ptr<window::Svg> frame = frames[on ? 1 : 0];
+		if (sw->svg != frame) {
+			sw->setSvg(frame);
+			fb->setDirty();
+		}
+		MacButtonSmall::step();
+	}
+};
+
 struct Trimpot : app::SvgKnob {
 	Trimpot() {
 		minAngle = -0.75f * M_PI;

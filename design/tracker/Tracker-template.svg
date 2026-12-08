@@ -536,22 +536,22 @@
 <circle cx="33" cy="107.5" r="3" fill="#a6e35b" fill-opacity="0.25" stroke="#a6e35b" stroke-width="0.25"/>
 <path d="M32,107.5H34M33,106.5V108.5" stroke="#a6e35b" stroke-width="0.15"/>
 <text x="33" y="112.7" font-family="monospace" font-size="1.4" fill="#a6e35b" text-anchor="middle">OFFSET</text>
-<circle cx="43" cy="107.5" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="43" cy="107.5" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M42,107.5H44M43,106.5V108.5" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="43" y="112.75" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">SYNC</text>
-<circle cx="56" cy="107.5" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="56" cy="107.5" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M55,107.5H57M56,106.5V108.5" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="56" y="112.75" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">PLAY</text>
+<circle cx="43" cy="107.5" r="4.25" fill="none" stroke="#ff5a5a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="43" cy="107.5" r="3.25" fill="#ff5a5a" fill-opacity="0.25" stroke="#ff5a5a" stroke-width="0.25"/>
+<path d="M42,107.5H44M43,106.5V108.5" stroke="#ff5a5a" stroke-width="0.15"/>
+<text x="43" y="112.95" font-family="monospace" font-size="1.4" fill="#ff5a5a" text-anchor="middle">SYNC</text>
+<circle cx="56" cy="107.5" r="4.25" fill="none" stroke="#ff5a5a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="56" cy="107.5" r="3.25" fill="#ff5a5a" fill-opacity="0.25" stroke="#ff5a5a" stroke-width="0.25"/>
+<path d="M55,107.5H57M56,106.5V108.5" stroke="#ff5a5a" stroke-width="0.15"/>
+<text x="56" y="112.95" font-family="monospace" font-size="1.4" fill="#ff5a5a" text-anchor="middle">PLAY</text>
 <circle cx="65" cy="107.5" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
 <circle cx="65" cy="107.5" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
 <path d="M64,107.5H66M65,106.5V108.5" stroke="#3d8bff" stroke-width="0.15"/>
 <text x="65" y="113.7" font-family="monospace" font-size="1.4" fill="#3d8bff" text-anchor="middle">PLAY in</text>
-<circle cx="78" cy="107.5" r="4.05" fill="none" stroke="#ff8a3d" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
-<circle cx="78" cy="107.5" r="3.05" fill="#ff8a3d" fill-opacity="0.25" stroke="#ff8a3d" stroke-width="0.25"/>
-<path d="M77,107.5H79M78,106.5V108.5" stroke="#ff8a3d" stroke-width="0.15"/>
-<text x="78" y="112.75" font-family="monospace" font-size="1.4" fill="#ff8a3d" text-anchor="middle">RESET</text>
+<circle cx="78" cy="107.5" r="4.25" fill="none" stroke="#ff5a5a" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
+<circle cx="78" cy="107.5" r="3.25" fill="#ff5a5a" fill-opacity="0.25" stroke="#ff5a5a" stroke-width="0.25"/>
+<path d="M77,107.5H79M78,106.5V108.5" stroke="#ff5a5a" stroke-width="0.15"/>
+<text x="78" y="112.95" font-family="monospace" font-size="1.4" fill="#ff5a5a" text-anchor="middle">RESET</text>
 <circle cx="87" cy="107.5" r="5" fill="none" stroke="#3d8bff" stroke-opacity="0.5" stroke-width="0.15" stroke-dasharray="0.6,0.6"/>
 <circle cx="87" cy="107.5" r="4" fill="#3d8bff" fill-opacity="0.25" stroke="#3d8bff" stroke-width="0.25"/>
 <path d="M86,107.5H88M87,106.5V108.5" stroke="#3d8bff" stroke-width="0.15"/>
@@ -611,12 +611,14 @@
 <text x="228.44" y="29.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">trimpot (McTrimpot) 6.0 mm (dashed ring = 1 mm clearance)</text>
 <circle cx="225.94" cy="32.9" r="1.4" fill="#ff8a3d" fill-opacity="0.4" stroke="#ff8a3d" stroke-width="0.25"/>
 <text x="228.44" y="33.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">light button (McLightBezel) 6.1 mm (dashed ring = 1 mm clearance)</text>
-<rect x="224.44" y="35.199999999999996" width="3" height="2.6" fill="#ff3030" fill-opacity="0.3" stroke="#ff3030" stroke-width="0.25"/>
-<text x="228.44" y="37.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">screen drawn by code: artwork under it is hidden</text>
-<text x="224.44" y="41.8" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Faint white text = labels currently drawn by code (runtimeLabels: true).</text>
-<text x="224.44" y="45.699999999999996" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Put your own lettering in the artwork as PATHS, then set runtimeLabels false.</text>
-<text x="224.44" y="51.599999999999994" font-family="sans-serif" font-size="2.6" fill="#ff8080">Rack cannot render: &lt;text>, embedded images, CSS &lt;style>, filters/blur,</text>
-<text x="224.44" y="55.49999999999999" font-family="sans-serif" font-size="2.6" fill="#ff8080">masks, clip paths, &lt;use>/symbols, patterns. Check with: node tools/check_panel.mjs</text>
-<text x="224.44" y="59.39999999999999" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Moving a control? Edit tools/tracker/layout.json and re-run tools/tracker/gen_panel.mjs.</text>
+<circle cx="225.94" cy="36.9" r="1.4" fill="#ff5a5a" fill-opacity="0.4" stroke="#ff5a5a" stroke-width="0.25"/>
+<text x="228.44" y="37.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">button (MacButtonSmall) 6.5 mm (dashed ring = 1 mm clearance)</text>
+<rect x="224.44" y="39.199999999999996" width="3" height="2.6" fill="#ff3030" fill-opacity="0.3" stroke="#ff3030" stroke-width="0.25"/>
+<text x="228.44" y="41.8" font-family="sans-serif" font-size="2.6" fill="#cccccc">screen drawn by code: artwork under it is hidden</text>
+<text x="224.44" y="45.8" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Faint white text = labels currently drawn by code (runtimeLabels: true).</text>
+<text x="224.44" y="49.699999999999996" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Put your own lettering in the artwork as PATHS, then set runtimeLabels false.</text>
+<text x="224.44" y="55.599999999999994" font-family="sans-serif" font-size="2.6" fill="#ff8080">Rack cannot render: &lt;text>, embedded images, CSS &lt;style>, filters/blur,</text>
+<text x="224.44" y="59.49999999999999" font-family="sans-serif" font-size="2.6" fill="#ff8080">masks, clip paths, &lt;use>/symbols, patterns. Check with: node tools/check_panel.mjs</text>
+<text x="224.44" y="63.39999999999999" font-family="sans-serif" font-size="2.6" fill="#aaaaaa">Moving a control? Edit tools/tracker/layout.json and re-run tools/tracker/gen_panel.mjs.</text>
 </g>
 </svg>

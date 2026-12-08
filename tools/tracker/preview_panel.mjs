@@ -53,7 +53,7 @@ let comps = '';
 }
 for (const k of controls) {
   const f = FOOT[k.type];
-  const imgs = f.svg.map(component);
+  const imgs = (k.name === 'PLAY' && f.svgOn ? f.svgOn : f.svg).map(component);
   if (imgs.every(Boolean)) {
     for (const im of imgs)
       comps += '<image href="' + im.href + '" x="' + r(k.x - im.w / 2) + '" y="' + r(k.y - im.h / 2) + '" width="' + r(im.w) + '" height="' + r(im.h) + '"/>\n';
@@ -64,12 +64,12 @@ for (const k of controls) {
 }
 
 // Light windows (trackercomponents::SquareLight): 4 mm rounded square, unlit = dark grey tinted 22% toward the
-// light colour, lit = the colour. The demo is playing, so PLAY is lit.
+// light colour. None is lit in the demo.
 {
   const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
   for (const k of controls) {
     if (k.type !== 'button') continue;
-    const fill = k.name === 'PLAY' ? k.light : k.light ? mix('#2b2e33', k.light, 0.22) : '#2b2e33';
+    const fill = k.light ? mix('#2b2e33', k.light, 0.22) : '#2b2e33';
     comps += '<rect x="' + r(k.x - 2) + '" y="' + r(k.y - 2) + '" width="4" height="4" rx="0.8" fill="' + fill + '" stroke="rgba(0,0,0,0.31)" stroke-width="' + r(0.5 * PX) + '"/>\n';
   }
 }

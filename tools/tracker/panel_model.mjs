@@ -33,6 +33,8 @@ export const FOOT = {
   knob: { d: 10.0, color: '#3ecf6a', label: 'knob (McMedKnob, ticks included) 10 mm', svg: ['plugin:McMedKnob_bg', 'plugin:McMedKnob'] },
   trim: { d: 6.0, color: '#a6e35b', label: 'trimpot (McTrimpot) 6.0 mm', svg: ['plugin:McTrimpot_bg', 'plugin:McTrimpot'] },
   button: { d: 6.10, color: '#ff8a3d', label: 'light button (McLightBezel) 6.1 mm', svg: ['plugin:McLightBezel'] },
+  // svgOn: the frame drawn when the control is shown on (the preview demo is playing, so PLAY).
+  macButton: { d: 6.5, color: '#ff5a5a', label: 'button (MacButtonSmall) 6.5 mm', svg: ['plugin:button-small-off'], svgOn: ['plugin:button-small-on'] },
 };
 
 export const laneY = i => L.LANE_Y0 + i * L.LANE_DY;
@@ -66,10 +68,10 @@ const ty = L.TR_Y;
 c('jack', L.CLOCK_X, ty, 'CLOCK in');
 c('knob', L.BPM_X, ty, 'BPM');
 c('trim', L.OFFSET_X, ty, 'OFFSET');
-c('button', L.SYNC_X, ty, 'SYNC', LIGHT.yellow);
-c('button', L.PLAY_BTN_X, ty, 'PLAY', LIGHT.green);
+c('macButton', L.SYNC_X, ty, 'SYNC');
+c('macButton', L.PLAY_BTN_X, ty, 'PLAY');
 c('jack', L.PLAY_IN_X, ty, 'PLAY in');
-c('button', L.RESET_BTN_X, ty, 'RESET');
+c('macButton', L.RESET_BTN_X, ty, 'RESET');
 c('jack', L.RESET_IN_X, ty, 'RESET in');
 c('jack', L.SEEK_CV_X, ty, 'SEEK cv');
 c('jack', L.SEEK_TRIG_X, ty, 'SEEK trig');

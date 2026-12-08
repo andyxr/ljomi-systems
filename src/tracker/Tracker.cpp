@@ -901,10 +901,12 @@ struct TrackerWidget : ModuleWidget {
 		addInput(createInputCentered<McJackIn>(mm2px(Vec(CLOCK_X, y)), module, Tracker::CLOCK_INPUT));
 		addParam(createParamCentered<McMedKnob>(mm2px(Vec(BPM_X, y)), module, Tracker::BPM_PARAM));
 		addParam(createParamCentered<trackercomponents::Trimpot>(mm2px(Vec(OFFSET_X, y)), module, Tracker::OFFSET_PARAM));
-		addParam(createLightParamCentered<trackercomponents::LightLatch<YellowLight>>(mm2px(Vec(SYNC_X, y)), module, Tracker::SYNC_PARAM, Tracker::SYNC_LIGHT));
-		addParam(createLightParamCentered<trackercomponents::LightButton<GreenLight>>(mm2px(Vec(PLAY_BTN_X, y)), module, Tracker::PLAY_PARAM, Tracker::PLAY_LIGHT));
+		addParam(createParamCentered<MacButtonSmall>(mm2px(Vec(SYNC_X, y)), module, Tracker::SYNC_PARAM));
+		trackercomponents::MacButtonSmallLit* play = createParamCentered<trackercomponents::MacButtonSmallLit>(mm2px(Vec(PLAY_BTN_X, y)), module, Tracker::PLAY_PARAM);
+		play->lightId = Tracker::PLAY_LIGHT;
+		addParam(play);
 		addInput(createInputCentered<McJackIn>(mm2px(Vec(PLAY_IN_X, y)), module, Tracker::PLAY_INPUT));
-		addParam(createParamCentered<trackercomponents::LightButton<GrayModuleLightWidget>>(mm2px(Vec(RESET_BTN_X, y)), module, Tracker::RESET_PARAM));
+		addParam(createParamCentered<McButtonSmallMomentary>(mm2px(Vec(RESET_BTN_X, y)), module, Tracker::RESET_PARAM));
 		addInput(createInputCentered<McJackIn>(mm2px(Vec(RESET_IN_X, y)), module, Tracker::RESET_INPUT));
 		addInput(createInputCentered<McJackIn>(mm2px(Vec(SEEK_CV_X, y)), module, Tracker::SEEK_INPUT));
 		addInput(createInputCentered<McJackIn>(mm2px(Vec(SEEK_TRIG_X, y)), module, Tracker::SEEK_TRIG_INPUT));
