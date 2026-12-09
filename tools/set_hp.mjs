@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Changes the width (HP) of a module that hasn't been released yet:
-//   node tools/set_hp.mjs <Slug | design/<dir>/<Slug>.skin.json> --hp=N [--center] [--template] [--dry-run]
+//   node tools/set_hp.mjs <Slug | design/<dir>/<Slug>.skin.json> --hp=N [--center] [--template] [--keep-art] [--dry-run]
 //
 // A module's width lives in two files that have to agree: the skin (module.hp) and the panel SVG's root
 // width/viewBox, which is what Rack sizes the module from. This updates both, then reruns gen_skin so <Slug>Skin.hpp
@@ -8,9 +8,17 @@
 //
 // The panel artwork:
 //   - still the untouched template for the old width: replaced by tools/templates/<N>hp.svg.
-//   - drawn on: the root is resized (the viewBox keeps 1 unit = 1 mm) and the drawing stays where it is, anchored
-//     at the left edge. Widen or narrow the background yourself, or pass --template to start over from
-//     tools/templates/<N>hp.svg (the old panel is kept as design/<dir>/<Slug>-<old>hp.svg).
+//   - drawn on: the root is resized (the viewBox keeps 1 unit = 1 mm). The template's background groups (panel,
+//     window frame, title bar, control field, footer, logo: TEMPLATE_GROUPS in tools/svg_art.mjs) are swapped for
+//     tools/templates/<N>hp.svg's, so borders follow the new edge and centred parts stay centred. Everything else
+//     you drew stays where it is, anchored at the left edge. Edits made inside those groups are lost: the old panel
+//     is kept as design/<dir>/<Slug>-<art width>hp.svg. --keep-art leaves the drawing untouched instead, and
+//     --template starts over from the template.
+//   Afterwards the drawing's reach is measured: art past the right edge (Rack cuts it off) or stopping short of it
+//   is reported.
+//
+// Run it with the current HP to repair a panel whose artwork doesn't match its width (for instance one resized
+// before set_hp swapped template groups): nothing moves, only the background is refitted.
 //
 // Controls, displays and labels keep their positions, except labels centred on the old panel (the title and byline
 // new_module adds), which move to the new centre. --center shifts everything by half the change instead, so the
@@ -21,11 +29,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { TEMPLATE_GROUPS, findGroup, artExtent, extentIssues } from './svg_art.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const opt = k => { const a = args.find(x => x.startsWith('--' + k + '=')); return a && a.slice(k.length + 3); };
 const dry = args.includes('--dry-run'), center = args.includes('--center'), useTemplate = args.includes('--template');
+const keepArt = args.includes('--keep-art');
 const target = args.find(a => !a.startsWith('--'));
 const rel = f => path.relative(root, f).split(path.sep).join('/');
 const fail = msg => { console.error('set_hp: ' + msg); process.exit(1); };
@@ -34,9 +44,10 @@ const mmOf = hp => +(hp * HP_MM).toFixed(2);
 const r3 = n => Math.round(n * 1000) / 1000;
 const fmt = n => String(+n.toFixed(5));
 
-const known = ['hp', 'center', 'template', 'dry-run'];
+const known = ['hp', 'center', 'template', 'keep-art', 'dry-run'];
 for (const a of args) if (a.startsWith('--') && !known.includes(a.slice(2).split('=')[0])) fail('unknown option ' + a);
-if (!target || opt('hp') == null) fail('usage: node tools/set_hp.mjs <Slug | path/to/Slug.skin.json> --hp=N [--center] [--template] [--dry-run]');
+if (!target || opt('hp') == null) fail('usage: node tools/set_hp.mjs <Slug | path/to/Slug.skin.json> --hp=N [--center] [--template] [--keep-art] [--dry-run]');
+if (useTemplate && keepArt) fail('--template and --keep-art contradict each other.');
 const hp = +opt('hp');
 if (!Number.isInteger(hp) || hp < 3 || hp > 84) fail('--hp must be a whole number of HP (3..84).');
 
@@ -48,7 +59,6 @@ if (!fs.existsSync(skinPath)) fail(rel(skinPath) + ' not found.');
 const skin = JSON.parse(fs.readFileSync(skinPath, 'utf8'));
 const slug = skin.module.slug, oldHp = skin.module.hp;
 const dir = path.basename(path.dirname(skinPath));
-if (oldHp === hp) { console.log(slug + ' is already ' + hp + ' HP.'); process.exit(0); }
 
 const pub = skin.interface?.published;
 const pubPath = path.join(path.dirname(skinPath), slug + '.published.json');
@@ -65,11 +75,16 @@ if (!skin.artwork?.src) fail('the skin has no artwork.src.');
 const svgPath = path.resolve(path.dirname(skinPath), skin.artwork.src);
 if (!fs.existsSync(svgPath)) fail(rel(svgPath) + ' (the skin\'s artwork) not found.');
 const svg = fs.readFileSync(svgPath, 'utf8');
+const refit = oldHp === hp; // same width: only bring the artwork in line with it
+if (refit && (keepArt || !extentIssues(svg, W, { gap: true }).length)) { console.log(slug + ' is already ' + hp + ' HP.'); process.exit(0); }
+const artW = artExtent(svg)?.maxX;
+const artHp = artW ? Math.round(artW / HP_MM) : oldHp;
 const templatePath = h => path.join(root, 'tools', 'templates', h + 'hp.svg');
 const newTemplate = templatePath(hp), oldTemplate = templatePath(oldHp);
 const untouched = fs.existsSync(oldTemplate) && fs.readFileSync(oldTemplate, 'utf8') === svg;
 const notes = [];
 let newSvg, backup = null;
+let logoMoved = false; // the template's footer logo was swapped, so it moved to the new centre
 
 if (useTemplate || untouched) {
   if (!fs.existsSync(newTemplate)) {
@@ -77,8 +92,7 @@ if (useTemplate || untouched) {
   } else {
     newSvg = fs.readFileSync(newTemplate, 'utf8');
     if (!untouched) {
-      backup = path.join(path.dirname(skinPath), slug + '-' + oldHp + 'hp.svg');
-      if (fs.existsSync(backup)) fail(rel(backup) + ' already exists; move it out of the way to keep the current panel there.');
+      backup = backupPath();
     }
     notes.push(rel(svgPath) + ': replaced by ' + rel(newTemplate) + (backup ? ' (the old panel is kept as ' + rel(backup) + ')' : ', since it was still the ' + oldHp + ' HP template') + '.');
   }
@@ -103,20 +117,57 @@ if (!newSvg) {
     tag = tag.replace(vb[0], vb[1] + vb[2] + v.map(fmt).join(' ') + vb[2]);
   } else tag = tag.replace(/^<svg\b/, '<svg viewBox="0 0 ' + W + ' ' + parseFloat(h[3]) + '"'); // 1 unit = 1 mm
   newSvg = svg.slice(0, m.index) + tag + svg.slice(m.index + m[0].length);
-  notes.push(rel(svgPath) + ': resized to ' + W + ' x ' + H + ' mm. The artwork itself is unchanged (anchored left): '
-    + (hp > oldHp ? 'extend the background to the new right edge' : 'pull in whatever now sits past the right edge')
-    + (fs.existsSync(newTemplate) ? ', or rerun with --template to start from ' + rel(newTemplate) : '') + '.');
+  const swapped = keepArt ? [] : swapTemplateGroups();
+  logoMoved = swapped.includes('aurora-logo');
+  if (swapped.length) {
+    backup = backupPath();
+    notes.push(rel(svgPath) + ': ' + (refit ? 'background refitted to ' : 'resized to ') + W + ' x ' + H + ' mm. Swapped the template groups '
+      + swapped.join(', ') + ' for ' + rel(newTemplate) + '\'s; the rest of the drawing is unchanged (anchored left). The old panel is kept as '
+      + rel(backup) + ': copy back anything you had changed inside those groups.');
+  } else
+    notes.push(rel(svgPath) + ': resized to ' + W + ' x ' + H + ' mm. The artwork itself is unchanged (anchored left)'
+      + (keepArt ? ' (--keep-art)' : ', since it has none of the template\'s background groups at the template\'s scale')
+      + (fs.existsSync(newTemplate) ? '. Fix it by hand or rerun with --template to start from ' + rel(newTemplate) : '') + '.');
+}
+
+// The old panel goes here before groups are swapped or the file replaced, named after the width its art was drawn for.
+function backupPath() {
+  const b = path.join(path.dirname(skinPath), slug + '-' + artHp + 'hp.svg');
+  if (fs.existsSync(b)) fail(rel(b) + ' already exists; move it out of the way to keep the current panel there.');
+  return b;
+}
+
+// Replace the template's background groups in newSvg with the new width's. Only when the drawing keeps them inside the
+// template's own mm-scale group (same transform), so the swapped-in coordinates mean the same thing.
+function swapTemplateGroups() {
+  if (!fs.existsSync(newTemplate)) return [];
+  const tpl = fs.readFileSync(newTemplate, 'utf8');
+  const scaleOf = t => { const g = findGroup(t, 'mm-scale'); return g && (/transform\s*=\s*"([^"]*)"/.exec(t.slice(g.start, t.indexOf('>', g.start))) || [])[1]; };
+  const s = scaleOf(newSvg);
+  if (!s || s.replace(/\s/g, '') !== (scaleOf(tpl) || '').replace(/\s/g, '')) return [];
+  const done = [];
+  for (const id of TEMPLATE_GROUPS) {
+    const from = findGroup(tpl, id), to = findGroup(newSvg, id);
+    if (!from || !to) continue;
+    newSvg = newSvg.slice(0, to.start) + tpl.slice(from.start, from.end) + newSvg.slice(to.end);
+    done.push(id);
+  }
+  return done;
 }
 
 // ---- move things -------------------------------------------------------------------------------------------------
 const dx = center ? (W - oldW) / 2 : 0;
-let moved = 0, recentred = 0;
+// The footer band, below the window frame: labels there flank the logo (LJOMI / SYSTEMS), so they follow it.
+const FOOTER_Y = 122;
+let moved = 0, recentred = 0, footer = 0;
 for (const w of skin.widgets || []) if (dx) { w.x = r3(w.x + dx); moved++; }
 for (const l of skin.labels || []) {
   if (dx) { l.x = r3(l.x + dx); moved++; }
-  else if ((l.align ?? 'center') === 'center' && Math.abs(l.x - oldW / 2) < 0.01) { l.x = r3(W / 2); recentred++; }
+  else if (W !== oldW && (l.align ?? 'center') === 'center' && Math.abs(l.x - oldW / 2) < 0.01) { l.x = r3(W / 2); recentred++; }
+  else if (W !== oldW && logoMoved && l.y >= FOOTER_Y) { l.x = r3(l.x + (W - oldW) / 2); footer++; }
 }
 if (moved) notes.push('shifted ' + moved + ' item(s) right by ' + r3(dx) + ' mm to keep the layout centred.');
+if (footer) notes.push('moved ' + footer + ' footer label(s) by ' + r3((W - oldW) / 2) + ' mm with the logo.');
 if (recentred) notes.push('moved ' + recentred + ' label(s) centred on the old panel to the new centre (' + r3(W / 2) + ' mm).');
 skin.module.hp = hp;
 
@@ -138,8 +189,10 @@ if (fs.existsSync(cppPath)) {
 }
 
 // ---- write -------------------------------------------------------------------------------------------------------
-console.log(slug + ': ' + oldHp + ' HP (' + oldW + ' mm) -> ' + hp + ' HP (' + W + ' mm)' + (dry ? '  [dry run: nothing written]' : ''));
+console.log(slug + ': ' + (refit ? hp + ' HP (' + W + ' mm), artwork drawn for ' + artHp + ' HP' : oldHp + ' HP (' + oldW + ' mm) -> ' + hp + ' HP (' + W + ' mm)')
+  + (dry ? '  [dry run: nothing written]' : ''));
 for (const n of notes) console.log('  ' + n);
+for (const [level, msg] of extentIssues(newSvg, W, { gap: true })) console.log('  ' + level.toUpperCase() + ': ' + msg);
 const writes = [[skinPath, JSON.stringify(skin, null, 2) + '\n'], [svgPath, newSvg]];
 if (backup) writes.unshift([backup, svg]);
 if (cpp) writes.push([cppPath, cpp]);
