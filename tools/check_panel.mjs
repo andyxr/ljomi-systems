@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extentIssues, stripHidden } from './svg_art.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HP = 5.08, H = 128.5; // Eurorack: panels are whole HP wide and 128.5 mm tall
@@ -13,16 +14,6 @@ const fix = process.argv.includes('--fix');
 let files = process.argv.slice(2).filter(a => a !== '--fix');
 if (!files.length)
   files = fs.readdirSync(path.join(root, 'res')).filter(f => f.endsWith('.svg')).map(f => path.join(root, 'res', f));
-
-// Remove hidden groups (display:none), which Rack skips, so their content isn't flagged.
-function stripHidden(svg) {
-  let out = svg, changed = true;
-  while (changed) {
-    changed = false;
-    out = out.replace(/<g\b[^>]*(?:display\s*:\s*none|display="none")[^>]*>(?:(?!<g\b)[\s\S])*?<\/g>/, () => { changed = true; return ''; });
-  }
-  return out;
-}
 
 const RULES = [
   [/<text\b/, 'error', 'contains <text>: Rack ignores it. Convert text to paths (Inkscape: Path > Object to Path).'],
@@ -77,6 +68,7 @@ for (const f of files) {
     const hp = Math.round(w / HP);
     if (Math.abs(w - hp * HP) > 0.05) issues.push(['error', 'width ' + w + ' mm is not a whole number of HP (' + HP + ' mm each).']);
     if (Math.abs(h - H) > 0.05) issues.push(['error', 'height is ' + h + ' mm; expected ' + H + ' mm.']);
+    if (vb.length === 4 && Math.abs(vb[2] - w) < 0.01) issues.push(...extentIssues(raw, +w));
     if (vb.length !== 4 || Math.abs(vb[2] - w) > 0.01 || Math.abs(vb[3] - h) > 0.01)
       issues.push(['warn', 'the viewBox is not in mm (' + (vb.length === 4 ? vb[2] + ' x ' + vb[3] : 'none') + '), so the coordinates an SVG editor shows '
         + 'won\'t match rack-skin-editor\'s. Expected viewBox="0 0 ' + +w + ' ' + +h + '" (1 unit = 1 mm).']);

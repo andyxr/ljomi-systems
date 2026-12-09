@@ -206,56 +206,56 @@
       "type": "output",
       "widget": "McJackIn",
       "id": "VOCT",
-      "x": 179,
+      "x": 176,
       "y": 32.5
     },
     {
       "type": "output",
       "widget": "McJackIn",
       "id": "GATE",
-      "x": 179,
+      "x": 176,
       "y": 61.25
     },
     {
       "type": "output",
       "widget": "McJackIn",
       "id": "TRIG",
-      "x": 179,
+      "x": 176,
       "y": 46.875
     },
     {
       "type": "output",
       "widget": "McJackIn",
       "id": "TOP_VOCT",
-      "x": 163.8,
+      "x": 160.8,
       "y": 32.5
     },
     {
       "type": "output",
       "widget": "McJackIn",
       "id": "TOP_GATE",
-      "x": 163.8,
+      "x": 160.8,
       "y": 61.25
     },
     {
       "type": "output",
       "widget": "McJackIn",
       "id": "TOP_TRIG",
-      "x": 163.8,
+      "x": 160.8,
       "y": 46.875
     },
     {
       "type": "output",
       "widget": "McJackIn",
       "id": "POS",
-      "x": 163.8,
+      "x": 160.8,
       "y": 90
     },
     {
       "type": "output",
       "widget": "McJackIn",
       "id": "EOC",
-      "x": 163.8,
+      "x": 160.8,
       "y": 75.625
     },
     {
@@ -332,21 +332,21 @@
       "type": "param",
       "widget": "McMedKnob",
       "id": "RANGE",
-      "x": 151.36,
+      "x": 148.36,
       "y": 106
     },
     {
       "type": "param",
       "widget": "McMedKnob",
       "id": "OFFSET",
-      "x": 163.8,
+      "x": 160.8,
       "y": 106
     },
     {
       "type": "param",
       "widget": "McTrimpot",
       "id": "MERGE",
-      "x": 179,
+      "x": 176,
       "y": 106
     }
   ],
@@ -377,7 +377,7 @@
     },
     {
       "text": "V/OCT",
-      "x": 179,
+      "x": 176,
       "y": 26.5,
       "size": 2.403,
       "font": "display",
@@ -385,7 +385,7 @@
     },
     {
       "text": "GATE",
-      "x": 179,
+      "x": 176,
       "y": 55.25,
       "size": 2.403,
       "font": "display",
@@ -393,7 +393,7 @@
     },
     {
       "text": "TRIG",
-      "x": 179,
+      "x": 176,
       "y": 40.875,
       "size": 2.403,
       "font": "display",
@@ -401,7 +401,7 @@
     },
     {
       "text": "V/OCT",
-      "x": 163.8,
+      "x": 160.8,
       "y": 26.5,
       "size": 2.403,
       "font": "display",
@@ -409,7 +409,7 @@
     },
     {
       "text": "GATE",
-      "x": 163.8,
+      "x": 160.8,
       "y": 55.25,
       "size": 2.403,
       "font": "display",
@@ -417,7 +417,7 @@
     },
     {
       "text": "TRIG",
-      "x": 163.8,
+      "x": 160.8,
       "y": 40.875,
       "size": 2.403,
       "font": "display",
@@ -425,7 +425,7 @@
     },
     {
       "text": "POS",
-      "x": 163.8,
+      "x": 160.8,
       "y": 84,
       "size": 2.403,
       "font": "display",
@@ -433,7 +433,7 @@
     },
     {
       "text": "EOC",
-      "x": 163.8,
+      "x": 160.8,
       "y": 69.625,
       "size": 2.403,
       "font": "display",
@@ -441,7 +441,7 @@
     },
     {
       "text": "TOP LINE",
-      "x": 163.8,
+      "x": 160.8,
       "y": 22,
       "size": 3.103,
       "font": "display",
@@ -449,7 +449,7 @@
     },
     {
       "text": "POLY",
-      "x": 179,
+      "x": 176,
       "y": 22,
       "size": 3.103,
       "font": "display",
@@ -521,7 +521,7 @@
     },
     {
       "text": "RANGE",
-      "x": 151.36,
+      "x": 148.36,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -529,7 +529,7 @@
     },
     {
       "text": "OFFS",
-      "x": 163.8,
+      "x": 160.8,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -537,7 +537,7 @@
     },
     {
       "text": "MERGE",
-      "x": 179,
+      "x": 176,
       "y": 99.5,
       "size": 2.403,
       "font": "display",

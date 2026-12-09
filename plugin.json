@@ -37,7 +37,7 @@
       "name": "Rekja",
       "description": "Generate CV from an image contour scan",
       "tags": [
-        "Utility"
+        "Visual"
       ],
       "manualUrl": "https://github.com/andyxr/ljomi-systems/blob/main/docs/Rekja.md"
     }
