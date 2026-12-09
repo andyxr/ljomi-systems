@@ -1,0 +1,604 @@
+{
+  "specVersion": 1,
+  "module": {
+    "slug": "Rekja",
+    "name": "Rekja",
+    "hp": 38,
+    "description": "Generate CV from an image contour scan",
+    "tags": [
+      "Utility"
+    ]
+  },
+  "artwork": {
+    "src": "../../res/Rekja.svg",
+    "runtimeLabels": true
+  },
+  "theme": {
+    "fonts": {
+      "display": "res/fonts/Unbounded-Light.ttf",
+      "text": "res/fonts/HankenGrotesk-Medium.ttf"
+    },
+    "colors": {
+      "accent": "#9ee4aa",
+      "dim": "#8b9db3",
+      "byline": "#5f9aa6",
+      "screenFill": "#080f1e",
+      "screenEdge": "#24445a",
+      "title": "#4b5f63"
+    }
+  },
+  "interface": {
+    "params": [
+      {
+        "id": "BUTTON_1",
+        "name": "Button 1",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        }
+      },
+      {
+        "id": "BUTTON_3",
+        "name": "Button 3",
+        "config": {
+          "type": "button"
+        }
+      },
+      {
+        "id": "DIRECTION_KNOB",
+        "name": "Knob 1",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        }
+      },
+      {
+        "id": "BUTTON_4",
+        "name": "Button 4",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "labels": [
+            "Off",
+            "On"
+          ]
+        }
+      },
+      {
+        "id": "RATE_KNOB",
+        "name": "Knob 7",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        }
+      },
+      {
+        "id": "SENSITIVITY_KNOB",
+        "name": "Knob 8",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        }
+      },
+      {
+        "id": "RANGE_KNOB",
+        "name": "Knob 9",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        }
+      },
+      {
+        "id": "OFFSET_KNOB",
+        "name": "Knob 10",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        }
+      },
+      {
+        "id": "MERGE_KNOB",
+        "name": "Knob 12",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 1,
+          "default": 0.5
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "id": "CLOCK_IN",
+        "name": "In 1"
+      },
+      {
+        "id": "RESET_IN",
+        "name": "In 2"
+      },
+      {
+        "id": "PLAY_IN",
+        "name": "In 3"
+      },
+      {
+        "id": "PHASE_IN",
+        "name": "In 4"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "VOCT_POLY_OUT",
+        "name": "Out 1"
+      },
+      {
+        "id": "GATE_POLY_OUT",
+        "name": "Out 2"
+      },
+      {
+        "id": "TRIG_POLY_OUT",
+        "name": "Out 3"
+      },
+      {
+        "id": "VOCT_TOPLINE_MONO_OUT",
+        "name": "Out 5"
+      },
+      {
+        "id": "GATE_TOPLINE_MONO_OUT",
+        "name": "Out 6"
+      },
+      {
+        "id": "TRIG_TOPLINE_MONO_OUT",
+        "name": "Out 7"
+      },
+      {
+        "id": "POS_TOPLINE_MONO_OUT",
+        "name": "Out 8"
+      },
+      {
+        "id": "EOC_TOPLINE_MONO_OUT",
+        "name": "Out 9"
+      }
+    ],
+    "lights": []
+  },
+  "widgets": [
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "VOCT_POLY_OUT",
+      "x": 179.8,
+      "y": 32.5
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "GATE_POLY_OUT",
+      "x": 179.8,
+      "y": 61.25
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "TRIG_POLY_OUT",
+      "x": 179.8,
+      "y": 46.875
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "VOCT_TOPLINE_MONO_OUT",
+      "x": 162.6,
+      "y": 32.5
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "GATE_TOPLINE_MONO_OUT",
+      "x": 162.6,
+      "y": 61.25
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "TRIG_TOPLINE_MONO_OUT",
+      "x": 162.6,
+      "y": 46.875
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "POS_TOPLINE_MONO_OUT",
+      "x": 162.6,
+      "y": 90
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "EOC_TOPLINE_MONO_OUT",
+      "x": 162.6,
+      "y": 75.625
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "CLOCK_IN",
+      "x": 12.8,
+      "y": 105.5
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "RESET_IN",
+      "x": 34.8,
+      "y": 105.5
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "PLAY_IN",
+      "x": 54.8,
+      "y": 105.5
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "PHASE_IN",
+      "x": 65.8,
+      "y": 105.5
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "BUTTON_1",
+      "x": 47.3,
+      "y": 105.5
+    },
+    {
+      "type": "param",
+      "widget": "McButtonSmallMomentary",
+      "id": "BUTTON_3",
+      "x": 27.3,
+      "y": 105.5
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "DIRECTION_KNOB",
+      "x": 101.3,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "BUTTON_4",
+      "x": 84.3,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "RATE_KNOB",
+      "x": 113.5,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "SENSITIVITY_KNOB",
+      "x": 132.2,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "RANGE_KNOB",
+      "x": 150.9,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "OFFSET_KNOB",
+      "x": 162.6,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McTrimpot",
+      "id": "MERGE_KNOB",
+      "x": 179.8,
+      "y": 106
+    }
+  ],
+  "labels": [
+    {
+      "text": "REKJA",
+      "x": 96.52,
+      "y": 10,
+      "size": 6.003,
+      "font": "display",
+      "color": "@title"
+    },
+    {
+      "text": "LJOMI",
+      "x": 86.3,
+      "y": 125,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "SYSTEMS",
+      "x": 109.3,
+      "y": 125,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "V/OCT",
+      "x": 179.8,
+      "y": 26.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "GATE",
+      "x": 179.8,
+      "y": 55.25,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "TRIG",
+      "x": 179.8,
+      "y": 40.875,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "V/OCT",
+      "x": 162.6,
+      "y": 26.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "GATE",
+      "x": 162.6,
+      "y": 55.25,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "TRIG",
+      "x": 162.6,
+      "y": 40.875,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "POS",
+      "x": 162.6,
+      "y": 84,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "EOC",
+      "x": 162.6,
+      "y": 69.625,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "TOP LINE",
+      "x": 162.6,
+      "y": 22,
+      "size": 3.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "POLY",
+      "x": 179.8,
+      "y": 22,
+      "size": 3.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "CLOCK",
+      "x": 12.8,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "RESET",
+      "x": 31.588,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "PLAY",
+      "x": 51.587,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "PHASE",
+      "x": 65.8,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "DIR",
+      "x": 101.3,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "QUANT",
+      "x": 84.3,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "RATE",
+      "x": 113.5,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "SENS",
+      "x": 132.2,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "RANGE",
+      "x": 150.9,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "OFFS",
+      "x": 162.6,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "MERGE",
+      "x": 179.8,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    }
+  ],
+  "editor": {
+    "grid": 0.5,
+    "snap": true,
+    "groups": [
+      [
+        "output:GATE_POLY_OUT[0]",
+        "label:4"
+      ],
+      [
+        "output:TRIG_POLY_OUT[0]",
+        "label:5"
+      ],
+      [
+        "output:TRIG_TOPLINE_MONO_OUT[0]",
+        "label:8"
+      ],
+      [
+        "output:POS_TOPLINE_MONO_OUT[0]",
+        "label:9"
+      ],
+      [
+        "label:7",
+        "output:GATE_TOPLINE_MONO_OUT[0]"
+      ],
+      [
+        "label:10",
+        "output:EOC_TOPLINE_MONO_OUT[0]"
+      ],
+      [
+        "label:6",
+        "output:VOCT_TOPLINE_MONO_OUT[0]"
+      ],
+      [
+        "param:BUTTON_1[0]",
+        "input:PLAY_IN[0]"
+      ],
+      [
+        "param:BUTTON_3[0]",
+        "input:RESET_IN[0]"
+      ],
+      [
+        "label:18",
+        "param:BUTTON_4[0]"
+      ],
+      [
+        "label:16",
+        "input:PHASE_IN[0]"
+      ],
+      [
+        "param:DIRECTION_KNOB[0]",
+        "label:17"
+      ],
+      [
+        "label:22",
+        "param:OFFSET_KNOB[0]"
+      ],
+      [
+        "label:23",
+        "param:MERGE_KNOB[0]"
+      ],
+      [
+        "label:20",
+        "param:SENSITIVITY_KNOB[0]"
+      ],
+      [
+        "label:21",
+        "param:RANGE_KNOB[0]"
+      ],
+      [
+        "label:19",
+        "param:RATE_KNOB[0]"
+      ],
+      [
+        "output:VOCT_POLY_OUT[0]",
+        "label:3"
+      ]
+    ]
+  },
+  "componentLibrary": "../components.json"
+}

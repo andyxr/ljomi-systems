@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.05mm" height="6.05mm" viewBox="0 0 6.05 6.05">
+  <title>MacOS8 Trimpot — stationary bezel</title>
+  <defs>
+    <linearGradient id="platinum-bezel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#f8f7f5"/>
+      <stop offset="1" stop-color="#77787c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="3.025" cy="3.025" r="2.975" fill="#45464b"/>
+  <circle cx="3.025" cy="3.025" r="2.79" fill="url(#platinum-bezel)"/>
+  <circle cx="3.025" cy="3.025" r="2.435" fill="#66676c"/>
+  <circle cx="3.025" cy="3.025" r="2.385" fill="#737479"/>
+</svg>

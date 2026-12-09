@@ -119,6 +119,17 @@
       ],
       "footprint": 6.5,
       "shadow": false
+    },
+    "McTrimpot": {
+      "type": "knob",
+      "svg": "res/components/McTrimpot2.svg",
+      "below": [
+        "res/components/McTrimpot2_bg.svg"
+      ],
+      "footprint": 6.05,
+      "minAngle": -135,
+      "maxAngle": 135,
+      "shadow": false
     }
   }
 }
