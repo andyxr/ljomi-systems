@@ -1,0 +1,622 @@
+{
+  "specVersion": 1,
+  "module": {
+    "slug": "Rekja",
+    "name": "Rekja",
+    "hp": 37,
+    "description": "Generate CV from an image contour scan",
+    "tags": [
+      "Utility"
+    ]
+  },
+  "artwork": {
+    "src": "../../res/Rekja.svg",
+    "runtimeLabels": true
+  },
+  "theme": {
+    "fonts": {
+      "display": "res/fonts/Unbounded-Light.ttf",
+      "text": "res/fonts/HankenGrotesk-Medium.ttf"
+    },
+    "colors": {
+      "accent": "#9ee4aa",
+      "dim": "#8b9db3",
+      "byline": "#5f9aa6",
+      "screenFill": "#080f1e",
+      "screenEdge": "#24445a",
+      "title": "#4b5f63"
+    }
+  },
+  "interface": {
+    "params": [
+      {
+        "id": "PLAY",
+        "name": "Play",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "labels": [
+            "Stopped",
+            "Playing"
+          ]
+        }
+      },
+      {
+        "id": "RESET",
+        "name": "Reset",
+        "config": {
+          "type": "button"
+        }
+      },
+      {
+        "id": "DIR",
+        "name": "Scan direction",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 3,
+          "default": 0,
+          "labels": [
+            "Left to right",
+            "Right to left",
+            "Top to bottom",
+            "Bottom to top"
+          ]
+        }
+      },
+      {
+        "id": "QUANT",
+        "name": "Quantize",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "labels": [
+            "Off (glide)",
+            "On (scale)"
+          ]
+        }
+      },
+      {
+        "id": "RATE",
+        "name": "Rate (scan length)",
+        "config": {
+          "type": "param",
+          "min": -2,
+          "max": 7,
+          "default": 3,
+          "unit": " s",
+          "displayBase": 2
+        }
+      },
+      {
+        "id": "SENS",
+        "name": "Edge sensitivity",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "unit": "%",
+          "displayMultiplier": 100
+        }
+      },
+      {
+        "id": "RANGE",
+        "name": "Pitch range",
+        "config": {
+          "type": "param",
+          "min": 1,
+          "max": 8,
+          "default": 3,
+          "unit": " oct"
+        }
+      },
+      {
+        "id": "OFFSET",
+        "name": "Pitch offset (bottom of the image)",
+        "config": {
+          "type": "param",
+          "min": -4,
+          "max": 4,
+          "default": -1,
+          "unit": " V"
+        }
+      },
+      {
+        "id": "MERGE",
+        "name": "Merge distance",
+        "config": {
+          "type": "param",
+          "min": 0,
+          "max": 5,
+          "default": 1.5,
+          "unit": "%"
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "id": "CLOCK",
+        "name": "Clock"
+      },
+      {
+        "id": "RESET",
+        "name": "Reset trigger"
+      },
+      {
+        "id": "PLAY",
+        "name": "Play/stop trigger"
+      },
+      {
+        "id": "PHASE",
+        "name": "Phase (0-10 V scans the image; overrides the clock)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "VOCT",
+        "name": "Poly V/oct"
+      },
+      {
+        "id": "GATE",
+        "name": "Poly gate"
+      },
+      {
+        "id": "TRIG",
+        "name": "Poly trigger"
+      },
+      {
+        "id": "TOP_VOCT",
+        "name": "Top line V/oct"
+      },
+      {
+        "id": "TOP_GATE",
+        "name": "Top line gate"
+      },
+      {
+        "id": "TOP_TRIG",
+        "name": "Top line trigger"
+      },
+      {
+        "id": "POS",
+        "name": "Scan position"
+      },
+      {
+        "id": "EOC",
+        "name": "End of scan"
+      }
+    ],
+    "lights": []
+  },
+  "widgets": [
+    {
+      "type": "display",
+      "widget": "ScanDisplay",
+      "id": "SCAN_DISPLAY",
+      "x": 6.65,
+      "y": 25.09,
+      "w": 145.77,
+      "h": 69.79
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "VOCT",
+      "x": 179,
+      "y": 32.5
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "GATE",
+      "x": 179,
+      "y": 61.25
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "TRIG",
+      "x": 179,
+      "y": 46.875
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "TOP_VOCT",
+      "x": 163.8,
+      "y": 32.5
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "TOP_GATE",
+      "x": 163.8,
+      "y": 61.25
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "TOP_TRIG",
+      "x": 163.8,
+      "y": 46.875
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "POS",
+      "x": 163.8,
+      "y": 90
+    },
+    {
+      "type": "output",
+      "widget": "McJackIn",
+      "id": "EOC",
+      "x": 163.8,
+      "y": 75.625
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "CLOCK",
+      "x": 10.26,
+      "y": 105.5
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "RESET",
+      "x": 32.26,
+      "y": 105.5
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "PLAY",
+      "x": 52.26,
+      "y": 105.5
+    },
+    {
+      "type": "input",
+      "widget": "McJackIn",
+      "id": "PHASE",
+      "x": 63.26,
+      "y": 105.5
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "PLAY",
+      "x": 44.76,
+      "y": 105.5
+    },
+    {
+      "type": "param",
+      "widget": "McButtonSmallMomentary",
+      "id": "RESET",
+      "x": 24.76,
+      "y": 105.5
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "DIR",
+      "x": 98.76,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "MacButtonSmall",
+      "id": "QUANT",
+      "x": 81.76,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "RATE",
+      "x": 110.96,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "SENS",
+      "x": 129.66,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "RANGE",
+      "x": 151.36,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "OFFSET",
+      "x": 163.8,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McTrimpot",
+      "id": "MERGE",
+      "x": 179,
+      "y": 106
+    }
+  ],
+  "labels": [
+    {
+      "text": "REKJA",
+      "x": 93.98,
+      "y": 10,
+      "size": 6.003,
+      "font": "display",
+      "color": "@title"
+    },
+    {
+      "text": "LJOMI",
+      "x": 83.76,
+      "y": 125,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "SYSTEMS",
+      "x": 106.76,
+      "y": 125,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "V/OCT",
+      "x": 179,
+      "y": 26.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "GATE",
+      "x": 179,
+      "y": 55.25,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "TRIG",
+      "x": 179,
+      "y": 40.875,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "V/OCT",
+      "x": 163.8,
+      "y": 26.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "GATE",
+      "x": 163.8,
+      "y": 55.25,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "TRIG",
+      "x": 163.8,
+      "y": 40.875,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "POS",
+      "x": 163.8,
+      "y": 84,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "EOC",
+      "x": 163.8,
+      "y": 69.625,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "TOP LINE",
+      "x": 163.8,
+      "y": 22,
+      "size": 3.103,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "POLY",
+      "x": 179,
+      "y": 22,
+      "size": 3.103,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "CLOCK",
+      "x": 10.26,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "RESET",
+      "x": 29.048,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "PLAY",
+      "x": 49.047,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "PHASE",
+      "x": 63.26,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "DIR",
+      "x": 98.76,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "QUANT",
+      "x": 81.76,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "SCAN LEN",
+      "x": 110.96,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "SENS",
+      "x": 129.66,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "RANGE",
+      "x": 151.36,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "OFFS",
+      "x": 163.8,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "MERGE",
+      "x": 179,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    }
+  ],
+  "editor": {
+    "grid": 0.5,
+    "snap": true,
+    "groups": [
+      [
+        "output:GATE[0]",
+        "label:4"
+      ],
+      [
+        "output:TRIG[0]",
+        "label:5"
+      ],
+      [
+        "output:TOP_TRIG[0]",
+        "label:8"
+      ],
+      [
+        "output:POS[0]",
+        "label:9"
+      ],
+      [
+        "label:7",
+        "output:TOP_GATE[0]"
+      ],
+      [
+        "label:10",
+        "output:EOC[0]"
+      ],
+      [
+        "label:6",
+        "output:TOP_VOCT[0]"
+      ],
+      [
+        "param:PLAY[0]",
+        "input:PLAY[0]"
+      ],
+      [
+        "param:RESET[0]",
+        "input:RESET[0]"
+      ],
+      [
+        "label:18",
+        "param:QUANT[0]"
+      ],
+      [
+        "label:16",
+        "input:PHASE[0]"
+      ],
+      [
+        "param:DIR[0]",
+        "label:17"
+      ],
+      [
+        "label:22",
+        "param:OFFSET[0]"
+      ],
+      [
+        "label:23",
+        "param:MERGE[0]"
+      ],
+      [
+        "label:20",
+        "param:SENS[0]"
+      ],
+      [
+        "label:21",
+        "param:RANGE[0]"
+      ],
+      [
+        "output:VOCT[0]",
+        "label:3"
+      ]
+    ]
+  },
+  "componentLibrary": "../components.json"
+}

@@ -8,6 +8,7 @@ Modules for VCV Rack 2 by [Ljomi Systems](https://ljomi-systems.com).
 |---|---|---|
 | **Tracker** | Six-lane stem player with Traktor-style Flux effects: roll, reverse, tape stop and stutter that drop back exactly in time | [docs/Tracker.md](docs/Tracker.md) |
 | **Vol** | Six synced stems driven by one gate input: each gate plays an effect on a random lane that would actually be heard, then drops back in time | [docs/Vol.md](docs/Vol.md) |
+| **Rekja** | Image scanner: a scan line sweeps across a picture and every edge it crosses becomes a voice, with poly V/oct, gate and trigger outputs plus a mono line for the skyline | [docs/Rekja.md](docs/Rekja.md) |
 
 ### Tracker
 
@@ -16,6 +17,10 @@ Modules for VCV Rack 2 by [Ljomi Systems](https://ljomi-systems.com).
 ### Vol
 
 ![Vol panel](docs/images/vol/panel.png)
+
+### Rekja
+
+![Rekja panel](docs/images/rekja/panel.png)
 
 ## Development
 
@@ -59,13 +64,16 @@ One folder per module, shared code in `common`:
   `Chain.hpp` the expander chaining, `Tracker.cpp` the module and widgets
 - `src/vol/`: Vol. `VolEngine.hpp` is the look-ahead loudness check and gate routing (no Rack dependency,
   unit-tested), `Vol.cpp` the module and widgets; it reuses Tracker's lane engine from `src/tracker/`
+- `src/rekja/`: Rekja. `ScanEngine.hpp` is the edge tracing, scanning and voice allocation (no Rack dependency,
+  unit-tested), `Rekja.cpp` the module and screen. `ImageDecode.cpp` wraps
+  [stb_image](https://github.com/nothings/stb) (public domain / MIT)
 - `tools/tracker/`: Tracker's panel pipeline. `layout.json` is the single source of truth for panel geometry;
   `node tools/tracker/gen_panel.mjs` regenerates `src/tracker/Layout.hpp` and the design template,
   `node tools/tracker/preview_panel.mjs` renders the panel as Rack will show it, and
   `node tools/tracker/skin_to_layout.mjs` copies moves made in rack-skin-editor into `layout.json`
 - `design/<module>/<Module>.skin.json`: each module's skin (interface, placement, theme, labels) for rack-skin-editor.
-  `node tools/gen_skin.mjs design/vol/Vol.skin.json` regenerates Vol's `src/vol/VolSkin.hpp`; Tracker's skin is a
-  checked description only
+  `node tools/gen_skin.mjs design/vol/Vol.skin.json` regenerates Vol's `src/vol/VolSkin.hpp` (likewise Rekja's
+  `src/rekja/RekjaSkin.hpp`); Tracker's skin is a checked description only
 - `design/tracker/`: Tracker's panel design template and re-skinning guide
 - `tests/<module>/`: offline tests, all run by `tests/run.sh`
 

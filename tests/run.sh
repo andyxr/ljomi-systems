@@ -15,6 +15,13 @@ g++ -std=c++11 -fsyntax-only -Wall -Wextra -Wno-unused-parameter -Wsuggest-overr
 g++ -std=c++17 -O2 -Wall -Isrc tests/vol/vol_test.cpp -o tests/out/vol_test
 ./tests/out/vol_test
 
+# Rekja: image -> edges -> polylines -> crossings -> CV voices. Renders pictures and WAVs to tests/out/rekja_*.
+# stb_image_write is third-party: its own TU, no warnings.
+g++ -c -O2 -w -Idep/Rack-SDK/dep/include tests/rekja/stbw_impl.cpp -o tests/out/stbw_impl.o
+g++ -std=c++11 -O2 -Wall -Isrc -Idep/Rack-SDK/dep/include -c src/rekja/ImageDecode.cpp -o tests/out/rekja_decode.o
+g++ -std=c++11 -O2 -Wall -Isrc -Idep/Rack-SDK/dep/include tests/rekja/rekja_test.cpp tests/out/rekja_decode.o tests/out/stbw_impl.o -o tests/out/rekja_test
+./tests/out/rekja_test
+
 # Component library: gen_skin's C++ for the plugin's own controls (every control type) builds against the Rack SDK.
 node tools/gen_skin.mjs --components=tests/common/components.json --out=tests/out/CustomComponents.hpp
 g++ -std=c++11 -fsyntax-only -Wall -Wextra -Wno-unused-parameter -Wsuggest-override -D_USE_MATH_DEFINES -Isrc -Itests/out -Idep/Rack-SDK/include -Idep/Rack-SDK/dep/include tests/common/components_compile.cpp

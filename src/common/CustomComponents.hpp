@@ -134,3 +134,14 @@ struct McButtonSmallMomentary : app::SvgSwitch {
 		shadow->opacity = 0.f;
 	}
 };
+
+// knob
+struct McTrimpot : app::SvgKnob {
+	McTrimpot() {
+		minAngle = -2.35619f; // -135 degrees
+		maxAngle = 2.35619f; // 135 degrees
+		setSvg(Svg::load(asset::plugin(pluginInstance, "res/components/McTrimpot2.svg")));
+		fb->addChildBelow(customcomponents::layer("res/components/McTrimpot2_bg.svg", box.size), tw);
+		shadow->opacity = 0.f;
+	}
+};

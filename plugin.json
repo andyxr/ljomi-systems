@@ -31,6 +31,15 @@
         "Sampler"
       ],
       "manualUrl": "https://github.com/andyxr/ljomi-systems/blob/main/docs/Vol.md"
+    },
+    {
+      "slug": "Rekja",
+      "name": "Rekja",
+      "description": "Generate CV from an image contour scan",
+      "tags": [
+        "Utility"
+      ],
+      "manualUrl": "https://github.com/andyxr/ljomi-systems/blob/main/docs/Rekja.md"
     }
   ]
 }

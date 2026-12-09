@@ -1,0 +1,381 @@
+// Rekja engine tests (no Rack): image -> edges -> polylines -> crossings -> CV voices. Run: sh tests/run.sh
+// Extra images: tests/out/rekja_test.exe photo.jpg [more.png ...]
+// Writes per image to tests/out/: scan_<name>.png (top: image + polylines, bottom: voice channels over one scan)
+// and scan_<name>_mono.wav (skyline, unquantised glide) / scan_<name>_poly.wav (8 voices, quantised to C major).
+#include "rekja/ScanEngine.hpp"
+#include "rekja/ImageDecode.hpp"
+#include "stb_image_write.h"
+#include <chrono>
+#include <cstdio>
+#include <string>
+
+using namespace scan;
+
+static int failures = 0;
+#define CHECK(cond)                                                          \
+	do {                                                                     \
+		if (!(cond)) {                                                       \
+			std::printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond);      \
+			failures++;                                                      \
+		}                                                                    \
+	} while (0)
+
+static const int SR = 48000;
+static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+
+static void writeWav(const std::string& path, const std::vector<float>& m) {
+	FILE* f = std::fopen(path.c_str(), "wb");
+	if (!f) return;
+	auto u32 = [&](uint32_t v) { std::fwrite(&v, 4, 1, f); };
+	auto u16 = [&](uint16_t v) { std::fwrite(&v, 2, 1, f); };
+	uint32_t bytes = (uint32_t) m.size() * 2;
+	std::fwrite("RIFF", 1, 4, f); u32(36 + bytes); std::fwrite("WAVEfmt ", 1, 8, f);
+	u32(16); u16(1); u16(1); u32(SR); u32(SR * 2); u16(2); u16(16);
+	std::fwrite("data", 1, 4, f); u32(bytes);
+	for (float v : m) {
+		int16_t q = (int16_t) std::lround(std::max(-1.f, std::min(1.f, v)) * 32767.f);
+		std::fwrite(&q, 2, 1, f);
+	}
+	std::fclose(f);
+}
+
+// --- tiny RGB canvas ------------------------------------------------------------------------------------------
+struct Canvas {
+	int w, h;
+	std::vector<uint8_t> px;
+	Canvas(int w, int h) : w(w), h(h), px((size_t) w * h * 3, 0) {}
+	void set(int x, int y, const uint8_t* c, float a = 1.f) {
+		if (x < 0 || y < 0 || x >= w || y >= h) return;
+		uint8_t* p = &px[((size_t) y * w + x) * 3];
+		for (int i = 0; i < 3; i++) p[i] = (uint8_t) (p[i] + (c[i] - p[i]) * a);
+	}
+	void line(float x0, float y0, float x1, float y1, const uint8_t* c) {
+		int n = (int) std::ceil(std::max(std::fabs(x1 - x0), std::fabs(y1 - y0))) + 1;
+		for (int i = 0; i <= n; i++) {
+			float t = (float) i / n;
+			set((int) (x0 + (x1 - x0) * t), (int) (y0 + (y1 - y0) * t), c);
+		}
+	}
+};
+static void hue(int i, uint8_t* c) {
+	float hh = std::fmod(i * 0.61803f, 1.f) * 6.f, f = hh - std::floor(hh);
+	float rgb[6][3] = {{1, f, 0}, {1 - f, 1, 0}, {0, 1, f}, {0, 1 - f, 1}, {f, 0, 1}, {1, 0, 1 - f}};
+	for (int k = 0; k < 3; k++) c[k] = (uint8_t) (60 + 195 * rgb[(int) hh % 6][k]);
+}
+
+// --- synthetic skyline -----------------------------------------------------------------------------------------
+static std::vector<uint8_t> makeSkyline(int w, int h) {
+	std::vector<uint8_t> img((size_t) w * h * 3);
+	uint32_t rng = 7;
+	auto rnd = [&]() { rng = rng * 1664525u + 1013904223u; return (rng >> 8) / 16777216.f; };
+	std::vector<float> lum((size_t) w * h);
+	for (int y = 0; y < h; y++)
+		for (int x = 0; x < w; x++) {
+			float sky = 0.75f - 0.35f * y / h;
+			float hill = h * (0.55f + 0.08f * std::sin(x * 0.012f) + 0.04f * std::sin(x * 0.031f + 1.f));
+			lum[(size_t) y * w + x] = y > hill ? 0.45f : sky;
+		}
+	int x = 10;
+	while (x < w - 20) {
+		int bw = 25 + (int) (rnd() * 60), top = (int) (h * (0.15f + 0.5f * rnd()));
+		float shade = 0.08f + 0.25f * rnd();
+		bool spire = rnd() < 0.3f, stepped = rnd() < 0.35f;
+		for (int yy = std::max(0, top - (spire ? 40 : 0)); yy < h; yy++)
+			for (int xx = x; xx < std::min(w, x + bw); xx++) {
+				int rel = xx - x;
+				if (spire && yy < top && std::abs(rel - bw / 2) > (yy - (top - 40)) * bw / 80) continue;
+				if (stepped && yy < top + 20 && (rel < bw / 4 || rel > bw * 3 / 4)) continue;
+				float v = shade;
+				if (yy > top + 25 && (rel % 9) > 4 && ((yy - top) % 14) > 8) v += 0.2f; // windows
+				lum[(size_t) yy * w + xx] = v;
+			}
+		x += bw + (int) (rnd() * 15);
+	}
+	for (size_t i = 0; i < lum.size(); i++) {
+		float v = lum[i] + (rnd() - 0.5f) * 0.03f;
+		uint8_t q = (uint8_t) std::max(0.f, std::min(255.f, v * 255.f));
+		img[i * 3] = img[i * 3 + 1] = img[i * 3 + 2] = q;
+	}
+	return img;
+}
+
+// --- one image through the whole pipeline -----------------------------------------------------------------------
+struct Result {
+	Scene scene;
+	double msGray, msScene, nsPerEval;
+	float avgCross, maxCross;
+};
+
+static Result run(const std::string& name, const uint8_t* px, int w, int h, int ch, const SceneParams& sp, float scanSec) {
+	Result r;
+	double t0 = now();
+	Gray g = toGray(px, w, h, ch, 640);
+	double t1 = now();
+	r.scene = buildScene(g, sp);
+	double t2 = now();
+	r.msGray = (t1 - t0) * 1e3;
+	r.msScene = (t2 - t1) * 1e3;
+	const Scene& sc = r.scene;
+
+	// Crossing statistics and the cost of one audio-thread evaluation (crossings + voice update).
+	Crossing cr[16];
+	Voices bench;
+	double sum = 0;
+	int mx = 0;
+	const int N = 1000000;
+	double b0 = now();
+	for (int i = 0; i < N; i++) {
+		int n = sc.crossings((i % 48000) / 48000.f, cr, 16);
+		bench.update(cr, n);
+		sum += n;
+		mx = std::max(mx, n);
+	}
+	r.nsPerEval = (now() - b0) * 1e9 / N;
+	r.avgCross = (float) (sum / N);
+	r.maxCross = (float) mx;
+
+	// Picture: image + polylines on top, voice channels (pitch = height) below.
+	Canvas cv(g.w, g.h * 2 + 4);
+	for (int y = 0; y < g.h; y++)
+		for (int x = 0; x < g.w; x++) {
+			uint8_t v = (uint8_t) (g.at(x, y) * 255.f * 0.4f);
+			uint8_t c[3] = {v, v, v};
+			cv.set(x, y, c);
+		}
+	for (size_t li = 0; li < sc.lines.size(); li++) {
+		uint8_t c[3];
+		hue((int) li, c);
+		const auto& p = sc.lines[li].pts;
+		for (size_t i = 1; i < p.size(); i++)
+			cv.line(p[i - 1].x * g.w, p[i - 1].y * g.h, p[i].x * g.w, p[i].y * g.h, c);
+	}
+	Voices vp;
+	int oy = g.h + 4;
+	for (int x = 0; x < g.w; x++) {
+		for (int s = 0; s < 4; s++) { // several updates per pixel column, like the audio thread would
+			int n = sc.crossings((x + s / 4.f) / g.w, cr, 16);
+			vp.update(cr, n);
+		}
+		for (int ch = 0; ch < vp.channels; ch++) {
+			if (!vp.gate[ch]) continue;
+			uint8_t c[3];
+			hue(ch * 3 + 1, c);
+			cv.set(x, oy + (int) (vp.y[ch] * g.h), c);
+			cv.set(x, oy + (int) (vp.y[ch] * g.h) + 1, c);
+		}
+		int n = sc.crossings((x + 0.5f) / g.w, cr, 16);
+		if (n) {
+			uint8_t wht[3] = {255, 255, 255};
+			cv.set(x, oy + (int) (cr[0].y * g.h) - 2, wht, 0.6f); // mono skyline, just above
+		}
+	}
+	stbi_write_png(("tests/out/rekja_" + name + ".png").c_str(), cv.w, cv.h, 3, cv.px.data(), cv.w * 3);
+
+	// Audio: one scan of scanSec seconds.
+	int frames = (int) (scanSec * SR);
+	std::vector<float> mono(frames), poly(frames);
+	Voices v;
+	float phM = 0.f, envM = 0.f, glideV = 0.f;
+	float ph[16] = {}, env[16] = {}, dec[16] = {};
+	for (int i = 0; i < frames; i++) {
+		float x = (float) i / frames;
+		int n = sc.crossings(x, cr, 16);
+		// mono skyline: continuous pitch, 2 octaves from C3
+		if (n) glideV = pitchOf(cr[0].y, 2.f, -1.f);
+		envM += ((n ? 1.f : 0.f) - envM) * 0.002f;
+		phM += 261.63f * std::pow(2.f, glideV) / SR;
+		phM -= std::floor(phM);
+		mono[i] = 0.3f * envM * std::sin(2 * 3.14159265f * phM);
+		// poly: 8 voices, quantised, plucked on trigger, thickness -> level
+		v.update(cr, n);
+		float out = 0.f;
+		for (int ch = 0; ch < v.channels; ch++) {
+			if (v.trig[ch]) { env[ch] = 1.f; dec[ch] = 1.f; }
+			float target = v.gate[ch] ? 0.25f : 0.f;
+			dec[ch] *= 0.99985f;
+			env[ch] += (std::max(target, dec[ch] * (v.gate[ch] ? 1.f : 0.f)) - env[ch]) * 0.003f;
+			float hz = 261.63f * std::pow(2.f, quantize(pitchOf(v.y[ch], 3.f, -1.f), 0xAB5));
+			ph[ch] += hz / SR;
+			ph[ch] -= std::floor(ph[ch]);
+			float tri = 4.f * std::fabs(ph[ch] - 0.5f) - 1.f;
+			out += env[ch] * (0.4f + 0.6f * v.thickness[ch]) * tri;
+		}
+		poly[i] = 0.12f * out;
+	}
+	writeWav("tests/out/rekja_" + name + "_mono.wav", mono);
+	writeWav("tests/out/rekja_" + name + "_poly.wav", poly);
+
+	std::printf("%-14s %4dx%-4d lines %4zu  segs %5zu  crossings avg %.1f max %.0f  | gray %.1f ms  scene %.1f ms  eval %.0f ns\n",
+	            name.c_str(), g.w, g.h, sc.lines.size(), sc.segs.size(), r.avgCross, r.maxCross, r.msGray, r.msScene, r.nsPerEval);
+	return r;
+}
+
+// --- checks -----------------------------------------------------------------------------------------------------
+static void testQuantize() {
+	CHECK(std::fabs(quantize(1.f / 12.f, 0xAB5) - 0.f) < 1e-6f || std::fabs(quantize(1.f / 12.f, 0xAB5) - 2.f / 12.f) < 1e-6f);
+	CHECK(std::fabs(quantize(5.9f / 12.f, 0xAB5) - 5.f / 12.f) < 1e-6f);
+	CHECK(std::fabs(quantize(-0.4f / 12.f, 0xAB5)) < 1e-6f);
+	CHECK(std::fabs(quantize(1.f + 10.6f / 12.f, 0xAB5) - (1.f + 11.f / 12.f)) < 1e-6f);
+}
+
+static void testSynthetic() {
+	// White horizontal bar 40 px tall on black: two edges -> two crossings, a near-vertical side never crosses.
+	int w = 200, h = 100;
+	std::vector<uint8_t> px((size_t) w * h, 0);
+	for (int y = 30; y < 70; y++)
+		for (int x = 40; x < 160; x++) px[(size_t) y * w + x] = 255;
+	Scene sc = buildScene(toGray(px.data(), w, h, 1, 640), SceneParams());
+	Crossing cr[16];
+	int n = sc.crossings(0.5f, cr, 16);
+	CHECK(n == 2);
+	if (n == 2) {
+		CHECK(std::fabs(cr[0].y * h - 30.f) < 1.5f);
+		CHECK(std::fabs(cr[1].y * h - 70.f) < 1.5f);
+	}
+	CHECK(sc.crossings(0.1f, cr, 16) == 0); // left of the bar
+	// Voices: a contour keeps its channel for as long as it is under the scan line.
+	Voices v;
+	v.update(cr, n);
+	int c0 = -1;
+	for (int ch = 0; ch < v.channels; ch++) if (v.gate[ch] && v.trig[ch] && std::fabs(v.y[ch] - cr[0].y) < 1e-6f) c0 = ch;
+	CHECK(c0 >= 0);
+	n = sc.crossings(0.6f, cr, 16);
+	v.update(cr, n);
+	CHECK(c0 >= 0 && v.gate[c0] && !v.trig[c0]);
+	n = sc.crossings(0.95f, cr, 16);
+	v.update(cr, n);
+	for (int ch = 0; ch < v.channels; ch++) CHECK(!v.gate[ch]);
+}
+
+static bool loadFile(const char* path, Rgba& img) {
+	FILE* f = std::fopen(path, "rb");
+	if (!f) return false;
+	std::vector<uint8_t> b;
+	uint8_t buf[65536];
+	size_t n;
+	while ((n = std::fread(buf, 1, sizeof buf, f)) > 0) b.insert(b.end(), buf, buf + n);
+	std::fclose(f);
+	return decodeImage(b.data(), b.size(), img);
+}
+
+static void testLineAngles(const Scene& sc) {
+	// Scanline's test card (800x600): 8 horizontal 3-px strokes at y = 80 + 60k for x in 40..240.
+	Crossing cr[16];
+	int n = sc.crossings(140.f / 800.f, cr, 16);
+	int found = 0;
+	for (int i = 0; i < n; i++) {
+		if (cr[i].y < 60.f / 600.f) continue; // the "HORIZONTAL" caption
+		int k = (int) std::lround((cr[i].y * 600.f - 80.f) / 60.f);
+		CHECK(k >= 0 && k < 8 && std::fabs(cr[i].y * 600.f - (80.f + 60.f * k)) < 3.f);
+		found++;
+	}
+	CHECK(found == 8); // one crossing per stroke: its two edges merge
+	// Vertical strokes (x = 300..500) never sound between their end caps.
+	CHECK(sc.crossings(320.f / 800.f, cr, 16) == 0);
+	// 45-degree strokes do.
+	CHECK(sc.crossings(700.f / 800.f, cr, 16) >= 3);
+}
+
+// Top-to-bottom scans use the image turned a quarter: the horizontal strokes of the test card become crossings of
+// a horizontal scan line that rise in pitch from left to right; the vertical strokes now sound.
+static void testVertical(const Rgba& img) {
+	ScanSet s;
+	buildScanSet(s, toGray(img.px.data(), img.w, img.h, 4, 1024), SceneParams());
+	Crossing cr[16];
+	// Scan line at y = 300 (between the stroke ends at 80 and 500): the 6 vertical strokes at x = 300..500.
+	const float x = ScanSet::sceneX(DIR_TOP_BOTTOM, 300.f / 600.f);
+	int n = s.scene(DIR_TOP_BOTTOM).crossings(x, cr, 16);
+	int found = 0;
+	for (int i = 0; i < n; i++) {
+		const float ox = (1.f - cr[i].y) * 800.f; // back to the original x
+		if (ox > 280.f && ox < 520.f) {			int k = (int) std::lround((ox - 300.f) / 40.f);
+			CHECK(k >= 0 && k < 6 && std::fabs(ox - (300.f + 40.f * k)) < 3.f);
+			found++;
+		}
+	}
+	CHECK(found == 6);
+	// Crossings come out top first = highest pitch = rightmost.
+	for (int i = 1; i < n; i++) CHECK(cr[i].y >= cr[i - 1].y);
+	// Bottom-to-top is the same scene read backwards.
+	CHECK(std::fabs(ScanSet::sceneX(DIR_BOTTOM_TOP, 0.25f) - 0.75f) < 1e-6f);
+	CHECK(ScanSet::sceneX(DIR_RIGHT_LEFT, 0.f) < 1.f);
+	CHECK(&s.scene(DIR_LEFT_RIGHT) == &s.across && &s.scene(DIR_BOTTOM_TOP) == &s.down);
+}
+
+static void testRootAndScales() {
+	// D major (root 2): C# is in, C is not.
+	CHECK(std::fabs(quantize(1.f / 12.f, 0xAB5, 2) - 1.f / 12.f) < 1e-6f);
+	CHECK(std::fabs(quantize(0.1f / 12.f, 0xAB5, 2) - 1.f / 12.f) < 1e-6f); // C is out: nearest of B (1.1 away) and C# (0.9)
+	for (int k = 0; k < NUM_SCALES; k++) CHECK((SCALES[k].mask & 1) && SCALES[k].mask <= 0xFFF); // every scale has its root
+	// SENS 0.5 = Scanline's thresholds; higher = more sensitive.
+	CHECK(std::fabs(edgeForSens(0.5f).high - EdgeParams().high) < 1e-6f);
+	CHECK(edgeForSens(1.f).high < edgeForSens(0.f).high);
+}
+
+static void testScanner() {
+	// Two bars at different heights: the top line follows the higher one and retriggers when it changes.
+	int w = 200, h = 100;
+	std::vector<uint8_t> px((size_t) w * h, 0);
+	for (int y = 20; y < 30; y++) for (int x = 20; x < 100; x++) px[(size_t) y * w + x] = 255;
+	for (int y = 60; y < 70; y++) for (int x = 60; x < 180; x++) px[(size_t) y * w + x] = 255;
+	Scene sc = buildScene(toGray(px.data(), w, h, 1, 640), SceneParams());
+	Scanner s;
+	s.setChannels(4);
+	int topTrigs = 0, gateRises = 0;
+	bool wasGate = false;
+	for (int i = 0; i < 2000; i++) {
+		s.process(&sc, i / 2000.f, true, 0.015f);
+		topTrigs += s.topTrig;
+		gateRises += s.topGate && !wasGate;
+		wasGate = s.topGate;
+	}
+	CHECK(gateRises == 1);   // the bars overlap in x (60..100): the gate never drops between them
+	CHECK(topTrigs == 2);    // upper bar, then the lower one when the upper ends
+	s.process(&sc, 0.5f, false, 0.015f); // stopped
+	CHECK(!s.topGate);
+	for (int ch = 0; ch < 4; ch++) CHECK(!s.voices.gate[ch]);
+	s.setChannels(2);
+	CHECK(s.voices.channels == 2);
+}
+
+int main(int argc, char** argv) {
+	testQuantize();
+	testRootAndScales();
+	testScanner();
+	testSynthetic();
+
+	SceneParams sp;
+	{
+		int w = 640, h = 400;
+		std::vector<uint8_t> img = makeSkyline(w, h);
+		stbi_write_png("tests/out/rekja_skyline_src.png", w, h, 3, img.data(), w * 3);
+		run("skyline", img.data(), w, h, 3, sp, 8.f);
+		SceneParams sens = sp; // same picture with the edge thresholds at a third: the hills appear
+		sens.edge.low *= 0.33f;
+		sens.edge.high *= 0.33f;
+		run("skyline_sens", img.data(), w, h, 3, sens, 8.f);
+	}
+	{
+		Rgba img;
+		CHECK(loadFile("tests/rekja/line_angles.png", img));
+		if (img.w) {
+			run("line_angles", img.px.data(), img.w, img.h, 4, sp, 8.f);
+			// line_angles is 800 px wide, so it was halved to 400x300; check on a full-size build too
+			testLineAngles(buildScene(toGray(img.px.data(), img.w, img.h, 4, 1024), sp));
+			testVertical(img);
+		}
+	}
+	for (int a = 1; a < argc; a++) {
+		Rgba img;
+		if (!loadFile(argv[a], img)) { std::printf("cannot load %s\n", argv[a]); continue; }
+		std::string name = argv[a];
+		size_t s = name.find_last_of("/\\");
+		if (s != std::string::npos) name = name.substr(s + 1);
+		name = name.substr(0, name.find_last_of('.'));
+		run(name, img.px.data(), img.w, img.h, 4, sp, 12.f);
+	}
+
+	if (failures) { std::printf("rekja: %d failure(s)\n", failures); return 1; }
+	std::printf("rekja: all checks passed\n");
+	return 0;
+}
