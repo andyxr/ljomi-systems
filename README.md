@@ -74,6 +74,9 @@ One folder per module, shared code in `common`:
 - `design/<module>/<Module>.skin.json`: each module's skin (interface, placement, theme, labels) for rack-skin-editor.
   `node tools/gen_skin.mjs design/vol/Vol.skin.json` regenerates Vol's `src/vol/VolSkin.hpp` (likewise Rekja's
   `src/rekja/RekjaSkin.hpp`); Tracker's skin is a checked description only
+- `tools/core/`: the logic of `gen_skin`, `check_panel` and `strip_svg_images`, with no Node imports. The scripts wrap
+  it, and rack-skin-editor loads it from this folder to run gen_skin on Save and check_panel on the artwork, so keep
+  those files free of `node:` imports
 - `design/tracker/`: Tracker's panel design template and re-skinning guide
 - `tests/<module>/`: offline tests, all run by `tests/run.sh`
 
