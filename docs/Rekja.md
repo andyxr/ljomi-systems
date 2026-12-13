@@ -41,8 +41,11 @@ sounding (see [The screen](#the-screen) below).
 
 ### Scan
 
-- **DIR:** which way the scan travels: left to right (default), right to left, top to bottom or bottom to top. For the
-  top-to-bottom and bottom-to-top scans, pitch rises from the left of the image to the right.
+- **DIR:** which way the scan travels: left to right (default), right to left, top to bottom, bottom to top, or
+  **Radar**. For the top-to-bottom and bottom-to-top scans, pitch rises from the left of the image to the right.
+  **Radar** sweeps a ray around the centre of the image, clockwise from 12 o'clock, once per pass. Pitch rises with the
+  distance from the centre: the centre is OFFS, the corners OFFS + RANGE (so the full range is only reached on the
+  diagonals), and TOP LINE plays the crossing furthest out. A ring around the centre holds one note all the way round.
 - **SCAN LEN:** how long one pass across the image takes. Free running it goes from 0.25 s to 128 s (default 8 s). With
   a clock at CLOCK it counts beats instead: 1/4 beat to 128 beats, in powers of two (default 8 beats).
 - **SENS** (default 50%): how faint an edge can be and still become a line. Turn it up to pick up soft edges, such as
@@ -51,7 +54,8 @@ sounding (see [The screen](#the-screen) below).
   midpoint. A drawn stroke has an edge on each side, so this stops every pen line sounding twice.
 
 Edges that lie almost along the scan line (within 15 degrees of it) never sound: the scan would cross their whole length
-at once. In a left-to-right scan, those are the near-vertical edges.
+at once. In a left-to-right scan, those are the near-vertical edges; in Radar, the stretches of a line that point
+  towards the centre.
 
 ### Rhythm
 
@@ -129,10 +133,10 @@ twice, and each crossing is a voice of its own.
 4. **Voices**: a dot for each voice that's sounding, one colour per channel. Here the scan crosses the sun (twice: top
    and bottom) and four ridges.
 5. **File name** of the image.
-6. **Scan line**: where the scan is now.
+6. **Scan line**: where the scan is now (in Radar, a ray from the centre).
 7. **Clock tempo**: shown while a clock is running at CLOCK.
 
-With GRID on, faint lines across the screen mark the step boundaries.
+With GRID on, faint lines across the screen mark the step boundaries (spokes in Radar).
 
 ## Context menu
 
@@ -160,7 +164,9 @@ image itself is not: if you move or delete the file, Rekja shows "could not load
   follows the line's shape.
 - **The skyline is a melody.** TOP LINE follows the upper edge of the picture, so it gives one clear line even when the
   POLY jacks are playing a dense chord.
-- **Turn the image.** The four DIR settings read the same picture as four different pieces.
+- **Turn the image.** The five DIR settings read the same picture as five different pieces.
+- **Radar likes round things.** Suns, flowers, targets, spirals and faces drawn around the middle of the picture: rings
+  hold notes, spokes are silent, and a spiral plays a long rising or falling glide.
 - **Scan with PHASE.** A triangle LFO into PHASE sweeps forwards and backwards, and a stepped voltage jumps between
   parts of the image.
 - **Images are reduced on load.** Rekja works on a copy no larger than 640 pixels on its longer side, so very large

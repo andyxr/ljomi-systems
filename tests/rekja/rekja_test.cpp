@@ -561,12 +561,95 @@ static void testChords() {
 	std::printf("chords: %d triads struck along the slope\n", strikes);
 }
 
+// --- radar ------------------------------------------------------------------------------------------------------
+
+static Scene radarOf(const std::vector<uint8_t>& px, int w, int h) {
+	ScanSet s;
+	buildScanSet(s, toGray(px.data(), w, h, 1, 640), SceneParams());
+	return s.radar;
+}
+
+static void testRadar() {
+	const int w = 200, h = 200;
+	const float R = std::hypot(100.f, 100.f);
+	auto fill = [&](std::vector<uint8_t>& px, int x0, int y0, int x1, int y1) {
+		for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) px[(size_t) y * w + x] = 255;
+	};
+	CHECK(near(ScanSet::sceneX(DIR_RADAR, 0.3f), 0.3f));
+	{ // polar basics: 12 o'clock = 0, 3 o'clock = 0.25, clockwise; corners at r = 1
+		Polar p = toPolar(0.5f, 0.f, w, h);
+		CHECK(near(p.a, 0.f) && std::fabs(p.r - 100.f / R) < 1e-4f);
+		CHECK(near(toPolar(1.f, 0.5f, w, h).a, 0.25f) && near(toPolar(0.5f, 1.f, w, h).a, 0.5f) && near(toPolar(0.f, 0.5f, w, h).a, 0.75f));
+		CHECK(near(toPolar(1.f, 1.f, w, h).r, 1.f));
+	}
+	Crossing cr[16];
+	{ // A disc of radius 60 at the centre: one crossing at every angle, at r = 60 / R, including either side of 12 o'clock.
+		std::vector<uint8_t> px((size_t) w * h, 0);
+		for (int y = 0; y < h; y++) for (int x = 0; x < w; x++)
+			if (std::hypot(x + 0.5f - 100.f, y + 0.5f - 100.f) < 60.f) px[(size_t) y * w + x] = 255;
+		const Scene sc = radarOf(px, w, h);
+		const float a[] = {0.0001f, 0.05f, 0.125f, 0.25f, 0.4f, 0.5f, 0.75f, 0.9f, 0.9999f};
+		for (float x : a) {
+			const int n = sc.crossings(x, cr, 16);
+			CHECK(n == 1);
+			if (n == 1) CHECK(std::fabs((1.f - cr[0].y) - 60.f / R) < 0.02f);
+		}
+		// A full sweep: one contour, so the top line holds one note all the way round (even across the seam and
+		// wherever the contour's trace started).
+		Scanner s;
+		int trigs = 0, rises = 0;
+		bool was = false;
+		for (int i = 0; i < 4000; i++) {
+			s.process(&sc, ScanSet::sceneX(DIR_RADAR, i / 4000.f), true, 0.015f);
+			trigs += s.topTrig;
+			rises += s.topGate && !was;
+			was = s.topGate;
+		}
+		CHECK(trigs == 1 && rises == 1);
+	}
+	{ // A horizontal bar above the centre (y 48..52, x 20..180) plus the disc's edge further out at the top.
+		std::vector<uint8_t> px((size_t) w * h, 0);
+		fill(px, 20, 48, 180, 52);
+		const Scene sc = radarOf(px, w, h);
+		// MERGE 5%: the bar's two edges, 4 px apart, become one crossing at its middle.
+		int n = sc.crossings(0.0001f, cr, 16, 0.05f); // straight up: the bar at distance 50
+		CHECK(n == 1 && std::fabs((1.f - cr[0].y) - 50.f / R) < 0.02f);
+		CHECK(sc.crossings(0.0001f, cr, 16, 0.f) == 2); // without MERGE: both edges
+		n = sc.crossings(0.125f, cr, 16, 0.05f); // up-right at 45 degrees: the bar at (150, 50), distance 50 * sqrt 2
+		CHECK(n == 1 && std::fabs((1.f - cr[0].y) - 50.f * std::sqrt(2.f) / R) < 0.02f);
+		CHECK(sc.crossings(0.25f, cr, 16) == 0); // 3 o'clock and 6 o'clock miss it
+		CHECK(sc.crossings(0.5f, cr, 16) == 0);
+	}
+	{ // A bar along the 3 o'clock ray (y 98..102, x 110..190): its long edges lie along the ray and never sound.
+		std::vector<uint8_t> px((size_t) w * h, 0);
+		fill(px, 110, 98, 190, 102);
+		const Scene sc = radarOf(px, w, h);
+		const float a[] = {0.245f, 0.25f, 0.255f};
+		for (float x : a) {
+			const int n = sc.crossings(x, cr, 16);
+			for (int i = 0; i < n; i++) {
+				const float r = 1.f - cr[i].y;
+				CHECK(!(r > 0.15f && r < 0.6f)); // only the end caps (r ~ 0.07 and 0.64) may cross
+			}
+		}
+	}
+	{ // Outermost first: the top line is the crossing furthest from the centre (the highest pitch).
+		std::vector<uint8_t> px((size_t) w * h, 0);
+		fill(px, 60, 70, 140, 74);   // near bar, distance ~28
+		fill(px, 40, 20, 160, 24);   // far bar, distance ~78
+		const Scene sc = radarOf(px, w, h);
+		const int n = sc.crossings(0.0001f, cr, 16, 0.05f);
+		CHECK(n == 2 && cr[0].y < cr[1].y && std::fabs((1.f - cr[0].y) - 78.f / R) < 0.03f);
+	}
+}
+
 int main(int argc, char** argv) {
 	testQuantize();
 	testRootAndScales();
 	testScanner();
 	testGrid();
 	testChords();
+	testRadar();
 	testSynthetic();
 
 	SceneParams sp;

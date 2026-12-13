@@ -69,7 +69,7 @@ struct RekjaSkin {
 		m->config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 		m->configSwitch(PLAY_PARAM, 0.0f, 1.0f, 1.0f, "Play", {"Stopped", "Playing"});
 		m->configButton(RESET_PARAM, "Reset");
-		m->configSwitch(DIR_PARAM, 0.0f, 3.0f, 0.0f, "Scan direction", {"Left to right", "Right to left", "Top to bottom", "Bottom to top"});
+		m->configSwitch(DIR_PARAM, 0.0f, 4.0f, 0.0f, "Scan direction", {"Left to right", "Right to left", "Top to bottom", "Bottom to top", "Radar"});
 		m->configSwitch(QUANT_PARAM, 0.0f, 1.0f, 1.0f, "Quantize", {"Off (glide)", "On (scale)"});
 		m->configParam(RATE_PARAM, -2.0f, 7.0f, 3.0f, "Rate (scan length)", " s", 2.0f);
 		m->configParam(SENS_PARAM, 0.0f, 1.0f, 0.5f, "Edge sensitivity", "%", 0.0f, 100.0f);

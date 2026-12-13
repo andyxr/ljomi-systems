@@ -585,17 +585,34 @@ struct ScanDisplay : Widget {
 		// Scan bar, and where each voice is crossing it. Positions in the original image (0..1).
 		const int dir = module->dispDir;
 		const bool vert = ScanSet::vertical(dir);
+		const bool radar = dir == DIR_RADAR;
 		const float sx = ScanSet::sceneX(dir, module->dispProgress);
+		// Radar: centre of the image, distances as a fraction of half its diagonal, angle clockwise from 12 o'clock.
+		const float cx = ox + dw / 2, cy = oy + dh / 2, reach = 0.5f * std::hypot(dw, dh);
+		auto polarToScreen = [&](float a, float r) {
+			const float t = a * 2.f * (float) M_PI;
+			return Vec(cx + std::sin(t) * r * reach, cy - std::cos(t) * r * reach);
+		};
 		auto toScreen = [&](float sceneY) {
-			// across: (scan x, crossing y); down: scan runs top to bottom, crossing y' = 1 - original x
+			// across: (scan x, crossing y); down: scan runs top to bottom, crossing y' = 1 - original x;
+			// radar: (angle, 1 - distance)
+			if (radar)
+				return polarToScreen(sx, 1.f - sceneY);
 			return vert ? Vec(ox + (1.f - sceneY) * dw, oy + sx * dh) : Vec(ox + sx * dw, oy + sceneY * dh);
 		};
+		nvgSave(vg);
+		nvgIntersectScissor(vg, ox, oy, dw, dh); // the radar's ray and spokes reach past the image's edges
 		// GRID: a faint line at each step boundary.
 		if (module->dispSteps > 0) {
 			nvgBeginPath(vg);
 			for (int j = 1; j < module->dispSteps; j++) {
 				const float gx = (float) j / module->dispSteps; // symmetric, so the same for reversed scans
-				if (vert) {
+				if (radar) {
+					const Vec e = polarToScreen(gx, 1.f);
+					nvgMoveTo(vg, cx, cy);
+					nvgLineTo(vg, e.x, e.y);
+				}
+				else if (vert) {
 					nvgMoveTo(vg, ox, oy + gx * dh);
 					nvgLineTo(vg, ox + dw, oy + gx * dh);
 				}
@@ -610,7 +627,12 @@ struct ScanDisplay : Widget {
 		}
 
 		nvgBeginPath(vg);
-		if (vert) {
+		if (radar) {
+			const Vec e = polarToScreen(sx, 1.f);
+			nvgMoveTo(vg, cx, cy);
+			nvgLineTo(vg, e.x, e.y);
+		}
+		else if (vert) {
 			nvgMoveTo(vg, ox, oy + sx * dh);
 			nvgLineTo(vg, ox + dw, oy + sx * dh);
 		}
@@ -639,6 +661,7 @@ struct ScanDisplay : Widget {
 			nvgStrokeWidth(vg, 1.f);
 			nvgStroke(vg);
 		}
+		nvgRestore(vg);
 
 		// File name, and the clock's tempo when one is running.
 		if (auto font = RekjaTheme::textFont()) {

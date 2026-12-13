@@ -56,13 +56,14 @@
         "config": {
           "type": "switch",
           "min": 0,
-          "max": 3,
+          "max": 4,
           "default": 0,
           "labels": [
             "Left to right",
             "Right to left",
             "Top to bottom",
-            "Bottom to top"
+            "Bottom to top",
+            "Radar"
           ]
         }
       },
