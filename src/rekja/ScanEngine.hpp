@@ -505,6 +505,73 @@ inline EdgeParams edgeForSens(float sens) {
 	return e;
 }
 
+// ---- Timing grid (Scanline's grid quantise) and retrigger
+
+// GRID positions: steps per scan (0 = off). 3, 6, 12, 24, 48 give triplets against a power-of-two scan length.
+static const int GRID_STEPS[] = {0, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64};
+static const int NUM_GRID = (int) (sizeof(GRID_STEPS) / sizeof(GRID_STEPS[0]));
+
+// Step of progress (0..1) on a grid of steps per scan; -1 with the grid off. The epsilon keeps a clocked phase that
+// lands exactly on a step boundary (k / steps in float) from rounding into the step before.
+inline int gridStep(float progress, int steps) {
+	if (steps <= 0) return -1;
+	const int k = (int) std::floor(progress * steps + 1e-4f);
+	return std::max(0, std::min(steps - 1, k));
+}
+
+// Where the scan reads the image: the start of the current step (voices hold within a step), or progress itself.
+inline float gridProgress(float progress, int steps) {
+	const int k = gridStep(progress, steps);
+	return k < 0 ? progress : (float) k / steps;
+}
+
+enum RetrigMode { RETRIG_OFF, RETRIG_NOTE, RETRIG_STEP, NUM_RETRIG };
+
+// Gate/trigger of one output (a poly channel or the top line), with re-strikes: the gate drops for gap samples, then
+// rises again with a trigger, like a new note. NOTE re-strikes when the pitch moves to another semitone (with QUANT on,
+// another scale note), with hysteresis so an edge's pixel staircase fluttering at a half-semitone boundary doesn't
+// strike twice; STEP on every grid step. Plain state, no allocation.
+struct Restrike {
+	enum { HYST_CENTS = 15 }; // NOTE: strike once the pitch is 50 + this many cents from the last note
+	int note = 0;     // NOTE mode: the semitone last struck; otherwise the nearest semitone of the pitch
+	int gapLeft = 0;  // samples left with the gate held low
+	bool gate = false, trig = false; // this sample's outputs
+
+	// held: the voice's gate; fresh: it took a new line this sample; pitch: V/oct; stepEdge: the grid entered a new step.
+	void process(bool held, bool fresh, float pitch, bool stepEdge, int mode, int gapSamples) {
+		trig = false;
+		const float semi = pitch * 12.f;
+		const int n = (int) std::lround(semi);
+		const bool moved = std::fabs(semi - note) >= 0.5f + HYST_CENTS * 0.01f;
+		if (mode != RETRIG_NOTE || !held || fresh || gapLeft > 0 || moved)
+			note = n;
+		if (!held) {
+			gapLeft = 0;
+			gate = false;
+			return;
+		}
+		if (fresh) {
+			gapLeft = 0;
+			gate = trig = true;
+			return;
+		}
+		if (gapLeft > 0) { // mid re-strike: changes in this time don't strike again
+			if (--gapLeft == 0)
+				gate = trig = true;
+			return;
+		}
+		gate = true;
+		if ((mode == RETRIG_STEP && stepEdge) || (mode == RETRIG_NOTE && moved)) {
+			if (gapSamples > 0) {
+				gapLeft = gapSamples;
+				gate = false;
+			}
+			else
+				trig = true;
+		}
+	}
+};
+
 // One sample of the scanner: crossings at the scan position -> poly voices + the top line. Plain state, no
 // allocation; the caller turns trig flags into pulses.
 struct Scanner {

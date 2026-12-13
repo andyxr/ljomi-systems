@@ -136,6 +136,45 @@
           "default": 1.5,
           "unit": "%"
         }
+      },
+      {
+        "id": "GRID",
+        "name": "Grid (steps per scan)",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 11,
+          "default": 0,
+          "labels": [
+            "Off",
+            "2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "12",
+            "16",
+            "24",
+            "32",
+            "48",
+            "64"
+          ]
+        }
+      },
+      {
+        "id": "RETRIG",
+        "name": "Retrigger",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 2,
+          "default": 0,
+          "labels": [
+            "Off",
+            "Note",
+            "Step"
+          ]
+        }
       }
     ],
     "inputs": [
@@ -269,63 +308,63 @@
       "type": "input",
       "widget": "McJackIn",
       "id": "RESET",
-      "x": 32.26,
+      "x": 29.76,
       "y": 105.5
     },
     {
       "type": "input",
       "widget": "McJackIn",
       "id": "PLAY",
-      "x": 52.26,
+      "x": 48.76,
       "y": 105.5
     },
     {
       "type": "input",
       "widget": "McJackIn",
       "id": "PHASE",
-      "x": 63.26,
+      "x": 59.76,
       "y": 105.5
     },
     {
       "type": "param",
       "widget": "MacButtonSmall",
       "id": "PLAY",
-      "x": 44.76,
+      "x": 41.26,
       "y": 105.5
     },
     {
       "type": "param",
       "widget": "McButtonSmallMomentary",
       "id": "RESET",
-      "x": 24.76,
+      "x": 22.26,
       "y": 105.5
     },
     {
       "type": "param",
       "widget": "McMedKnob",
       "id": "DIR",
-      "x": 98.76,
+      "x": 107.21,
       "y": 106
     },
     {
       "type": "param",
       "widget": "MacButtonSmall",
       "id": "QUANT",
-      "x": 81.76,
+      "x": 71.76,
       "y": 106
     },
     {
       "type": "param",
       "widget": "McMedKnob",
       "id": "RATE",
-      "x": 110.96,
+      "x": 119.435,
       "y": 106
     },
     {
       "type": "param",
       "widget": "McMedKnob",
       "id": "SENS",
-      "x": 129.66,
+      "x": 131.66,
       "y": 106
     },
     {
@@ -347,6 +386,20 @@
       "widget": "McTrimpot",
       "id": "MERGE",
       "x": 176,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "GRID",
+      "x": 82.76,
+      "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "RETRIG",
+      "x": 94.985,
       "y": 106
     }
   ],
@@ -465,7 +518,7 @@
     },
     {
       "text": "RESET",
-      "x": 29.048,
+      "x": 26.548,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -473,7 +526,7 @@
     },
     {
       "text": "PLAY",
-      "x": 49.047,
+      "x": 45.547,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -481,7 +534,7 @@
     },
     {
       "text": "PHASE",
-      "x": 63.26,
+      "x": 59.76,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -489,7 +542,7 @@
     },
     {
       "text": "DIR",
-      "x": 98.76,
+      "x": 107.21,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -497,7 +550,7 @@
     },
     {
       "text": "QUANT",
-      "x": 81.76,
+      "x": 71.76,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -505,7 +558,7 @@
     },
     {
       "text": "SCAN LEN",
-      "x": 110.96,
+      "x": 119.435,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -513,7 +566,7 @@
     },
     {
       "text": "SENS",
-      "x": 129.66,
+      "x": 131.66,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -542,6 +595,22 @@
       "size": 2.403,
       "font": "display",
       "color": "@screenEdge"
+    },
+    {
+      "text": "GRID",
+      "x": 82.76,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "RETRIG",
+      "x": 94.985,
+      "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
     }
   ],
   "editor": {
@@ -561,16 +630,8 @@
         "label:8"
       ],
       [
-        "output:POS[0]",
-        "label:9"
-      ],
-      [
         "label:7",
         "output:TOP_GATE[0]"
-      ],
-      [
-        "label:10",
-        "output:EOC[0]"
       ],
       [
         "label:6",
@@ -593,10 +654,6 @@
         "input:PHASE[0]"
       ],
       [
-        "param:DIR[0]",
-        "label:17"
-      ],
-      [
         "label:22",
         "param:OFFSET[0]"
       ],
@@ -615,6 +672,30 @@
       [
         "output:VOCT[0]",
         "label:3"
+      ],
+      [
+        "output:POS[0]",
+        "label:9"
+      ],
+      [
+        "label:10",
+        "output:EOC[0]"
+      ],
+      [
+        "param:DIR[0]",
+        "label:17"
+      ],
+      [
+        "param:RATE[0]",
+        "label:19"
+      ],
+      [
+        "label:24",
+        "param:GRID[0]"
+      ],
+      [
+        "label:25",
+        "param:RETRIG[0]"
       ]
     ]
   },

@@ -338,10 +338,143 @@ static void testScanner() {
 	CHECK(s.voices.channels == 2);
 }
 
+// --- timing grid and retrigger ----------------------------------------------------------------------------------
+
+// A slope rising from y = 80 at x = 10 to y = 20 at x = 190 (filled below), 200 x 100: one crossing per column.
+static Scene slopeScene() {
+	int w = 200, h = 100;
+	std::vector<uint8_t> px((size_t) w * h, 0);
+	for (int x = 10; x < 190; x++) {
+		const int top = (int) std::lround(80.f - 60.f * (x - 10) / 180.f);
+		for (int y = top; y < h; y++) px[(size_t) y * w + x] = 255;
+	}
+	return buildScene(toGray(px.data(), w, h, 1, 640), SceneParams());
+}
+
+struct GridRun {
+	int rises = 0, trigs = 0;      // top line output
+	int pitchChanges = 0;          // top-line pitch changes while held that were not on a step edge
+	int shortestLow = 1 << 30, longestLow = 0; // gate-low runs between two high runs
+	bool matchesVoices = true;     // RETRIG_OFF: output gate/trig == Scanner's on every channel
+	int minTrigGap = 1 << 30;      // fewest samples between two top-line triggers
+};
+
+static GridRun runGrid(const Scene& sc, int steps, int mode, int gap, bool quant = false) {
+	const int N = SR; // one scan per second
+	Scanner s;
+	s.setChannels(4);
+	Restrike top, poly[Voices::MAX_CH];
+	GridRun r;
+	int lastStep = -1, low = 0;
+	bool was = false, seenHigh = false;
+	float lastPitch = 0.f;
+	int lastTrig = -1;
+	for (int i = 0; i < N; i++) {
+		const float progress = (float) i / N;
+		const int k = gridStep(progress, steps);
+		const bool edge = k >= 0 && k != lastStep;
+		lastStep = k;
+		s.process(&sc, gridProgress(progress, steps), true, 0.015f);
+		auto pitch = [&](float y) {
+			const float v = pitchOf(y, 3.f, 0.f);
+			return quant ? quantize(v, 0xAB5, 0) : v;
+		};
+		const float p = pitch(s.topY);
+		top.process(s.topGate, s.topTrig, p, edge, mode, gap);
+		for (int ch = 0; ch < s.voices.channels; ch++) {
+			poly[ch].process(s.voices.gate[ch], s.voices.trig[ch], pitch(s.voices.y[ch]), edge, mode, gap);
+			if (poly[ch].gate != s.voices.gate[ch] || poly[ch].trig != s.voices.trig[ch]) r.matchesVoices = false;
+		}
+		if (top.gate != s.topGate || top.trig != s.topTrig) r.matchesVoices = false;
+		r.trigs += top.trig;
+		if (top.trig) {
+			if (lastTrig >= 0) r.minTrigGap = std::min(r.minTrigGap, i - lastTrig);
+			lastTrig = i;
+		}
+		if (top.gate && !was) {
+			r.rises++;
+			if (seenHigh) {
+				r.shortestLow = std::min(r.shortestLow, low);
+				r.longestLow = std::max(r.longestLow, low);
+			}
+		}
+		if (top.gate) seenHigh = true;
+		low = top.gate ? 0 : low + 1;
+		if (s.topGate && was && p != lastPitch && !edge) r.pitchChanges++;
+		was = top.gate;
+		lastPitch = p;
+	}
+	return r;
+}
+
+static void testGrid() {
+	CHECK(gridStep(0.3f, 0) == -1);
+	CHECK(gridProgress(0.3f, 0) == 0.3f);
+	CHECK(gridStep(0.f, 4) == 0 && gridStep(0.5f, 4) == 2 && gridStep(0.999f, 4) == 3 && gridStep(1.f, 4) == 3);
+	for (int g = 1; g < NUM_GRID; g++) { // a phase exactly on a boundary is in the new step
+		const int n = GRID_STEPS[g];
+		for (int k = 0; k < n; k++) CHECK(gridStep((float) ((double) k / n), n) == k);
+	}
+	CHECK(std::fabs(gridProgress(0.30f, 8) - 0.25f) < 1e-6f);
+
+	{ // NOTE hysteresis: fluttering across a half-semitone boundary doesn't strike; a real move does.
+		Restrike r;
+		r.process(true, true, 28.f / 12.f, false, RETRIG_NOTE, 4);
+		int strikes = 0;
+		for (int i = 0; i < 100; i++) {
+			r.process(true, false, (i & 1 ? 28.45f : 28.6f) / 12.f, false, RETRIG_NOTE, 4);
+			strikes += !r.gate;
+		}
+		CHECK(strikes == 0);
+		r.process(true, false, 28.7f / 12.f, false, RETRIG_NOTE, 4);
+		CHECK(!r.gate);
+		for (int i = 0; i < 3; i++) r.process(true, false, 28.7f / 12.f, false, RETRIG_NOTE, 4);
+		CHECK(!r.gate && !r.trig);
+		r.process(true, false, 28.7f / 12.f, false, RETRIG_NOTE, 4);
+		CHECK(r.gate && r.trig); // gate low for exactly 4 samples, then the strike
+	}
+
+	const Scene sc = slopeScene();
+	const int gap = SR / 1000;
+	// Grid off, retrigger off: exactly the Scanner's gates and triggers (the module before this feature).
+	GridRun off = runGrid(sc, 0, RETRIG_OFF, gap);
+	CHECK(off.matchesVoices);
+	CHECK(off.rises == 1 && off.trigs == 1);
+	CHECK(off.pitchChanges > 1000); // free glide
+	// Grid on (8 steps), retrigger off: one legato note whose pitch only moves on step edges.
+	GridRun g8 = runGrid(sc, 8, RETRIG_OFF, gap);
+	CHECK(g8.rises == 1 && g8.trigs == 1);
+	CHECK(g8.pitchChanges == 0);
+	CHECK(g8.matchesVoices);
+	// STEP: the line is under the scan at the starts of steps 1..7 (x = 0.125 .. 0.875): a strike on each.
+	GridRun st = runGrid(sc, 8, RETRIG_STEP, gap);
+	CHECK(st.rises == 7 && st.trigs == 7);
+	CHECK(st.shortestLow == gap && st.longestLow == gap);
+	// STEP without a grid never re-strikes.
+	CHECK(runGrid(sc, 0, RETRIG_STEP, gap).matchesVoices);
+	// NOTE, unquantised glide over ~1.8 octaves: the first strike plus one per semitone passed, each gap exactly 1 ms,
+	// and no double strikes at a semitone boundary (the slope takes ~40 ms per semitone).
+	GridRun nt = runGrid(sc, 0, RETRIG_NOTE, gap);
+	CHECK(nt.trigs >= 20 && nt.trigs <= 26 && nt.rises == nt.trigs);
+	CHECK(nt.minTrigGap > SR / 100);
+	CHECK(nt.shortestLow == gap && nt.longestLow == gap);
+	// NOTE quantised to C major: fewer strikes (only scale notes), and never more than one per step with a grid.
+	GridRun nq = runGrid(sc, 0, RETRIG_NOTE, gap, true);
+	CHECK(nq.trigs >= 11 && nq.trigs < nt.trigs);
+	GridRun nq8 = runGrid(sc, 8, RETRIG_NOTE, gap, true);
+	CHECK(nq8.trigs >= 2 && nq8.trigs <= 7);
+	// Zero gap: the gate stays high and only the trigger marks the strike.
+	GridRun z = runGrid(sc, 8, RETRIG_STEP, 0);
+	CHECK(z.rises == 1 && z.trigs == 7);
+	std::printf("grid: STEP x8 %d strikes, NOTE glide %d (min %.1f ms apart), NOTE C major %d (x8 grid: %d)\n", st.trigs, nt.trigs,
+	            nt.minTrigGap * 1e3 / SR, nq.trigs, nq8.trigs);
+}
+
 int main(int argc, char** argv) {
 	testQuantize();
 	testRootAndScales();
 	testScanner();
+	testGrid();
 	testSynthetic();
 
 	SceneParams sp;

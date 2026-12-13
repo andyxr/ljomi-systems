@@ -70,6 +70,32 @@ struct RateQuantity : ParamQuantity {
 	}
 };
 
+// GRID: steps per scan; with a clock, also the note value of a step (the scan is a whole number of beats).
+static double clockBeats(Module* m);
+struct GridQuantity : SwitchQuantity {
+	std::string getDisplayValueString() override {
+		const int steps = GRID_STEPS[clamp((int) std::round(getValue()), 0, NUM_GRID - 1)];
+		std::string s = SwitchQuantity::getDisplayValueString();
+		const double beats = clockBeats(module);
+		if (steps <= 0 || beats <= 0.0)
+			return s;
+		const double stepBeats = beats / steps;
+		const double recip = 4.0 / stepBeats; // steps per whole note
+		const long n = std::lround(recip);
+		auto pow2 = [](long v) { return v > 0 && (v & (v - 1)) == 0; };
+		std::string note;
+		if (n >= 1 && std::fabs(recip - n) < 1e-6 && pow2(n))
+			note = string::f("1/%ld", n);
+		else if (n >= 3 && std::fabs(recip - n) < 1e-6 && n % 3 == 0 && pow2(n / 3 * 2))
+			note = string::f("1/%ldT", n / 3 * 2);
+		else if (stepBeats >= 4.0 && std::fabs(stepBeats / 4.0 - std::round(stepBeats / 4.0)) < 1e-6)
+			note = string::f("%g bar%s", stepBeats / 4.0, stepBeats > 4.0 ? "s" : "");
+		else
+			note = string::f("%g beats", stepBeats);
+		return s + " (" + note + ")";
+	}
+};
+
 struct Rekja : Module, RekjaSkin {
 	enum LoadState { LOAD_IDLE, LOAD_BUSY, LOAD_ERROR };
 
@@ -90,6 +116,8 @@ struct Rekja : Module, RekjaSkin {
 	dsp::SchmittTrigger playIn, resetIn;
 	dsp::BooleanTrigger resetBtn;
 	dsp::PulseGenerator trigPulse[Voices::MAX_CH], topPulse, eocPulse;
+	Restrike restrike[Voices::MAX_CH], topRestrike; // RETRIG
+	int lastStep = -1;                              // GRID step of the previous sample (-1: grid off)
 	double phase = 0.0;  // scan progress 0..1 (free running or clocked)
 	int64_t pulses = -1; // clock edges since reset; the first edge after a reset is pulse 0
 	float lastProgress = 0.f;
@@ -109,6 +137,7 @@ struct Rekja : Module, RekjaSkin {
 	bool dispClock = false;
 	double dispBpm = 120.0;
 	int dispChannels = 8;
+	int dispSteps = 0;
 	float dispY[Voices::MAX_CH] = {};
 	bool dispGate[Voices::MAX_CH] = {};
 	float dispTopY = 0.f;
@@ -117,6 +146,8 @@ struct Rekja : Module, RekjaSkin {
 	Rekja() {
 		configure(this);
 		configParam<RateQuantity>(RATE_PARAM, -2.f, 7.f, 3.f, "Rate (scan length)");
+		configSwitch<GridQuantity>(GRID_PARAM, 0.f, (float) (NUM_GRID - 1), 0.f, "Grid (steps per scan)",
+			{"Off", "2", "3", "4", "6", "8", "12", "16", "24", "32", "48", "64"});
 		uiDivider.setDivision(256);
 	}
 
@@ -289,10 +320,16 @@ struct Rekja : Module, RekjaSkin {
 		}
 		lastProgress = progress;
 
+		// GRID: the image is read at the start of each step, so voices hold within a step.
+		const int steps = GRID_STEPS[clamp((int) std::round(params[GRID_PARAM].getValue()), 0, NUM_GRID - 1)];
+		const int step = gridStep(progress, steps);
+		const bool stepEdge = step >= 0 && step != lastStep;
+		lastStep = step;
+
 		// Crossings -> voices.
 		const scan::Scene* scene = (img && !img->empty()) ? &img->set.scene(dir) : nullptr;
 		const float merge = params[MERGE_PARAM].getValue() * 0.01f;
-		scanner.process(scene, ScanSet::sceneX(dir, progress), playOn, merge);
+		scanner.process(scene, ScanSet::sceneX(dir, gridProgress(progress, steps)), playOn, merge);
 
 		const float range = params[RANGE_PARAM].getValue();
 		const float offset = params[OFFSET_PARAM].getValue();
@@ -303,24 +340,32 @@ struct Rekja : Module, RekjaSkin {
 			return quant ? quantize(v, mask, root) : v;
 		};
 
+		const int retrig = clamp((int) std::round(params[RETRIG_PARAM].getValue()), 0, NUM_RETRIG - 1);
+		const int gap = std::max(1, (int) std::round(1e-3f * sr)); // a re-strike holds the gate low for 1 ms
+
 		const Voices& vo = scanner.voices;
 		const int nch = vo.channels;
 		outputs[VOCT_OUTPUT].setChannels(nch);
 		outputs[GATE_OUTPUT].setChannels(nch);
 		outputs[TRIG_OUTPUT].setChannels(nch);
 		for (int ch = 0; ch < nch; ch++) {
-			if (vo.trig[ch])
+			const float v = pitch(vo.y[ch]);
+			Restrike& r = restrike[ch];
+			r.process(vo.gate[ch], vo.trig[ch], v, stepEdge, retrig, gap);
+			if (r.trig)
 				trigPulse[ch].trigger(1e-3f);
-			outputs[VOCT_OUTPUT].setVoltage(pitch(vo.y[ch]), ch);
-			outputs[GATE_OUTPUT].setVoltage(vo.gate[ch] ? 10.f : 0.f, ch);
+			outputs[VOCT_OUTPUT].setVoltage(v, ch);
+			outputs[GATE_OUTPUT].setVoltage(r.gate ? 10.f : 0.f, ch);
 			outputs[TRIG_OUTPUT].setVoltage(trigPulse[ch].process(args.sampleTime) ? 10.f : 0.f, ch);
 		}
-		if (scanner.topTrig)
+		const float topV = pitch(scanner.topY);
+		topRestrike.process(scanner.topGate, scanner.topTrig, topV, stepEdge, retrig, gap);
+		if (topRestrike.trig)
 			topPulse.trigger(1e-3f);
 		if (eoc)
 			eocPulse.trigger(1e-3f);
-		outputs[TOP_VOCT_OUTPUT].setVoltage(pitch(scanner.topY));
-		outputs[TOP_GATE_OUTPUT].setVoltage(scanner.topGate ? 10.f : 0.f);
+		outputs[TOP_VOCT_OUTPUT].setVoltage(topV);
+		outputs[TOP_GATE_OUTPUT].setVoltage(topRestrike.gate ? 10.f : 0.f);
 		outputs[TOP_TRIG_OUTPUT].setVoltage(topPulse.process(args.sampleTime) ? 10.f : 0.f);
 		outputs[POS_OUTPUT].setVoltage(10.f * progress);
 		outputs[EOC_OUTPUT].setVoltage(eocPulse.process(args.sampleTime) ? 10.f : 0.f);
@@ -331,6 +376,7 @@ struct Rekja : Module, RekjaSkin {
 			dispClock = clocked;
 			dispBpm = clock.bpm;
 			dispChannels = nch;
+			dispSteps = steps;
 			for (int ch = 0; ch < Voices::MAX_CH; ch++) {
 				dispY[ch] = vo.y[ch];
 				dispGate[ch] = ch < nch && vo.gate[ch];
@@ -380,6 +426,14 @@ struct Rekja : Module, RekjaSkin {
 static bool clockMode(Module* m) {
 	Rekja* r = dynamic_cast<Rekja*>(m);
 	return r && r->dispClock;
+}
+
+// Beats per scan while a clock runs (and PHASE doesn't override it); 0 otherwise.
+static double clockBeats(Module* m) {
+	Rekja* r = dynamic_cast<Rekja*>(m);
+	if (!r || !r->dispClock || r->inputs[Rekja::PHASE_INPUT].isConnected())
+		return 0.0;
+	return std::pow(2.0, std::round(r->params[Rekja::RATE_PARAM].getValue()));
 }
 
 // ---------------------------------------------------------------- UI
@@ -500,6 +554,25 @@ struct ScanDisplay : Widget {
 			// across: (scan x, crossing y); down: scan runs top to bottom, crossing y' = 1 - original x
 			return vert ? Vec(ox + (1.f - sceneY) * dw, oy + sx * dh) : Vec(ox + sx * dw, oy + sceneY * dh);
 		};
+		// GRID: a faint line at each step boundary.
+		if (module->dispSteps > 0) {
+			nvgBeginPath(vg);
+			for (int j = 1; j < module->dispSteps; j++) {
+				const float gx = (float) j / module->dispSteps; // symmetric, so the same for reversed scans
+				if (vert) {
+					nvgMoveTo(vg, ox, oy + gx * dh);
+					nvgLineTo(vg, ox + dw, oy + gx * dh);
+				}
+				else {
+					nvgMoveTo(vg, ox + gx * dw, oy);
+					nvgLineTo(vg, ox + gx * dw, oy + dh);
+				}
+			}
+			nvgStrokeColor(vg, nvgRGBA(0xff, 0xff, 0xff, 0x30));
+			nvgStrokeWidth(vg, 0.8f);
+			nvgStroke(vg);
+		}
+
 		nvgBeginPath(vg);
 		if (vert) {
 			nvgMoveTo(vg, ox, oy + sx * dh);

@@ -53,6 +53,24 @@ sounding (see [The screen](#the-screen) below).
 Edges that lie almost along the scan line (within 15 degrees of it) never sound: the scan would cross their whole length
 at once. In a left-to-right scan, those are the near-vertical edges.
 
+### Rhythm
+
+- **GRID** (Off, or 2, 3, 4, 6, 8, 12, 16, 24, 32, 48 or 64 steps per scan; default Off): divides each pass into equal
+  steps. Rekja reads the image only at the start of each step, so voices start, stop and change pitch on the step
+  boundaries and hold in between: the scan becomes a step sequencer. With a clock at CLOCK the steps fall on the beat,
+  and the tooltip also shows a step's note value (an 8-beat scan with 32 steps is "32 (1/16)"; 3, 6, 12, 24 and 48 give
+  triplets, such as "12 (1/4T)"). The screen draws a faint line at each step boundary. The scan line, POS and EOC keep
+  moving smoothly.
+- **RETRIG** (default Off): when a voice that is already sounding strikes again.
+  - **Off:** a line that stays under the scan keeps one long gate, and its pitch slides or steps under it (legato).
+  - **Note:** the voice strikes again whenever its pitch reaches a new note: a new scale note with QUANT on, or a new
+    semitone with QUANT off (the pitch still glides between them). Works with GRID off too, so a sloping line plays
+    separately struck notes instead of one held gate.
+  - **Step:** every sounding voice strikes again on every GRID step. Needs GRID; with GRID off it acts like Off.
+
+  A strike drops the gate for 1 ms and raises it again with a TRIG pulse, just like a new note, so envelopes driven by
+  either GATE or TRIG retrigger. The TOP LINE jacks follow the same rules.
+
 ### Transport
 
 - **CLOCK:** a clock here sets the tempo; SCAN LEN then counts beats and the scan locks to the pulses, so it always
@@ -97,6 +115,8 @@ twice, and each crossing is a voice of its own.
 6. **Scan line**: where the scan is now.
 7. **Clock tempo**: shown while a clock is running at CLOCK.
 
+With GRID on, faint lines across the screen mark the step boundaries.
+
 ## Context menu
 
 - **Load image...** and **Clear image**.
@@ -116,7 +136,10 @@ image itself is not: if you move or delete the file, Rekja shows "could not load
   well. A busy photo can give dozens of short lines; turn SENS down, or lower **Poly voices**, to thin them out.
 - **Draw your own.** A few strokes in any paint program make a score: the higher the stroke, the higher the note. Raise
   MERGE if each stroke plays twice.
-- **Glide or step.** With QUANT off, slopes in the image become portamento. With it on, they become runs of scale notes.
+- **Glide or step.** With QUANT off, slopes in the image become portamento. With it on, they become runs of scale notes;
+  set RETRIG to Note to strike each one.
+- **Sequence a picture.** Patch a clock, set GRID to 16 and RETRIG to Step: every line plays a steady pulse whose pitch
+  follows the line's shape.
 - **The skyline is a melody.** TOP LINE follows the upper edge of the picture, so it gives one clear line even when the
   POLY jacks are playing a dense chord.
 - **Turn the image.** The four DIR settings read the same picture as four different pieces.
