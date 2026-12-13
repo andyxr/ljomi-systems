@@ -470,11 +470,103 @@ static void testGrid() {
 	            nt.minTrigGap * 1e3 / SR, nq.trigs, nq8.trigs);
 }
 
+// --- chords -----------------------------------------------------------------------------------------------------
+
+static bool near(float a, float b) { return std::fabs(a - b) < 1e-5f; }
+
+static void testChords() {
+	const uint16_t MAJ = 0xAB5;
+	// Scale steps in C major from C: E is 2 steps up, G 4, the next C 7.
+	CHECK(near(scaleStep(0.f, 2, MAJ, 0), 4 / 12.f));
+	CHECK(near(scaleStep(0.f, 4, MAJ, 0), 7 / 12.f));
+	CHECK(near(scaleStep(0.f, 7, MAJ, 0), 1.f));
+	CHECK(near(scaleStep(1.1f / 12.f, 0, MAJ, 0), 2 / 12.f)); // off-scale snaps to the nearest scale note first: D
+	CHECK(near(scaleStep(0.4f / 12.f, 0, MAJ, 0), 0.f));       // ... or C
+	float t[8];
+	// Off.
+	CHECK(buildChord(0.f, 0, MAJ, 0, t) == 0);
+	// D minor triad in C major: D F A.
+	CHECK(buildChord(2 / 12.f, 1, MAJ, 0, t) == 3);
+	CHECK(near(t[0], 2 / 12.f) && near(t[1], 5 / 12.f) && near(t[2], 9 / 12.f));
+	// G7 in C major: G B D F.
+	CHECK(buildChord(7 / 12.f, 2, MAJ, 0, t) == 4);
+	CHECK(near(t[0], 7 / 12.f) && near(t[1], 11 / 12.f) && near(t[2], 14 / 12.f) && near(t[3], 17 / 12.f));
+	// 13th on C: C E G B D F A, all in the scale and rising.
+	CHECK(buildChord(0.f, 5, MAJ, 0, t) == 7);
+	const int c13[7] = {0, 4, 7, 11, 14, 17, 21};
+	for (int k = 0; k < 7; k++) CHECK(near(t[k], c13[k] / 12.f));
+	// A root off the scale snaps first; root key D: D major triad on D = D F# A.
+	CHECK(buildChord(2.4f / 12.f, 1, MAJ, 2, t) == 3);
+	CHECK(near(t[0], 2 / 12.f) && near(t[1], 6 / 12.f) && near(t[2], 9 / 12.f));
+	// Negative voltages (an octave down) work the same.
+	CHECK(buildChord(-1.f, 1, MAJ, 0, t) == 3 && near(t[0], -1.f) && near(t[1], -8 / 12.f) && near(t[2], -5 / 12.f));
+
+	// Strum up, 10 samples apart: tone k opens at 10k with one trigger each; held low closes all at once.
+	Strum s;
+	int trigAt[3] = {-1, -1, -1};
+	for (int i = 0; i < 40; i++) {
+		s.process(true, i == 0, 3, 10);
+		for (int k = 0; k < 3; k++) if (s.trig[k]) { CHECK(trigAt[k] < 0); trigAt[k] = i; }
+		if (i == 5) CHECK(s.gate[0] && !s.gate[1] && !s.gate[2]);
+	}
+	CHECK(trigAt[0] == 0 && trigAt[1] == 10 && trigAt[2] == 20);
+	CHECK(!s.gate[3]); // beyond the chord
+	s.process(false, false, 3, 10);
+	CHECK(!s.gate[0] && !s.gate[1] && !s.gate[2]);
+	// Strum down: highest tone first.
+	Strum d;
+	int downAt[3] = {-1, -1, -1};
+	for (int i = 0; i < 40; i++) {
+		d.process(true, i == 0, 3, -10);
+		for (int k = 0; k < 3; k++) if (d.trig[k]) downAt[k] = i;
+	}
+	CHECK(downAt[2] == 0 && downAt[1] == 10 && downAt[0] == 20);
+	// No strum: all together. A new strike restarts the strum.
+	Strum z;
+	z.process(true, true, 4, 0);
+	CHECK(z.trig[0] && z.trig[1] && z.trig[2] && z.trig[3]);
+	Strum r;
+	for (int i = 0; i < 15; i++) r.process(true, i == 0, 3, 10);
+	r.process(true, true, 3, 10);
+	CHECK(r.trig[0] && !r.gate[1]);
+
+	// On the slope with RETRIG Note (quantised root): one chord strike per new root, each a triad in C major,
+	// an octave below the top line.
+	const Scene sc = slopeScene();
+	Scanner sn;
+	Restrike rs;
+	Strum st;
+	int strikes = 0, roots = 0, lastRoot = -999;
+	bool ok = true;
+	for (int i = 0; i < SR; i++) {
+		sn.process(&sc, (float) i / SR, true, 0.015f);
+		const float rootV = quantize(pitchOf(sn.topY, 3.f, 0.f), MAJ, 0) - 1.f;
+		rs.process(sn.topGate, sn.topTrig, rootV, false, RETRIG_NOTE, SR / 1000);
+		float tones[8];
+		const int n = buildChord(rootV, 1, MAJ, 0, tones);
+		st.process(rs.gate, rs.trig, n, SR / 100);
+		strikes += st.trig[0];
+		if (sn.topGate) {
+			const int r12 = (int) std::lround(rootV * 12.f);
+			if (r12 != lastRoot) { roots++; lastRoot = r12; }
+			for (int k = 0; k < n; k++) {
+				const int sem = (((int) std::lround(tones[k] * 12.f) % 12) + 12) % 12;
+				if (!(MAJ & (1 << sem))) ok = false;
+				if (k && !(tones[k] > tones[k - 1])) ok = false;
+			}
+		}
+	}
+	CHECK(ok);
+	CHECK(strikes == roots && roots >= 11);
+	std::printf("chords: %d triads struck along the slope\n", strikes);
+}
+
 int main(int argc, char** argv) {
 	testQuantize();
 	testRootAndScales();
 	testScanner();
 	testGrid();
+	testChords();
 	testSynthetic();
 
 	SceneParams sp;

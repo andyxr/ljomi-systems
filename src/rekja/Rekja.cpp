@@ -117,6 +117,8 @@ struct Rekja : Module, RekjaSkin {
 	dsp::BooleanTrigger resetBtn;
 	dsp::PulseGenerator trigPulse[Voices::MAX_CH], topPulse, eocPulse;
 	Restrike restrike[Voices::MAX_CH], topRestrike; // RETRIG
+	Restrike chordRestrike;                         // CHORD: strikes of the chord as a whole
+	Strum strum;
 	int lastStep = -1;                              // GRID step of the previous sample (-1: grid off)
 	double phase = 0.0;  // scan progress 0..1 (free running or clocked)
 	int64_t pulses = -1; // clock edges since reset; the first edge after a reset is pulse 0
@@ -130,6 +132,7 @@ struct Rekja : Module, RekjaSkin {
 	int ppqn = 1;
 	bool showImage = true;
 	bool showLines = true;
+	int chordOctave = -1; // CHORD: octaves from the top line note
 
 	// Read by the UI (benign races on plain values).
 	float dispProgress = 0.f;
@@ -138,6 +141,9 @@ struct Rekja : Module, RekjaSkin {
 	double dispBpm = 120.0;
 	int dispChannels = 8;
 	int dispSteps = 0;
+	int dispChordTones = 0;               // CHORD on: tones in dispChord (semitones above C = 0 V)
+	int dispChord[Strum::MAX_TONES] = {};
+	bool dispChordGate = false;
 	float dispY[Voices::MAX_CH] = {};
 	bool dispGate[Voices::MAX_CH] = {};
 	float dispTopY = 0.f;
@@ -237,6 +243,7 @@ struct Rekja : Module, RekjaSkin {
 		root = 0;
 		ppqn = 1;
 		showImage = showLines = true;
+		chordOctave = -1;
 	}
 
 	void process(const ProcessArgs& args) override {
@@ -343,19 +350,41 @@ struct Rekja : Module, RekjaSkin {
 		const int retrig = clamp((int) std::round(params[RETRIG_PARAM].getValue()), 0, NUM_RETRIG - 1);
 		const int gap = std::max(1, (int) std::round(1e-3f * sr)); // a re-strike holds the gate low for 1 ms
 
+		// Poly voices (their strikes are tracked even while CHORD replaces them at the jacks).
 		const Voices& vo = scanner.voices;
-		const int nch = vo.channels;
+		float polyV[Voices::MAX_CH];
+		for (int ch = 0; ch < vo.channels; ch++) {
+			polyV[ch] = pitch(vo.y[ch]);
+			restrike[ch].process(vo.gate[ch], vo.trig[ch], polyV[ch], stepEdge, retrig, gap);
+		}
+
+		// CHORD: a diatonic chord on the top line note (snapped to the scale even with QUANT off), chordOctave
+		// octaves away, struck as a whole under RETRIG and strummed by STRUM.
+		const int chordType = clamp((int) std::round(params[CHORD_PARAM].getValue()), 0, NUM_CHORDS - 1);
+		float tones[Strum::MAX_TONES];
+		int tonesN = 0;
+		if (chordType > 0) {
+			const float rootV = quantize(pitchOf(scanner.topY, range, offset), mask, root) + chordOctave;
+			chordRestrike.process(scanner.topGate, scanner.topTrig, rootV, stepEdge, retrig, gap);
+			tonesN = buildChord(rootV, chordType, mask, root, tones);
+			const int strumSamples = (int) std::round(params[STRUM_PARAM].getValue() * 1e-3f * sr);
+			strum.process(chordRestrike.gate, chordRestrike.trig, tonesN, strumSamples);
+		}
+		else
+			chordRestrike.process(false, false, 0.f, false, retrig, gap);
+
+		const int nch = chordType > 0 ? tonesN : vo.channels;
 		outputs[VOCT_OUTPUT].setChannels(nch);
 		outputs[GATE_OUTPUT].setChannels(nch);
 		outputs[TRIG_OUTPUT].setChannels(nch);
 		for (int ch = 0; ch < nch; ch++) {
-			const float v = pitch(vo.y[ch]);
-			Restrike& r = restrike[ch];
-			r.process(vo.gate[ch], vo.trig[ch], v, stepEdge, retrig, gap);
-			if (r.trig)
+			const bool chord = chordType > 0;
+			const float v = chord ? tones[ch] : polyV[ch];
+			const bool gate = chord ? strum.gate[ch] : restrike[ch].gate;
+			if (chord ? strum.trig[ch] : restrike[ch].trig)
 				trigPulse[ch].trigger(1e-3f);
 			outputs[VOCT_OUTPUT].setVoltage(v, ch);
-			outputs[GATE_OUTPUT].setVoltage(r.gate ? 10.f : 0.f, ch);
+			outputs[GATE_OUTPUT].setVoltage(gate ? 10.f : 0.f, ch);
 			outputs[TRIG_OUTPUT].setVoltage(trigPulse[ch].process(args.sampleTime) ? 10.f : 0.f, ch);
 		}
 		const float topV = pitch(scanner.topY);
@@ -375,12 +404,16 @@ struct Rekja : Module, RekjaSkin {
 			dispDir = dir;
 			dispClock = clocked;
 			dispBpm = clock.bpm;
-			dispChannels = nch;
+			dispChannels = vo.channels;
 			dispSteps = steps;
 			for (int ch = 0; ch < Voices::MAX_CH; ch++) {
 				dispY[ch] = vo.y[ch];
-				dispGate[ch] = ch < nch && vo.gate[ch];
+				dispGate[ch] = chordType == 0 && ch < vo.channels && vo.gate[ch];
 			}
+			dispChordTones = tonesN;
+			for (int k = 0; k < tonesN; k++)
+				dispChord[k] = (int) std::lround(tones[k] * 12.f);
+			dispChordGate = chordType > 0 && chordRestrike.gate;
 			dispTopY = scanner.topY;
 			dispTopGate = scanner.topGate;
 		}
@@ -395,6 +428,7 @@ struct Rekja : Module, RekjaSkin {
 		json_object_set_new(root_, "ppqn", json_integer(ppqn));
 		json_object_set_new(root_, "showImage", json_boolean(showImage));
 		json_object_set_new(root_, "showLines", json_boolean(showLines));
+		json_object_set_new(root_, "chordOctave", json_integer(chordOctave));
 		return root_;
 	}
 
@@ -415,6 +449,8 @@ struct Rekja : Module, RekjaSkin {
 			showImage = json_boolean_value(j);
 		if (json_t* j = json_object_get(root_, "showLines"))
 			showLines = json_boolean_value(j);
+		if (json_t* j = json_object_get(root_, "chordOctave"))
+			chordOctave = clamp((int) json_integer_value(j), -3, 3);
 		if (json_t* j = json_object_get(root_, "image")) {
 			const char* s = json_string_value(j);
 			if (s && *s)
@@ -611,6 +647,18 @@ struct ScanDisplay : Widget {
 			nvgFillColor(vg, nvgRGBA(0xdc, 0xeb, 0xf2, 0xa0));
 			nvgTextAlign(vg, NVG_ALIGN_LEFT | NVG_ALIGN_BOTTOM);
 			nvgText(vg, pad + 2.f, box.size.y - pad - 1.f, im->name.c_str(), NULL);
+			// CHORD on: the chord's notes at the top left, bright while it sounds.
+			if (module->dispChordTones > 0) {
+				std::string s;
+				for (int k = 0; k < module->dispChordTones; k++) {
+					const int n = module->dispChord[k];
+					s += std::string(k ? " " : "") + NOTE_NAMES[((n % 12) + 12) % 12];
+				}
+				nvgFillColor(vg, module->dispChordGate ? nvgRGBA(0xdc, 0xeb, 0xf2, 0xe0) : nvgRGBA(0xdc, 0xeb, 0xf2, 0x60));
+				nvgTextAlign(vg, NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
+				nvgText(vg, pad + 2.f, pad + 1.f, s.c_str(), NULL);
+				nvgFillColor(vg, nvgRGBA(0xdc, 0xeb, 0xf2, 0xa0));
+			}
 			if (module->dispClock) {
 				nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
 				nvgText(vg, box.size.x - pad - 2.f, box.size.y - pad - 1.f, string::f("clock %.1f BPM", module->dispBpm).c_str(), NULL);
@@ -711,6 +759,9 @@ struct RekjaWidget : ModuleWidget {
 				return (size_t) 0;
 			},
 			[=](size_t k) { m->ppqn = PPQN_VALUES[k]; }));
+		menu->addChild(createIndexSubmenuItem("Chord octave (CHORD on)", {"-3", "-2", "-1", "0", "+1", "+2", "+3"},
+			[=]() { return (size_t) (m->chordOctave + 3); },
+			[=](size_t k) { m->chordOctave = (int) k - 3; }));
 		menu->addChild(new MenuSeparator);
 		menu->addChild(createBoolPtrMenuItem("Show image", "", &m->showImage));
 		menu->addChild(createBoolPtrMenuItem("Show edge lines", "", &m->showLines));

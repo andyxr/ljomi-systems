@@ -175,6 +175,35 @@
             "Step"
           ]
         }
+      },
+      {
+        "id": "CHORD",
+        "name": "Chord type",
+        "config": {
+          "type": "switch",
+          "min": 0,
+          "max": 5,
+          "default": 0,
+          "labels": [
+            "Off",
+            "Triad",
+            "7th",
+            "9th",
+            "11th",
+            "13th"
+          ]
+        }
+      },
+      {
+        "id": "STRUM",
+        "name": "Strum delay",
+        "config": {
+          "type": "param",
+          "min": -300,
+          "max": 300,
+          "default": 0,
+          "unit": " ms"
+        }
       }
     ],
     "inputs": [
@@ -245,21 +274,21 @@
       "type": "output",
       "widget": "McJackIn",
       "id": "VOCT",
-      "x": 176,
+      "x": 175.5,
       "y": 32.5
     },
     {
       "type": "output",
       "widget": "McJackIn",
       "id": "GATE",
-      "x": 176,
+      "x": 175.5,
       "y": 61.25
     },
     {
       "type": "output",
       "widget": "McJackIn",
       "id": "TRIG",
-      "x": 176,
+      "x": 175.5,
       "y": 46.875
     },
     {
@@ -385,7 +414,7 @@
       "type": "param",
       "widget": "McTrimpot",
       "id": "MERGE",
-      "x": 176,
+      "x": 175.5,
       "y": 106
     },
     {
@@ -401,6 +430,20 @@
       "id": "RETRIG",
       "x": 94.985,
       "y": 106
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "CHORD",
+      "x": 175.5,
+      "y": 75.625
+    },
+    {
+      "type": "param",
+      "widget": "McMedKnob",
+      "id": "STRUM",
+      "x": 175.5,
+      "y": 90
     }
   ],
   "labels": [
@@ -430,7 +473,7 @@
     },
     {
       "text": "V/OCT",
-      "x": 176,
+      "x": 175.5,
       "y": 26.5,
       "size": 2.403,
       "font": "display",
@@ -438,7 +481,7 @@
     },
     {
       "text": "GATE",
-      "x": 176,
+      "x": 175.5,
       "y": 55.25,
       "size": 2.403,
       "font": "display",
@@ -446,7 +489,7 @@
     },
     {
       "text": "TRIG",
-      "x": 176,
+      "x": 175.5,
       "y": 40.875,
       "size": 2.403,
       "font": "display",
@@ -502,7 +545,7 @@
     },
     {
       "text": "POLY",
-      "x": 176,
+      "x": 175.5,
       "y": 22,
       "size": 3.103,
       "font": "display",
@@ -590,7 +633,7 @@
     },
     {
       "text": "MERGE",
-      "x": 176,
+      "x": 175.5,
       "y": 99.5,
       "size": 2.403,
       "font": "display",
@@ -608,6 +651,22 @@
       "text": "RETRIG",
       "x": 94.985,
       "y": 99.5,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "CHORD",
+      "x": 175.5,
+      "y": 69.625,
+      "size": 2.403,
+      "font": "display",
+      "color": "@screenEdge"
+    },
+    {
+      "text": "STRUM",
+      "x": 175.5,
+      "y": 84,
       "size": 2.403,
       "font": "display",
       "color": "@screenEdge"
@@ -674,14 +733,6 @@
         "label:3"
       ],
       [
-        "output:POS[0]",
-        "label:9"
-      ],
-      [
-        "label:10",
-        "output:EOC[0]"
-      ],
-      [
         "param:DIR[0]",
         "label:17"
       ],
@@ -696,6 +747,14 @@
       [
         "label:25",
         "param:RETRIG[0]"
+      ],
+      [
+        "label:26",
+        "param:CHORD[0]"
+      ],
+      [
+        "label:27",
+        "param:STRUM[0]"
       ]
     ]
   },

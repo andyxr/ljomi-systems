@@ -572,6 +572,56 @@ struct Restrike {
 	}
 };
 
+// ---- Chords on the top line (Scanline's chord mode)
+
+// CHORD positions: tones per chord (0 = off). Every chord stacks thirds within the scale: degrees 0, 2, 4, ... of the
+// scale from the root (triad, 7th, 9th, 11th, 13th).
+static const int CHORD_TONES[] = {0, 3, 4, 5, 6, 7};
+static const int NUM_CHORDS = (int) (sizeof(CHORD_TONES) / sizeof(CHORD_TONES[0]));
+
+// The scale note steps scale tones above v (v itself snapped to the scale first). V/oct, C = 0 V.
+inline float scaleStep(float v, int steps, uint16_t mask, int root) {
+	mask &= 0xFFF;
+	if (!mask) mask = 0xFFF;
+	int s = (int) std::lround(quantize(v, mask, root) * 12.f) - root;
+	for (int k = 0; k < steps; k++) {
+		do s++;
+		while (!(mask & (1 << (((s % 12) + 12) % 12))));
+	}
+	return (s + root) / 12.f;
+}
+
+// Chord of the given CHORD position on the scale note nearest rootV, lowest tone first. Returns the tone count.
+inline int buildChord(float rootV, int type, uint16_t mask, int root, float* out) {
+	const int n = CHORD_TONES[std::max(0, std::min(NUM_CHORDS - 1, type))];
+	for (int k = 0; k < n; k++)
+		out[k] = scaleStep(rootV, 2 * k, mask, root);
+	return n;
+}
+
+// Strum: after a strike, chord tone k opens its gate (with a trigger) k * delay samples later, lowest tone first; a
+// negative delay strums down from the highest tone. All gates follow held, so a re-strike's gap closes them together.
+struct Strum {
+	enum { MAX_TONES = 8 };
+	int since = 1 << 30; // samples since the last strike
+	bool gate[MAX_TONES] = {};
+	bool trig[MAX_TONES] = {};
+
+	void process(bool held, bool strike, int tones, int delay) {
+		if (strike)
+			since = 0;
+		else if (since < (1 << 30))
+			since++;
+		const int d = std::abs(delay);
+		for (int k = 0; k < MAX_TONES; k++) {
+			const int order = delay >= 0 ? k : tones - 1 - k;
+			const int at = order * d;
+			gate[k] = held && k < tones && since >= at;
+			trig[k] = gate[k] && since == at;
+		}
+	}
+};
+
 // One sample of the scanner: crossings at the scan position -> poly voices + the top line. Plain state, no
 // allocation; the caller turns trig flags into pulses.
 struct Scanner {

@@ -38,6 +38,8 @@ struct RekjaSkin {
 		MERGE_PARAM, // unpublished
 		GRID_PARAM, // unpublished
 		RETRIG_PARAM, // unpublished
+		CHORD_PARAM, // unpublished
+		STRUM_PARAM, // unpublished
 		PARAMS_LEN
 	};
 	enum InputId {
@@ -76,6 +78,8 @@ struct RekjaSkin {
 		m->configParam(MERGE_PARAM, 0.0f, 5.0f, 1.5f, "Merge distance", "%");
 		m->configSwitch(GRID_PARAM, 0.0f, 11.0f, 0.0f, "Grid (steps per scan)", {"Off", "2", "3", "4", "6", "8", "12", "16", "24", "32", "48", "64"});
 		m->configSwitch(RETRIG_PARAM, 0.0f, 2.0f, 0.0f, "Retrigger", {"Off", "Note", "Step"});
+		m->configSwitch(CHORD_PARAM, 0.0f, 5.0f, 0.0f, "Chord type", {"Off", "Triad", "7th", "9th", "11th", "13th"});
+		m->configParam(STRUM_PARAM, -300.0f, 300.0f, 0.0f, "Strum delay", " ms");
 		m->configInput(CLOCK_INPUT, "Clock");
 		m->configInput(RESET_INPUT, "Reset trigger");
 		m->configInput(PLAY_INPUT, "Play/stop trigger");
@@ -94,9 +98,9 @@ struct RekjaSkin {
 	template <class W>
 	static void addWidgets(W* w, Module* m) {
 		w->addScanDisplay(0, math::Rect(mm2px(Vec(6.65f, 25.09f)), mm2px(Vec(145.77f, 69.79f))));
-		w->addOutput(createOutputCentered<McJackIn>(mm2px(Vec(176.0f, 32.5f)), m, VOCT_OUTPUT));
-		w->addOutput(createOutputCentered<McJackIn>(mm2px(Vec(176.0f, 61.25f)), m, GATE_OUTPUT));
-		w->addOutput(createOutputCentered<McJackIn>(mm2px(Vec(176.0f, 46.875f)), m, TRIG_OUTPUT));
+		w->addOutput(createOutputCentered<McJackIn>(mm2px(Vec(175.5f, 32.5f)), m, VOCT_OUTPUT));
+		w->addOutput(createOutputCentered<McJackIn>(mm2px(Vec(175.5f, 61.25f)), m, GATE_OUTPUT));
+		w->addOutput(createOutputCentered<McJackIn>(mm2px(Vec(175.5f, 46.875f)), m, TRIG_OUTPUT));
 		w->addOutput(createOutputCentered<McJackIn>(mm2px(Vec(160.8f, 32.5f)), m, TOP_VOCT_OUTPUT));
 		w->addOutput(createOutputCentered<McJackIn>(mm2px(Vec(160.8f, 61.25f)), m, TOP_GATE_OUTPUT));
 		w->addOutput(createOutputCentered<McJackIn>(mm2px(Vec(160.8f, 46.875f)), m, TOP_TRIG_OUTPUT));
@@ -114,9 +118,11 @@ struct RekjaSkin {
 		w->addParam(createParamCentered<McMedKnob>(mm2px(Vec(131.66f, 106.0f)), m, SENS_PARAM));
 		w->addParam(createParamCentered<McMedKnob>(mm2px(Vec(148.36f, 106.0f)), m, RANGE_PARAM));
 		w->addParam(createParamCentered<McMedKnob>(mm2px(Vec(160.8f, 106.0f)), m, OFFSET_PARAM));
-		w->addParam(createParamCentered<McTrimpot>(mm2px(Vec(176.0f, 106.0f)), m, MERGE_PARAM));
+		w->addParam(createParamCentered<McTrimpot>(mm2px(Vec(175.5f, 106.0f)), m, MERGE_PARAM));
 		w->addParam(createParamCentered<McMedKnob>(mm2px(Vec(82.76f, 106.0f)), m, GRID_PARAM));
 		w->addParam(createParamCentered<McMedKnob>(mm2px(Vec(94.985f, 106.0f)), m, RETRIG_PARAM));
+		w->addParam(createParamCentered<McMedKnob>(mm2px(Vec(175.5f, 75.625f)), m, CHORD_PARAM));
+		w->addParam(createParamCentered<McMedKnob>(mm2px(Vec(175.5f, 90.0f)), m, STRUM_PARAM));
 	}
 
 	// Compile-time check that module M's own enums match the skin: static_assert(RekjaSkin::SameInterface<M>::ok, "");
@@ -133,6 +139,8 @@ struct RekjaSkin {
 		static_assert(int(M::MERGE_PARAM) == int(MERGE_PARAM), "MERGE_PARAM differs from the skin");
 		static_assert(int(M::GRID_PARAM) == int(GRID_PARAM), "GRID_PARAM differs from the skin");
 		static_assert(int(M::RETRIG_PARAM) == int(RETRIG_PARAM), "RETRIG_PARAM differs from the skin");
+		static_assert(int(M::CHORD_PARAM) == int(CHORD_PARAM), "CHORD_PARAM differs from the skin");
+		static_assert(int(M::STRUM_PARAM) == int(STRUM_PARAM), "STRUM_PARAM differs from the skin");
 		static_assert(int(M::PARAMS_LEN) == int(PARAMS_LEN), "PARAMS_LEN differs from the skin");
 		static_assert(int(M::CLOCK_INPUT) == int(CLOCK_INPUT), "CLOCK_INPUT differs from the skin");
 		static_assert(int(M::RESET_INPUT) == int(RESET_INPUT), "RESET_INPUT differs from the skin");
@@ -162,16 +170,16 @@ struct RekjaSkinLabels : Widget {
 		drawText(args.vg, font_display, 93.98f, 10.0f, "REKJA", 6.003f, RekjaTheme::title(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 83.76f, 125.0f, "LJOMI", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 106.76f, 125.0f, "SYSTEMS", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_display, 176.0f, 26.5f, "V/OCT", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_display, 176.0f, 55.25f, "GATE", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_display, 176.0f, 40.875f, "TRIG", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 175.5f, 26.5f, "V/OCT", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 175.5f, 55.25f, "GATE", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 175.5f, 40.875f, "TRIG", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 160.8f, 26.5f, "V/OCT", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 160.8f, 55.25f, "GATE", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 160.8f, 40.875f, "TRIG", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 160.8f, 84.0f, "POS", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 160.8f, 69.625f, "EOC", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 160.8f, 22.0f, "TOP LINE", 3.103f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_display, 176.0f, 22.0f, "POLY", 3.103f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 175.5f, 22.0f, "POLY", 3.103f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 10.26f, 99.5f, "CLOCK", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 26.548f, 99.5f, "RESET", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 45.547f, 99.5f, "PLAY", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
@@ -182,9 +190,11 @@ struct RekjaSkinLabels : Widget {
 		drawText(args.vg, font_display, 131.66f, 99.5f, "SENS", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 148.36f, 99.5f, "RANGE", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 160.8f, 99.5f, "OFFS", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
-		drawText(args.vg, font_display, 176.0f, 99.5f, "MERGE", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 175.5f, 99.5f, "MERGE", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 82.76f, 99.5f, "GRID", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 		drawText(args.vg, font_display, 94.985f, 99.5f, "RETRIG", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 175.5f, 69.625f, "CHORD", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
+		drawText(args.vg, font_display, 175.5f, 84.0f, "STRUM", 2.403f, RekjaTheme::screenEdge(), NVG_ALIGN_CENTER, 0.0f);
 	}
 
 	// Text vertically centred at (xmm, ymm); size and spacing in mm.

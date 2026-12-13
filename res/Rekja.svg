@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <svg width="187.96mm" height="128.5mm" viewBox="0 0 187.96 128.5" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
  <title>Rekja layout</title>
- <g id="layer-artwork-2" class="layer">
+ <g id="layer-artwork" class="layer">
   <title>Artwork</title>
   <title>Rekja layout</title>
   <g id="mm-scale" transform="matrix(0.338667 0 0 0.338667 0 0)">
@@ -422,5 +422,7 @@
     </path>
    </g>
   </g>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="160.01" y="23.48" width="1.57" height="4.63" id="svg_359"/>
+  <rect fill="#acc3d4" stroke="#000000" stroke-width="0" stroke-linejoin="bevel" stroke-linecap="round" stroke-opacity="0" x="174.69" y="23.48" width="1.57" height="4.63" id="svg_360"/>
  </g>
 </svg>

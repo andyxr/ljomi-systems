@@ -71,6 +71,23 @@ at once. In a left-to-right scan, those are the near-vertical edges.
   A strike drops the gate for 1 ms and raises it again with a TRIG pulse, just like a new note, so envelopes driven by
   either GATE or TRIG retrigger. The TOP LINE jacks follow the same rules.
 
+### Chords
+
+- **CHORD** (Off, Triad, 7th, 9th, 11th, 13th; default Off): the POLY jacks play a chord built on the top line instead of
+  one voice per crossing. Its root is the TOP LINE note snapped to the scale (always, even with QUANT off, since the
+  chord is built from the scale), and its notes stack every other scale note above the root: in C major a triad on D is
+  D F A, a 7th on G is G B D F, and a 13th on C is C E G B D F A. The POLY jacks carry one channel per chord note (3 to
+  7), and the **Poly voices** setting doesn't apply. The TOP LINE jacks still play the melody, so one image gives a tune
+  and its harmony. Set the chord's register with **Chord octave** in the context menu (default one octave below the top
+  line).
+- **STRUM** (-300 to +300 ms, default 0): the time between one chord note starting and the next. Positive strums up
+  from the lowest note, negative down from the highest, 0 plays them together. The notes all stop together.
+
+The chord sounds while the top line has a crossing, and RETRIG works on the whole chord: **Off** holds it while the root
+moves underneath, **Note** strikes it again when the root reaches a new scale note, **Step** on every GRID step. Each
+strike is strummed again. The screen shows the chord's notes at the top left (bright while it sounds) and hides the
+voice dots.
+
 ### Transport
 
 - **CLOCK:** a clock here sets the tempo; SCAN LEN then counts beats and the scan locks to the pulses, so it always
@@ -86,7 +103,7 @@ at once. In a left-to-right scan, those are the near-vertical edges.
 
 | Jack | |
 |---|---|
-| **POLY V/OCT** | One channel per voice; how many is set in the context menu (**Poly voices**, 1 to 16, default 8). A voice's pitch holds after its gate drops. |
+| **POLY V/OCT** | One channel per voice; how many is set in the context menu (**Poly voices**, 1 to 16, default 8). A voice's pitch holds after its gate drops. With CHORD on: one channel per chord note. |
 | **POLY GATE** | 10 V while that voice's line is under the scan. |
 | **POLY TRIG** | A 1 ms pulse when the voice starts on a new line. |
 | **TOP LINE V/OCT** | Pitch of the highest crossing (held when there's nothing under the scan). |
@@ -125,9 +142,10 @@ With GRID on, faint lines across the screen mark the step boundaries.
   Mixolydian, Locrian, Major pentatonic, Minor pentatonic, Blues, Whole tone, Hirajoshi or Japanese (in).
 - **Root**: the scale's key note, C to B.
 - **Clock PPQN**: 1, 2, 4, 8 or 24 pulses per quarter note.
+- **Chord octave (CHORD on)**: -3 to +3 octaves from the top line note (default -1).
 - **Show image** and **Show edge lines**: what the screen draws. They don't change the sound.
 
-The image's file path, the voice count, scale, root, PPQN and the two display settings are saved with the patch. The
+The image's file path, the voice count, scale, root, PPQN, chord octave and the two display settings are saved with the patch. The
 image itself is not: if you move or delete the file, Rekja shows "could not load that image" when the patch opens.
 
 ## Tips
