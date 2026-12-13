@@ -338,10 +338,318 @@ static void testScanner() {
 	CHECK(s.voices.channels == 2);
 }
 
+// --- timing grid and retrigger ----------------------------------------------------------------------------------
+
+// A slope rising from y = 80 at x = 10 to y = 20 at x = 190 (filled below), 200 x 100: one crossing per column.
+static Scene slopeScene() {
+	int w = 200, h = 100;
+	std::vector<uint8_t> px((size_t) w * h, 0);
+	for (int x = 10; x < 190; x++) {
+		const int top = (int) std::lround(80.f - 60.f * (x - 10) / 180.f);
+		for (int y = top; y < h; y++) px[(size_t) y * w + x] = 255;
+	}
+	return buildScene(toGray(px.data(), w, h, 1, 640), SceneParams());
+}
+
+struct GridRun {
+	int rises = 0, trigs = 0;      // top line output
+	int pitchChanges = 0;          // top-line pitch changes while held that were not on a step edge
+	int shortestLow = 1 << 30, longestLow = 0; // gate-low runs between two high runs
+	bool matchesVoices = true;     // RETRIG_OFF: output gate/trig == Scanner's on every channel
+	int minTrigGap = 1 << 30;      // fewest samples between two top-line triggers
+};
+
+static GridRun runGrid(const Scene& sc, int steps, int mode, int gap, bool quant = false) {
+	const int N = SR; // one scan per second
+	Scanner s;
+	s.setChannels(4);
+	Restrike top, poly[Voices::MAX_CH];
+	GridRun r;
+	int lastStep = -1, low = 0;
+	bool was = false, seenHigh = false;
+	float lastPitch = 0.f;
+	int lastTrig = -1;
+	for (int i = 0; i < N; i++) {
+		const float progress = (float) i / N;
+		const int k = gridStep(progress, steps);
+		const bool edge = k >= 0 && k != lastStep;
+		lastStep = k;
+		s.process(&sc, gridProgress(progress, steps), true, 0.015f);
+		auto pitch = [&](float y) {
+			const float v = pitchOf(y, 3.f, 0.f);
+			return quant ? quantize(v, 0xAB5, 0) : v;
+		};
+		const float p = pitch(s.topY);
+		top.process(s.topGate, s.topTrig, p, edge, mode, gap);
+		for (int ch = 0; ch < s.voices.channels; ch++) {
+			poly[ch].process(s.voices.gate[ch], s.voices.trig[ch], pitch(s.voices.y[ch]), edge, mode, gap);
+			if (poly[ch].gate != s.voices.gate[ch] || poly[ch].trig != s.voices.trig[ch]) r.matchesVoices = false;
+		}
+		if (top.gate != s.topGate || top.trig != s.topTrig) r.matchesVoices = false;
+		r.trigs += top.trig;
+		if (top.trig) {
+			if (lastTrig >= 0) r.minTrigGap = std::min(r.minTrigGap, i - lastTrig);
+			lastTrig = i;
+		}
+		if (top.gate && !was) {
+			r.rises++;
+			if (seenHigh) {
+				r.shortestLow = std::min(r.shortestLow, low);
+				r.longestLow = std::max(r.longestLow, low);
+			}
+		}
+		if (top.gate) seenHigh = true;
+		low = top.gate ? 0 : low + 1;
+		if (s.topGate && was && p != lastPitch && !edge) r.pitchChanges++;
+		was = top.gate;
+		lastPitch = p;
+	}
+	return r;
+}
+
+static void testGrid() {
+	CHECK(gridStep(0.3f, 0) == -1);
+	CHECK(gridProgress(0.3f, 0) == 0.3f);
+	CHECK(gridStep(0.f, 4) == 0 && gridStep(0.5f, 4) == 2 && gridStep(0.999f, 4) == 3 && gridStep(1.f, 4) == 3);
+	for (int g = 1; g < NUM_GRID; g++) { // a phase exactly on a boundary is in the new step
+		const int n = GRID_STEPS[g];
+		for (int k = 0; k < n; k++) CHECK(gridStep((float) ((double) k / n), n) == k);
+	}
+	CHECK(std::fabs(gridProgress(0.30f, 8) - 0.25f) < 1e-6f);
+
+	{ // NOTE hysteresis: fluttering across a half-semitone boundary doesn't strike; a real move does.
+		Restrike r;
+		r.process(true, true, 28.f / 12.f, false, RETRIG_NOTE, 4);
+		int strikes = 0;
+		for (int i = 0; i < 100; i++) {
+			r.process(true, false, (i & 1 ? 28.45f : 28.6f) / 12.f, false, RETRIG_NOTE, 4);
+			strikes += !r.gate;
+		}
+		CHECK(strikes == 0);
+		r.process(true, false, 28.7f / 12.f, false, RETRIG_NOTE, 4);
+		CHECK(!r.gate);
+		for (int i = 0; i < 3; i++) r.process(true, false, 28.7f / 12.f, false, RETRIG_NOTE, 4);
+		CHECK(!r.gate && !r.trig);
+		r.process(true, false, 28.7f / 12.f, false, RETRIG_NOTE, 4);
+		CHECK(r.gate && r.trig); // gate low for exactly 4 samples, then the strike
+	}
+
+	const Scene sc = slopeScene();
+	const int gap = SR / 1000;
+	// Grid off, retrigger off: exactly the Scanner's gates and triggers (the module before this feature).
+	GridRun off = runGrid(sc, 0, RETRIG_OFF, gap);
+	CHECK(off.matchesVoices);
+	CHECK(off.rises == 1 && off.trigs == 1);
+	CHECK(off.pitchChanges > 1000); // free glide
+	// Grid on (8 steps), retrigger off: one legato note whose pitch only moves on step edges.
+	GridRun g8 = runGrid(sc, 8, RETRIG_OFF, gap);
+	CHECK(g8.rises == 1 && g8.trigs == 1);
+	CHECK(g8.pitchChanges == 0);
+	CHECK(g8.matchesVoices);
+	// STEP: the line is under the scan at the starts of steps 1..7 (x = 0.125 .. 0.875): a strike on each.
+	GridRun st = runGrid(sc, 8, RETRIG_STEP, gap);
+	CHECK(st.rises == 7 && st.trigs == 7);
+	CHECK(st.shortestLow == gap && st.longestLow == gap);
+	// STEP without a grid never re-strikes.
+	CHECK(runGrid(sc, 0, RETRIG_STEP, gap).matchesVoices);
+	// NOTE, unquantised glide over ~1.8 octaves: the first strike plus one per semitone passed, each gap exactly 1 ms,
+	// and no double strikes at a semitone boundary (the slope takes ~40 ms per semitone).
+	GridRun nt = runGrid(sc, 0, RETRIG_NOTE, gap);
+	CHECK(nt.trigs >= 20 && nt.trigs <= 26 && nt.rises == nt.trigs);
+	CHECK(nt.minTrigGap > SR / 100);
+	CHECK(nt.shortestLow == gap && nt.longestLow == gap);
+	// NOTE quantised to C major: fewer strikes (only scale notes), and never more than one per step with a grid.
+	GridRun nq = runGrid(sc, 0, RETRIG_NOTE, gap, true);
+	CHECK(nq.trigs >= 11 && nq.trigs < nt.trigs);
+	GridRun nq8 = runGrid(sc, 8, RETRIG_NOTE, gap, true);
+	CHECK(nq8.trigs >= 2 && nq8.trigs <= 7);
+	// Zero gap: the gate stays high and only the trigger marks the strike.
+	GridRun z = runGrid(sc, 8, RETRIG_STEP, 0);
+	CHECK(z.rises == 1 && z.trigs == 7);
+	std::printf("grid: STEP x8 %d strikes, NOTE glide %d (min %.1f ms apart), NOTE C major %d (x8 grid: %d)\n", st.trigs, nt.trigs,
+	            nt.minTrigGap * 1e3 / SR, nq.trigs, nq8.trigs);
+}
+
+// --- chords -----------------------------------------------------------------------------------------------------
+
+static bool near(float a, float b) { return std::fabs(a - b) < 1e-5f; }
+
+static void testChords() {
+	const uint16_t MAJ = 0xAB5;
+	// Scale steps in C major from C: E is 2 steps up, G 4, the next C 7.
+	CHECK(near(scaleStep(0.f, 2, MAJ, 0), 4 / 12.f));
+	CHECK(near(scaleStep(0.f, 4, MAJ, 0), 7 / 12.f));
+	CHECK(near(scaleStep(0.f, 7, MAJ, 0), 1.f));
+	CHECK(near(scaleStep(1.1f / 12.f, 0, MAJ, 0), 2 / 12.f)); // off-scale snaps to the nearest scale note first: D
+	CHECK(near(scaleStep(0.4f / 12.f, 0, MAJ, 0), 0.f));       // ... or C
+	float t[8];
+	// Off.
+	CHECK(buildChord(0.f, 0, MAJ, 0, t) == 0);
+	// D minor triad in C major: D F A.
+	CHECK(buildChord(2 / 12.f, 1, MAJ, 0, t) == 3);
+	CHECK(near(t[0], 2 / 12.f) && near(t[1], 5 / 12.f) && near(t[2], 9 / 12.f));
+	// G7 in C major: G B D F.
+	CHECK(buildChord(7 / 12.f, 2, MAJ, 0, t) == 4);
+	CHECK(near(t[0], 7 / 12.f) && near(t[1], 11 / 12.f) && near(t[2], 14 / 12.f) && near(t[3], 17 / 12.f));
+	// 13th on C: C E G B D F A, all in the scale and rising.
+	CHECK(buildChord(0.f, 5, MAJ, 0, t) == 7);
+	const int c13[7] = {0, 4, 7, 11, 14, 17, 21};
+	for (int k = 0; k < 7; k++) CHECK(near(t[k], c13[k] / 12.f));
+	// A root off the scale snaps first; root key D: D major triad on D = D F# A.
+	CHECK(buildChord(2.4f / 12.f, 1, MAJ, 2, t) == 3);
+	CHECK(near(t[0], 2 / 12.f) && near(t[1], 6 / 12.f) && near(t[2], 9 / 12.f));
+	// Negative voltages (an octave down) work the same.
+	CHECK(buildChord(-1.f, 1, MAJ, 0, t) == 3 && near(t[0], -1.f) && near(t[1], -8 / 12.f) && near(t[2], -5 / 12.f));
+
+	// Strum up, 10 samples apart: tone k opens at 10k with one trigger each; held low closes all at once.
+	Strum s;
+	int trigAt[3] = {-1, -1, -1};
+	for (int i = 0; i < 40; i++) {
+		s.process(true, i == 0, 3, 10);
+		for (int k = 0; k < 3; k++) if (s.trig[k]) { CHECK(trigAt[k] < 0); trigAt[k] = i; }
+		if (i == 5) CHECK(s.gate[0] && !s.gate[1] && !s.gate[2]);
+	}
+	CHECK(trigAt[0] == 0 && trigAt[1] == 10 && trigAt[2] == 20);
+	CHECK(!s.gate[3]); // beyond the chord
+	s.process(false, false, 3, 10);
+	CHECK(!s.gate[0] && !s.gate[1] && !s.gate[2]);
+	// Strum down: highest tone first.
+	Strum d;
+	int downAt[3] = {-1, -1, -1};
+	for (int i = 0; i < 40; i++) {
+		d.process(true, i == 0, 3, -10);
+		for (int k = 0; k < 3; k++) if (d.trig[k]) downAt[k] = i;
+	}
+	CHECK(downAt[2] == 0 && downAt[1] == 10 && downAt[0] == 20);
+	// No strum: all together. A new strike restarts the strum.
+	Strum z;
+	z.process(true, true, 4, 0);
+	CHECK(z.trig[0] && z.trig[1] && z.trig[2] && z.trig[3]);
+	Strum r;
+	for (int i = 0; i < 15; i++) r.process(true, i == 0, 3, 10);
+	r.process(true, true, 3, 10);
+	CHECK(r.trig[0] && !r.gate[1]);
+
+	// On the slope with RETRIG Note (quantised root): one chord strike per new root, each a triad in C major,
+	// an octave below the top line.
+	const Scene sc = slopeScene();
+	Scanner sn;
+	Restrike rs;
+	Strum st;
+	int strikes = 0, roots = 0, lastRoot = -999;
+	bool ok = true;
+	for (int i = 0; i < SR; i++) {
+		sn.process(&sc, (float) i / SR, true, 0.015f);
+		const float rootV = quantize(pitchOf(sn.topY, 3.f, 0.f), MAJ, 0) - 1.f;
+		rs.process(sn.topGate, sn.topTrig, rootV, false, RETRIG_NOTE, SR / 1000);
+		float tones[8];
+		const int n = buildChord(rootV, 1, MAJ, 0, tones);
+		st.process(rs.gate, rs.trig, n, SR / 100);
+		strikes += st.trig[0];
+		if (sn.topGate) {
+			const int r12 = (int) std::lround(rootV * 12.f);
+			if (r12 != lastRoot) { roots++; lastRoot = r12; }
+			for (int k = 0; k < n; k++) {
+				const int sem = (((int) std::lround(tones[k] * 12.f) % 12) + 12) % 12;
+				if (!(MAJ & (1 << sem))) ok = false;
+				if (k && !(tones[k] > tones[k - 1])) ok = false;
+			}
+		}
+	}
+	CHECK(ok);
+	CHECK(strikes == roots && roots >= 11);
+	std::printf("chords: %d triads struck along the slope\n", strikes);
+}
+
+// --- radar ------------------------------------------------------------------------------------------------------
+
+static Scene radarOf(const std::vector<uint8_t>& px, int w, int h) {
+	ScanSet s;
+	buildScanSet(s, toGray(px.data(), w, h, 1, 640), SceneParams());
+	return s.radar;
+}
+
+static void testRadar() {
+	const int w = 200, h = 200;
+	const float R = std::hypot(100.f, 100.f);
+	auto fill = [&](std::vector<uint8_t>& px, int x0, int y0, int x1, int y1) {
+		for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) px[(size_t) y * w + x] = 255;
+	};
+	CHECK(near(ScanSet::sceneX(DIR_RADAR, 0.3f), 0.3f));
+	{ // polar basics: 12 o'clock = 0, 3 o'clock = 0.25, clockwise; corners at r = 1
+		Polar p = toPolar(0.5f, 0.f, w, h);
+		CHECK(near(p.a, 0.f) && std::fabs(p.r - 100.f / R) < 1e-4f);
+		CHECK(near(toPolar(1.f, 0.5f, w, h).a, 0.25f) && near(toPolar(0.5f, 1.f, w, h).a, 0.5f) && near(toPolar(0.f, 0.5f, w, h).a, 0.75f));
+		CHECK(near(toPolar(1.f, 1.f, w, h).r, 1.f));
+	}
+	Crossing cr[16];
+	{ // A disc of radius 60 at the centre: one crossing at every angle, at r = 60 / R, including either side of 12 o'clock.
+		std::vector<uint8_t> px((size_t) w * h, 0);
+		for (int y = 0; y < h; y++) for (int x = 0; x < w; x++)
+			if (std::hypot(x + 0.5f - 100.f, y + 0.5f - 100.f) < 60.f) px[(size_t) y * w + x] = 255;
+		const Scene sc = radarOf(px, w, h);
+		const float a[] = {0.0001f, 0.05f, 0.125f, 0.25f, 0.4f, 0.5f, 0.75f, 0.9f, 0.9999f};
+		for (float x : a) {
+			const int n = sc.crossings(x, cr, 16);
+			CHECK(n == 1);
+			if (n == 1) CHECK(std::fabs((1.f - cr[0].y) - 60.f / R) < 0.02f);
+		}
+		// A full sweep: one contour, so the top line holds one note all the way round (even across the seam and
+		// wherever the contour's trace started).
+		Scanner s;
+		int trigs = 0, rises = 0;
+		bool was = false;
+		for (int i = 0; i < 4000; i++) {
+			s.process(&sc, ScanSet::sceneX(DIR_RADAR, i / 4000.f), true, 0.015f);
+			trigs += s.topTrig;
+			rises += s.topGate && !was;
+			was = s.topGate;
+		}
+		CHECK(trigs == 1 && rises == 1);
+	}
+	{ // A horizontal bar above the centre (y 48..52, x 20..180) plus the disc's edge further out at the top.
+		std::vector<uint8_t> px((size_t) w * h, 0);
+		fill(px, 20, 48, 180, 52);
+		const Scene sc = radarOf(px, w, h);
+		// MERGE 5%: the bar's two edges, 4 px apart, become one crossing at its middle.
+		int n = sc.crossings(0.0001f, cr, 16, 0.05f); // straight up: the bar at distance 50
+		CHECK(n == 1 && std::fabs((1.f - cr[0].y) - 50.f / R) < 0.02f);
+		CHECK(sc.crossings(0.0001f, cr, 16, 0.f) == 2); // without MERGE: both edges
+		n = sc.crossings(0.125f, cr, 16, 0.05f); // up-right at 45 degrees: the bar at (150, 50), distance 50 * sqrt 2
+		CHECK(n == 1 && std::fabs((1.f - cr[0].y) - 50.f * std::sqrt(2.f) / R) < 0.02f);
+		CHECK(sc.crossings(0.25f, cr, 16) == 0); // 3 o'clock and 6 o'clock miss it
+		CHECK(sc.crossings(0.5f, cr, 16) == 0);
+	}
+	{ // A bar along the 3 o'clock ray (y 98..102, x 110..190): its long edges lie along the ray and never sound.
+		std::vector<uint8_t> px((size_t) w * h, 0);
+		fill(px, 110, 98, 190, 102);
+		const Scene sc = radarOf(px, w, h);
+		const float a[] = {0.245f, 0.25f, 0.255f};
+		for (float x : a) {
+			const int n = sc.crossings(x, cr, 16);
+			for (int i = 0; i < n; i++) {
+				const float r = 1.f - cr[i].y;
+				CHECK(!(r > 0.15f && r < 0.6f)); // only the end caps (r ~ 0.07 and 0.64) may cross
+			}
+		}
+	}
+	{ // Outermost first: the top line is the crossing furthest from the centre (the highest pitch).
+		std::vector<uint8_t> px((size_t) w * h, 0);
+		fill(px, 60, 70, 140, 74);   // near bar, distance ~28
+		fill(px, 40, 20, 160, 24);   // far bar, distance ~78
+		const Scene sc = radarOf(px, w, h);
+		const int n = sc.crossings(0.0001f, cr, 16, 0.05f);
+		CHECK(n == 2 && cr[0].y < cr[1].y && std::fabs((1.f - cr[0].y) - 78.f / R) < 0.03f);
+	}
+}
+
 int main(int argc, char** argv) {
 	testQuantize();
 	testRootAndScales();
 	testScanner();
+	testGrid();
+	testChords();
+	testRadar();
 	testSynthetic();
 
 	SceneParams sp;

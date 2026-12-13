@@ -41,8 +41,11 @@ sounding (see [The screen](#the-screen) below).
 
 ### Scan
 
-- **DIR:** which way the scan travels: left to right (default), right to left, top to bottom or bottom to top. For the
-  top-to-bottom and bottom-to-top scans, pitch rises from the left of the image to the right.
+- **DIR:** which way the scan travels: left to right (default), right to left, top to bottom, bottom to top, or
+  **Radar**. For the top-to-bottom and bottom-to-top scans, pitch rises from the left of the image to the right.
+  **Radar** sweeps a ray around the centre of the image, clockwise from 12 o'clock, once per pass. Pitch rises with the
+  distance from the centre: the centre is OFFS, the corners OFFS + RANGE (so the full range is only reached on the
+  diagonals), and TOP LINE plays the crossing furthest out. A ring around the centre holds one note all the way round.
 - **SCAN LEN:** how long one pass across the image takes. Free running it goes from 0.25 s to 128 s (default 8 s). With
   a clock at CLOCK it counts beats instead: 1/4 beat to 128 beats, in powers of two (default 8 beats).
 - **SENS** (default 50%): how faint an edge can be and still become a line. Turn it up to pick up soft edges, such as
@@ -51,7 +54,43 @@ sounding (see [The screen](#the-screen) below).
   midpoint. A drawn stroke has an edge on each side, so this stops every pen line sounding twice.
 
 Edges that lie almost along the scan line (within 15 degrees of it) never sound: the scan would cross their whole length
-at once. In a left-to-right scan, those are the near-vertical edges.
+at once. In a left-to-right scan, those are the near-vertical edges; in Radar, the stretches of a line that point
+  towards the centre.
+
+### Rhythm
+
+- **GRID** (Off, or 2, 3, 4, 6, 8, 12, 16, 24, 32, 48 or 64 steps per scan; default Off): divides each pass into equal
+  steps. Rekja reads the image only at the start of each step, so voices start, stop and change pitch on the step
+  boundaries and hold in between: the scan becomes a step sequencer. With a clock at CLOCK the steps fall on the beat,
+  and the tooltip also shows a step's note value (an 8-beat scan with 32 steps is "32 (1/16)"; 3, 6, 12, 24 and 48 give
+  triplets, such as "12 (1/4T)"). The screen draws a faint line at each step boundary. The scan line, POS and EOC keep
+  moving smoothly.
+- **RETRIG** (default Off): when a voice that is already sounding strikes again.
+  - **Off:** a line that stays under the scan keeps one long gate, and its pitch slides or steps under it (legato).
+  - **Note:** the voice strikes again whenever its pitch reaches a new note: a new scale note with QUANT on, or a new
+    semitone with QUANT off (the pitch still glides between them). Works with GRID off too, so a sloping line plays
+    separately struck notes instead of one held gate.
+  - **Step:** every sounding voice strikes again on every GRID step. Needs GRID; with GRID off it acts like Off.
+
+  A strike drops the gate for 1 ms and raises it again with a TRIG pulse, just like a new note, so envelopes driven by
+  either GATE or TRIG retrigger. The TOP LINE jacks follow the same rules.
+
+### Chords
+
+- **CHORD** (Off, Triad, 7th, 9th, 11th, 13th; default Off): the POLY jacks play a chord built on the top line instead of
+  one voice per crossing. Its root is the TOP LINE note snapped to the scale (always, even with QUANT off, since the
+  chord is built from the scale), and its notes stack every other scale note above the root: in C major a triad on D is
+  D F A, a 7th on G is G B D F, and a 13th on C is C E G B D F A. The POLY jacks carry one channel per chord note (3 to
+  7), and the **Poly voices** setting doesn't apply. The TOP LINE jacks still play the melody, so one image gives a tune
+  and its harmony. Set the chord's register with **Chord octave** in the context menu (default one octave below the top
+  line).
+- **STRUM** (-300 to +300 ms, default 0): the time between one chord note starting and the next. Positive strums up
+  from the lowest note, negative down from the highest, 0 plays them together. The notes all stop together.
+
+The chord sounds while the top line has a crossing, and RETRIG works on the whole chord: **Off** holds it while the root
+moves underneath, **Note** strikes it again when the root reaches a new scale note, **Step** on every GRID step. Each
+strike is strummed again. The screen shows the chord's notes at the top left (bright while it sounds) and hides the
+voice dots.
 
 ### Transport
 
@@ -68,7 +107,7 @@ at once. In a left-to-right scan, those are the near-vertical edges.
 
 | Jack | |
 |---|---|
-| **POLY V/OCT** | One channel per voice; how many is set in the context menu (**Poly voices**, 1 to 16, default 8). A voice's pitch holds after its gate drops. |
+| **POLY V/OCT** | One channel per voice; how many is set in the context menu (**Poly voices**, 1 to 16, default 8). A voice's pitch holds after its gate drops. With CHORD on: one channel per chord note. |
 | **POLY GATE** | 10 V while that voice's line is under the scan. |
 | **POLY TRIG** | A 1 ms pulse when the voice starts on a new line. |
 | **TOP LINE V/OCT** | Pitch of the highest crossing (held when there's nothing under the scan). |
@@ -94,8 +133,10 @@ twice, and each crossing is a voice of its own.
 4. **Voices**: a dot for each voice that's sounding, one colour per channel. Here the scan crosses the sun (twice: top
    and bottom) and four ridges.
 5. **File name** of the image.
-6. **Scan line**: where the scan is now.
+6. **Scan line**: where the scan is now (in Radar, a ray from the centre).
 7. **Clock tempo**: shown while a clock is running at CLOCK.
+
+With GRID on, faint lines across the screen mark the step boundaries (spokes in Radar).
 
 ## Context menu
 
@@ -105,9 +146,10 @@ twice, and each crossing is a voice of its own.
   Mixolydian, Locrian, Major pentatonic, Minor pentatonic, Blues, Whole tone, Hirajoshi or Japanese (in).
 - **Root**: the scale's key note, C to B.
 - **Clock PPQN**: 1, 2, 4, 8 or 24 pulses per quarter note.
+- **Chord octave (CHORD on)**: -3 to +3 octaves from the top line note (default -1).
 - **Show image** and **Show edge lines**: what the screen draws. They don't change the sound.
 
-The image's file path, the voice count, scale, root, PPQN and the two display settings are saved with the patch. The
+The image's file path, the voice count, scale, root, PPQN, chord octave and the two display settings are saved with the patch. The
 image itself is not: if you move or delete the file, Rekja shows "could not load that image" when the patch opens.
 
 ## Tips
@@ -116,10 +158,15 @@ image itself is not: if you move or delete the file, Rekja shows "could not load
   well. A busy photo can give dozens of short lines; turn SENS down, or lower **Poly voices**, to thin them out.
 - **Draw your own.** A few strokes in any paint program make a score: the higher the stroke, the higher the note. Raise
   MERGE if each stroke plays twice.
-- **Glide or step.** With QUANT off, slopes in the image become portamento. With it on, they become runs of scale notes.
+- **Glide or step.** With QUANT off, slopes in the image become portamento. With it on, they become runs of scale notes;
+  set RETRIG to Note to strike each one.
+- **Sequence a picture.** Patch a clock, set GRID to 16 and RETRIG to Step: every line plays a steady pulse whose pitch
+  follows the line's shape.
 - **The skyline is a melody.** TOP LINE follows the upper edge of the picture, so it gives one clear line even when the
   POLY jacks are playing a dense chord.
-- **Turn the image.** The four DIR settings read the same picture as four different pieces.
+- **Turn the image.** The five DIR settings read the same picture as five different pieces.
+- **Radar likes round things.** Suns, flowers, targets, spirals and faces drawn around the middle of the picture: rings
+  hold notes, spokes are silent, and a spiral plays a long rising or falling glide.
 - **Scan with PHASE.** A triangle LFO into PHASE sweeps forwards and backwards, and a stepped voltage jumps between
   parts of the image.
 - **Images are reduced on load.** Rekja works on a copy no larger than 640 pixels on its longer side, so very large

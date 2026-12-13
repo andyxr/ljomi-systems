@@ -230,6 +230,7 @@ inline std::vector<Pt> simplify(const std::vector<Pt>& p, float eps) {
 struct Polyline {
 	std::vector<Pt> pts; // normalised: x, y in 0..1, y = 0 at the top
 	float thickness;     // bounding-box height / image height (Scanline's "thickness")
+	int id;              // the contour it came from (the radar scene splits contours; voices follow contours)
 };
 
 struct Segment {
@@ -240,7 +241,7 @@ struct Segment {
 struct Crossing {
 	float y; // 0 top .. 1 bottom
 	float thickness;
-	int line;
+	int line; // contour id (Polyline::id)
 };
 
 struct SceneParams {
@@ -256,6 +257,7 @@ struct Scene {
 	std::vector<Polyline> lines;
 	std::vector<Segment> segs;
 	int cols = 0;
+	float mergeScale = 1.f; // merge arrives as a fraction of the image height; this turns it into scene y units
 	std::vector<int> colStart, colSegs; // bucket c holds colSegs[colStart[c] .. colStart[c + 1])
 
 	enum { MAX_RAW = 256 };
@@ -265,6 +267,7 @@ struct Scene {
 	// No allocation.
 	int crossings(float x, Crossing* out, int max, float merge = 0.015f) const {
 		if (cols <= 0 || !(x >= 0.f && x < 1.f)) return 0;
+		merge *= mergeScale;
 		int c = std::min(cols - 1, (int) (x * cols));
 		Crossing raw[MAX_RAW];
 		int n = 0;
@@ -278,7 +281,7 @@ struct Scene {
 				raw[i] = raw[i - 1];
 				i--;
 			}
-			raw[i] = {y, lines[s.line].thickness, s.line};
+			raw[i] = {y, lines[s.line].thickness, lines[s.line].id};
 		}
 		// Merge runs of close crossings into their mean (the middle of a drawn stroke).
 		int m = 0, run = 0;
@@ -300,36 +303,16 @@ struct Scene {
 	}
 };
 
-inline Scene buildScene(const Gray& g, const SceneParams& p) {
-	Scene sc;
-	sc.w = g.w;
-	sc.h = g.h;
-	sc.cols = p.cols;
-	std::vector<uint8_t> edges = canny(g, p.edge);
-	float minLen = p.minLength * std::max(g.w, g.h);
-	for (auto& chain : linkEdges(std::move(edges), g.w, g.h)) {
-		float len = 0.f;
-		for (size_t i = 1; i < chain.size(); i++)
-			len += std::hypot(chain[i].x - chain[i - 1].x, chain[i].y - chain[i - 1].y);
-		if (len < minLen) continue;
-		std::vector<Pt> s = simplify(chain, p.simplifyPx);
-		if (s.size() < 2) continue;
-		float y0 = 1e9f, y1 = -1e9f;
-		for (Pt& q : s) {
-			y0 = std::min(y0, q.y);
-			y1 = std::max(y1, q.y);
-			q.x /= g.w;
-			q.y /= g.h;
-		}
-		sc.lines.push_back({std::move(s), std::min(1.f, (y1 - y0) / g.h)});
-	}
-	// Segments (in pixel aspect for the angle test), left to right.
-	float tanV = std::tan(p.verticalDeg * 3.14159265f / 180.f);
+// Segments of sc.lines (normalised; sc.w x sc.h pixel aspect for the angle test) -> column buckets for crossings().
+// Segments within verticalDeg of vertical are left out (0: only exactly vertical ones).
+inline void indexScene(Scene& sc, float verticalDeg) {
+	sc.segs.clear();
+	float tanV = std::tan(verticalDeg * 3.14159265f / 180.f);
 	for (int li = 0; li < (int) sc.lines.size(); li++) {
 		const auto& pts = sc.lines[li].pts;
 		for (size_t i = 1; i < pts.size(); i++) {
 			Pt a = pts[i - 1], b = pts[i];
-			float dxp = (b.x - a.x) * g.w, dyp = (b.y - a.y) * g.h;
+			float dxp = (b.x - a.x) * sc.w, dyp = (b.y - a.y) * sc.h;
 			if (std::fabs(dxp) < 1e-4f || std::fabs(dxp) < std::fabs(dyp) * tanV) continue; // near vertical
 			if (a.x > b.x) std::swap(a, b);
 			sc.segs.push_back({a.x, a.y, b.x, b.y, li});
@@ -358,6 +341,32 @@ inline Scene buildScene(const Gray& g, const SceneParams& p) {
 		for (int c = c0; c <= c1; c++)
 			sc.colSegs[fill[c]++] = k;
 	}
+}
+
+inline Scene buildScene(const Gray& g, const SceneParams& p) {
+	Scene sc;
+	sc.w = g.w;
+	sc.h = g.h;
+	sc.cols = p.cols;
+	std::vector<uint8_t> edges = canny(g, p.edge);
+	float minLen = p.minLength * std::max(g.w, g.h);
+	for (auto& chain : linkEdges(std::move(edges), g.w, g.h)) {
+		float len = 0.f;
+		for (size_t i = 1; i < chain.size(); i++)
+			len += std::hypot(chain[i].x - chain[i - 1].x, chain[i].y - chain[i - 1].y);
+		if (len < minLen) continue;
+		std::vector<Pt> s = simplify(chain, p.simplifyPx);
+		if (s.size() < 2) continue;
+		float y0 = 1e9f, y1 = -1e9f;
+		for (Pt& q : s) {
+			y0 = std::min(y0, q.y);
+			y1 = std::max(y1, q.y);
+			q.x /= g.w;
+			q.y /= g.h;
+		}
+		sc.lines.push_back({std::move(s), std::min(1.f, (y1 - y0) / g.h), (int) sc.lines.size()});
+	}
+	indexScene(sc, p.verticalDeg);
 	return sc;
 }
 
@@ -476,14 +485,102 @@ inline Gray transpose(const Gray& g) {
 	return t;
 }
 
-enum Direction { DIR_LEFT_RIGHT, DIR_RIGHT_LEFT, DIR_TOP_BOTTOM, DIR_BOTTOM_TOP, NUM_DIRS };
+// ---- Radar (Scanline's radar scan): a ray from the image centre sweeps clockwise from 12 o'clock. Pitch rises with
+// the distance from the centre (0 at the centre, 1 at the corners).
+
+struct Polar {
+	float a; // angle 0..1, 0 = 12 o'clock, clockwise
+	float r; // distance from the centre / half the diagonal (in pixels, so the image's aspect is kept)
+};
+
+inline Polar toPolar(float x, float y, int w, int h) {
+	const float px = (x - 0.5f) * w, py = (y - 0.5f) * h;
+	float a = std::atan2(px, -py) / (2.f * 3.14159265f);
+	if (a < 0.f) a += 1.f;
+	if (a >= 1.f) a -= 1.f;
+	return {a, std::min(1.f, std::hypot(px, py) / (0.5f * std::hypot((float) w, (float) h)))};
+}
+
+// The image's lines (from the left/right scene) in polar form: scene x = angle, scene y = 1 - r, so the far end of the
+// ray is the "top" (highest pitch, first crossing). Each line is cut into ~1 px pieces (straight lines curve in polar
+// form); pieces within verticalDeg of the ray direction never sound (the ray would cross their whole length at once)
+// and split the line, as does 12 o'clock.
+inline Scene buildRadarScene(const Scene& img, float verticalDeg, int cols) {
+	Scene sc;
+	const int W = 1440; // polar pixels: a quarter degree each
+	const float R = 0.5f * std::hypot((float) img.w, (float) img.h);
+	const int H = std::max(1, (int) std::lround(R));
+	sc.w = W;
+	sc.h = H;
+	sc.cols = cols;
+	if (img.w <= 0 || img.h <= 0) return sc;
+	sc.mergeScale = img.h / R; // MERGE stays a fraction of the image height
+	const float cosV = std::cos(verticalDeg * 3.14159265f / 180.f);
+	for (const Polyline& l : img.lines) {
+		std::vector<Pt> cur; // polar pixels
+		auto flush = [&]() {
+			if (cur.size() >= 2) {
+				std::vector<Pt> s = simplify(cur, 0.5f);
+				for (Pt& q : s) {
+					q.x /= W;
+					q.y /= H;
+				}
+				if (s.size() >= 2) sc.lines.push_back({std::move(s), l.thickness, l.id});
+			}
+			cur.clear();
+		};
+		auto add = [&](Pt p) { // image-normalised point
+			const Polar q = toPolar(p.x, p.y, img.w, img.h);
+			const Pt next = {q.a * W, (1.f - q.r) * H};
+			if (!cur.empty()) {
+				const float d = next.x - cur.back().x;
+				if (std::fabs(d) > 0.5f * W) { // across 12 o'clock: end at the seam, carry on from the other side
+					const bool fwd = d < 0.f;  // clockwise past 1 -> 0
+					const float x1 = cur.back().x, x2 = next.x + (fwd ? W : -W), edge = fwd ? (float) W : 0.f;
+					const float t = (edge - x1) / (x2 - x1);
+					const float y = cur.back().y + t * (next.y - cur.back().y);
+					cur.push_back({fwd ? W - 1e-3f : 0.f, y});
+					flush();
+					cur.push_back({fwd ? 0.f : W - 1e-3f, y});
+				}
+			}
+			cur.push_back(next);
+		};
+		for (size_t i = 1; i < l.pts.size(); i++) {
+			const Pt A = l.pts[i - 1], B = l.pts[i];
+			const float len = std::hypot((B.x - A.x) * img.w, (B.y - A.y) * img.h);
+			const int n = std::max(1, std::min(4096, (int) std::ceil(len)));
+			for (int k = 0; k < n; k++) {
+				const Pt p0 = {A.x + (B.x - A.x) * k / n, A.y + (B.y - A.y) * k / n};
+				const Pt p1 = {A.x + (B.x - A.x) * (k + 1) / n, A.y + (B.y - A.y) * (k + 1) / n};
+				// Angle between the piece and the ray through its middle, in pixels.
+				const float rx = ((p0.x + p1.x) * 0.5f - 0.5f) * img.w, ry = ((p0.y + p1.y) * 0.5f - 0.5f) * img.h;
+				const float sx = (p1.x - p0.x) * img.w, sy = (p1.y - p0.y) * img.h;
+				const float rl = std::hypot(rx, ry), sl = std::hypot(sx, sy);
+				if (sl < 1e-6f) continue;
+				if (rl < 0.5f || std::fabs(rx * sx + ry * sy) > cosV * rl * sl) { // along the ray (or at the centre)
+					flush();
+					continue;
+				}
+				if (cur.empty()) add(p0);
+				add(p1);
+			}
+		}
+		flush();
+	}
+	indexScene(sc, 0.f);
+	return sc;
+}
+
+enum Direction { DIR_LEFT_RIGHT, DIR_RIGHT_LEFT, DIR_TOP_BOTTOM, DIR_BOTTOM_TOP, DIR_RADAR, NUM_DIRS };
 
 // Both scenes for one image and one set of edge parameters. Immutable once built.
 struct ScanSet {
 	Scene across; // left/right scans
 	Scene down;   // top/bottom scans (built from transpose())
+	Scene radar;  // radar (polar form of across's lines)
 	static bool vertical(int dir) { return dir == DIR_TOP_BOTTOM || dir == DIR_BOTTOM_TOP; }
-	const Scene& scene(int dir) const { return vertical(dir) ? down : across; }
+	const Scene& scene(int dir) const { return dir == DIR_RADAR ? radar : vertical(dir) ? down : across; }
 	// Scan progress 0..1 -> x in the scene for this direction.
 	static float sceneX(int dir, float progress) {
 		const bool reverse = dir == DIR_RIGHT_LEFT || dir == DIR_BOTTOM_TOP;
@@ -494,6 +591,7 @@ struct ScanSet {
 inline void buildScanSet(ScanSet& s, const Gray& g, const SceneParams& p) {
 	s.across = buildScene(g, p);
 	s.down = buildScene(transpose(g), p);
+	s.radar = buildRadarScene(s.across, p.verticalDeg, 2 * p.cols);
 }
 
 // Edge thresholds for SENS (0..1): 0.5 = Scanline's Canny defaults, 1 = a quarter of them (more edges), 0 = 4x.
@@ -504,6 +602,123 @@ inline EdgeParams edgeForSens(float sens) {
 	e.high *= k;
 	return e;
 }
+
+// ---- Timing grid (Scanline's grid quantise) and retrigger
+
+// GRID positions: steps per scan (0 = off). 3, 6, 12, 24, 48 give triplets against a power-of-two scan length.
+static const int GRID_STEPS[] = {0, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64};
+static const int NUM_GRID = (int) (sizeof(GRID_STEPS) / sizeof(GRID_STEPS[0]));
+
+// Step of progress (0..1) on a grid of steps per scan; -1 with the grid off. The epsilon keeps a clocked phase that
+// lands exactly on a step boundary (k / steps in float) from rounding into the step before.
+inline int gridStep(float progress, int steps) {
+	if (steps <= 0) return -1;
+	const int k = (int) std::floor(progress * steps + 1e-4f);
+	return std::max(0, std::min(steps - 1, k));
+}
+
+// Where the scan reads the image: the start of the current step (voices hold within a step), or progress itself.
+inline float gridProgress(float progress, int steps) {
+	const int k = gridStep(progress, steps);
+	return k < 0 ? progress : (float) k / steps;
+}
+
+enum RetrigMode { RETRIG_OFF, RETRIG_NOTE, RETRIG_STEP, NUM_RETRIG };
+
+// Gate/trigger of one output (a poly channel or the top line), with re-strikes: the gate drops for gap samples, then
+// rises again with a trigger, like a new note. NOTE re-strikes when the pitch moves to another semitone (with QUANT on,
+// another scale note), with hysteresis so an edge's pixel staircase fluttering at a half-semitone boundary doesn't
+// strike twice; STEP on every grid step. Plain state, no allocation.
+struct Restrike {
+	enum { HYST_CENTS = 15 }; // NOTE: strike once the pitch is 50 + this many cents from the last note
+	int note = 0;     // NOTE mode: the semitone last struck; otherwise the nearest semitone of the pitch
+	int gapLeft = 0;  // samples left with the gate held low
+	bool gate = false, trig = false; // this sample's outputs
+
+	// held: the voice's gate; fresh: it took a new line this sample; pitch: V/oct; stepEdge: the grid entered a new step.
+	void process(bool held, bool fresh, float pitch, bool stepEdge, int mode, int gapSamples) {
+		trig = false;
+		const float semi = pitch * 12.f;
+		const int n = (int) std::lround(semi);
+		const bool moved = std::fabs(semi - note) >= 0.5f + HYST_CENTS * 0.01f;
+		if (mode != RETRIG_NOTE || !held || fresh || gapLeft > 0 || moved)
+			note = n;
+		if (!held) {
+			gapLeft = 0;
+			gate = false;
+			return;
+		}
+		if (fresh) {
+			gapLeft = 0;
+			gate = trig = true;
+			return;
+		}
+		if (gapLeft > 0) { // mid re-strike: changes in this time don't strike again
+			if (--gapLeft == 0)
+				gate = trig = true;
+			return;
+		}
+		gate = true;
+		if ((mode == RETRIG_STEP && stepEdge) || (mode == RETRIG_NOTE && moved)) {
+			if (gapSamples > 0) {
+				gapLeft = gapSamples;
+				gate = false;
+			}
+			else
+				trig = true;
+		}
+	}
+};
+
+// ---- Chords on the top line (Scanline's chord mode)
+
+// CHORD positions: tones per chord (0 = off). Every chord stacks thirds within the scale: degrees 0, 2, 4, ... of the
+// scale from the root (triad, 7th, 9th, 11th, 13th).
+static const int CHORD_TONES[] = {0, 3, 4, 5, 6, 7};
+static const int NUM_CHORDS = (int) (sizeof(CHORD_TONES) / sizeof(CHORD_TONES[0]));
+
+// The scale note steps scale tones above v (v itself snapped to the scale first). V/oct, C = 0 V.
+inline float scaleStep(float v, int steps, uint16_t mask, int root) {
+	mask &= 0xFFF;
+	if (!mask) mask = 0xFFF;
+	int s = (int) std::lround(quantize(v, mask, root) * 12.f) - root;
+	for (int k = 0; k < steps; k++) {
+		do s++;
+		while (!(mask & (1 << (((s % 12) + 12) % 12))));
+	}
+	return (s + root) / 12.f;
+}
+
+// Chord of the given CHORD position on the scale note nearest rootV, lowest tone first. Returns the tone count.
+inline int buildChord(float rootV, int type, uint16_t mask, int root, float* out) {
+	const int n = CHORD_TONES[std::max(0, std::min(NUM_CHORDS - 1, type))];
+	for (int k = 0; k < n; k++)
+		out[k] = scaleStep(rootV, 2 * k, mask, root);
+	return n;
+}
+
+// Strum: after a strike, chord tone k opens its gate (with a trigger) k * delay samples later, lowest tone first; a
+// negative delay strums down from the highest tone. All gates follow held, so a re-strike's gap closes them together.
+struct Strum {
+	enum { MAX_TONES = 8 };
+	int since = 1 << 30; // samples since the last strike
+	bool gate[MAX_TONES] = {};
+	bool trig[MAX_TONES] = {};
+
+	void process(bool held, bool strike, int tones, int delay) {
+		if (strike)
+			since = 0;
+		else if (since < (1 << 30))
+			since++;
+		const int d = std::abs(delay);
+		for (int k = 0; k < MAX_TONES; k++) {
+			const int order = delay >= 0 ? k : tones - 1 - k;
+			const int at = order * d;
+			gate[k] = held && k < tones && since >= at;
+			trig[k] = gate[k] && since == at;
+		}
+	}
+};
 
 // One sample of the scanner: crossings at the scan position -> poly voices + the top line. Plain state, no
 // allocation; the caller turns trig flags into pulses.

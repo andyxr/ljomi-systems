@@ -160,6 +160,15 @@ async function build(skinPath, io, out) {
       const n = g.count ?? 1;
       if (!Number.isInteger(n) || n < 1) errors.push(l.key + '.' + g.id + ': bad count ' + g.count);
       if (g.names && g.names.length !== n) errors.push(l.key + '.' + g.id + ': ' + g.names.length + ' names for count ' + n);
+      const c = g.config;
+      if (l.kind === 'param' && c && (c.type === 'param' || c.type === 'switch')) {
+        // A range with no travel compiles fine but gives a control that can't move in Rack.
+        const min = c.min ?? 0, max = c.max ?? 1, def = c.default ?? 0, at = l.key + '.' + g.id;
+        if (!(min < max)) errors.push(at + ': min (' + min + ') must be below max (' + max + ')');
+        else if (!(def >= min && def <= max)) errors.push(at + ': default (' + def + ') is outside ' + min + '..' + max);
+        if (c.type === 'switch' && c.labels && min < max && c.labels.length !== max - min + 1)
+          errors.push(at + ': ' + c.labels.length + ' labels for positions ' + min + '..' + max + ' (needs ' + (max - min + 1) + ')');
+      }
       groups[l.kind].set(g.id, g);
     }
   }

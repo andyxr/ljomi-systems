@@ -70,6 +70,32 @@ struct RateQuantity : ParamQuantity {
 	}
 };
 
+// GRID: steps per scan; with a clock, also the note value of a step (the scan is a whole number of beats).
+static double clockBeats(Module* m);
+struct GridQuantity : SwitchQuantity {
+	std::string getDisplayValueString() override {
+		const int steps = GRID_STEPS[clamp((int) std::round(getValue()), 0, NUM_GRID - 1)];
+		std::string s = SwitchQuantity::getDisplayValueString();
+		const double beats = clockBeats(module);
+		if (steps <= 0 || beats <= 0.0)
+			return s;
+		const double stepBeats = beats / steps;
+		const double recip = 4.0 / stepBeats; // steps per whole note
+		const long n = std::lround(recip);
+		auto pow2 = [](long v) { return v > 0 && (v & (v - 1)) == 0; };
+		std::string note;
+		if (n >= 1 && std::fabs(recip - n) < 1e-6 && pow2(n))
+			note = string::f("1/%ld", n);
+		else if (n >= 3 && std::fabs(recip - n) < 1e-6 && n % 3 == 0 && pow2(n / 3 * 2))
+			note = string::f("1/%ldT", n / 3 * 2);
+		else if (stepBeats >= 4.0 && std::fabs(stepBeats / 4.0 - std::round(stepBeats / 4.0)) < 1e-6)
+			note = string::f("%g bar%s", stepBeats / 4.0, stepBeats > 4.0 ? "s" : "");
+		else
+			note = string::f("%g beats", stepBeats);
+		return s + " (" + note + ")";
+	}
+};
+
 struct Rekja : Module, RekjaSkin {
 	enum LoadState { LOAD_IDLE, LOAD_BUSY, LOAD_ERROR };
 
@@ -90,6 +116,10 @@ struct Rekja : Module, RekjaSkin {
 	dsp::SchmittTrigger playIn, resetIn;
 	dsp::BooleanTrigger resetBtn;
 	dsp::PulseGenerator trigPulse[Voices::MAX_CH], topPulse, eocPulse;
+	Restrike restrike[Voices::MAX_CH], topRestrike; // RETRIG
+	Restrike chordRestrike;                         // CHORD: strikes of the chord as a whole
+	Strum strum;
+	int lastStep = -1;                              // GRID step of the previous sample (-1: grid off)
 	double phase = 0.0;  // scan progress 0..1 (free running or clocked)
 	int64_t pulses = -1; // clock edges since reset; the first edge after a reset is pulse 0
 	float lastProgress = 0.f;
@@ -102,6 +132,7 @@ struct Rekja : Module, RekjaSkin {
 	int ppqn = 1;
 	bool showImage = true;
 	bool showLines = true;
+	int chordOctave = -1; // CHORD: octaves from the top line note
 
 	// Read by the UI (benign races on plain values).
 	float dispProgress = 0.f;
@@ -109,6 +140,10 @@ struct Rekja : Module, RekjaSkin {
 	bool dispClock = false;
 	double dispBpm = 120.0;
 	int dispChannels = 8;
+	int dispSteps = 0;
+	int dispChordTones = 0;               // CHORD on: tones in dispChord (semitones above C = 0 V)
+	int dispChord[Strum::MAX_TONES] = {};
+	bool dispChordGate = false;
 	float dispY[Voices::MAX_CH] = {};
 	bool dispGate[Voices::MAX_CH] = {};
 	float dispTopY = 0.f;
@@ -117,6 +152,8 @@ struct Rekja : Module, RekjaSkin {
 	Rekja() {
 		configure(this);
 		configParam<RateQuantity>(RATE_PARAM, -2.f, 7.f, 3.f, "Rate (scan length)");
+		configSwitch<GridQuantity>(GRID_PARAM, 0.f, (float) (NUM_GRID - 1), 0.f, "Grid (steps per scan)",
+			{"Off", "2", "3", "4", "6", "8", "12", "16", "24", "32", "48", "64"});
 		uiDivider.setDivision(256);
 	}
 
@@ -206,6 +243,7 @@ struct Rekja : Module, RekjaSkin {
 		root = 0;
 		ppqn = 1;
 		showImage = showLines = true;
+		chordOctave = -1;
 	}
 
 	void process(const ProcessArgs& args) override {
@@ -289,10 +327,16 @@ struct Rekja : Module, RekjaSkin {
 		}
 		lastProgress = progress;
 
+		// GRID: the image is read at the start of each step, so voices hold within a step.
+		const int steps = GRID_STEPS[clamp((int) std::round(params[GRID_PARAM].getValue()), 0, NUM_GRID - 1)];
+		const int step = gridStep(progress, steps);
+		const bool stepEdge = step >= 0 && step != lastStep;
+		lastStep = step;
+
 		// Crossings -> voices.
 		const scan::Scene* scene = (img && !img->empty()) ? &img->set.scene(dir) : nullptr;
 		const float merge = params[MERGE_PARAM].getValue() * 0.01f;
-		scanner.process(scene, ScanSet::sceneX(dir, progress), playOn, merge);
+		scanner.process(scene, ScanSet::sceneX(dir, gridProgress(progress, steps)), playOn, merge);
 
 		const float range = params[RANGE_PARAM].getValue();
 		const float offset = params[OFFSET_PARAM].getValue();
@@ -303,24 +347,54 @@ struct Rekja : Module, RekjaSkin {
 			return quant ? quantize(v, mask, root) : v;
 		};
 
+		const int retrig = clamp((int) std::round(params[RETRIG_PARAM].getValue()), 0, NUM_RETRIG - 1);
+		const int gap = std::max(1, (int) std::round(1e-3f * sr)); // a re-strike holds the gate low for 1 ms
+
+		// Poly voices (their strikes are tracked even while CHORD replaces them at the jacks).
 		const Voices& vo = scanner.voices;
-		const int nch = vo.channels;
+		float polyV[Voices::MAX_CH];
+		for (int ch = 0; ch < vo.channels; ch++) {
+			polyV[ch] = pitch(vo.y[ch]);
+			restrike[ch].process(vo.gate[ch], vo.trig[ch], polyV[ch], stepEdge, retrig, gap);
+		}
+
+		// CHORD: a diatonic chord on the top line note (snapped to the scale even with QUANT off), chordOctave
+		// octaves away, struck as a whole under RETRIG and strummed by STRUM.
+		const int chordType = clamp((int) std::round(params[CHORD_PARAM].getValue()), 0, NUM_CHORDS - 1);
+		float tones[Strum::MAX_TONES];
+		int tonesN = 0;
+		if (chordType > 0) {
+			const float rootV = quantize(pitchOf(scanner.topY, range, offset), mask, root) + chordOctave;
+			chordRestrike.process(scanner.topGate, scanner.topTrig, rootV, stepEdge, retrig, gap);
+			tonesN = buildChord(rootV, chordType, mask, root, tones);
+			const int strumSamples = (int) std::round(params[STRUM_PARAM].getValue() * 1e-3f * sr);
+			strum.process(chordRestrike.gate, chordRestrike.trig, tonesN, strumSamples);
+		}
+		else
+			chordRestrike.process(false, false, 0.f, false, retrig, gap);
+
+		const int nch = chordType > 0 ? tonesN : vo.channels;
 		outputs[VOCT_OUTPUT].setChannels(nch);
 		outputs[GATE_OUTPUT].setChannels(nch);
 		outputs[TRIG_OUTPUT].setChannels(nch);
 		for (int ch = 0; ch < nch; ch++) {
-			if (vo.trig[ch])
+			const bool chord = chordType > 0;
+			const float v = chord ? tones[ch] : polyV[ch];
+			const bool gate = chord ? strum.gate[ch] : restrike[ch].gate;
+			if (chord ? strum.trig[ch] : restrike[ch].trig)
 				trigPulse[ch].trigger(1e-3f);
-			outputs[VOCT_OUTPUT].setVoltage(pitch(vo.y[ch]), ch);
-			outputs[GATE_OUTPUT].setVoltage(vo.gate[ch] ? 10.f : 0.f, ch);
+			outputs[VOCT_OUTPUT].setVoltage(v, ch);
+			outputs[GATE_OUTPUT].setVoltage(gate ? 10.f : 0.f, ch);
 			outputs[TRIG_OUTPUT].setVoltage(trigPulse[ch].process(args.sampleTime) ? 10.f : 0.f, ch);
 		}
-		if (scanner.topTrig)
+		const float topV = pitch(scanner.topY);
+		topRestrike.process(scanner.topGate, scanner.topTrig, topV, stepEdge, retrig, gap);
+		if (topRestrike.trig)
 			topPulse.trigger(1e-3f);
 		if (eoc)
 			eocPulse.trigger(1e-3f);
-		outputs[TOP_VOCT_OUTPUT].setVoltage(pitch(scanner.topY));
-		outputs[TOP_GATE_OUTPUT].setVoltage(scanner.topGate ? 10.f : 0.f);
+		outputs[TOP_VOCT_OUTPUT].setVoltage(topV);
+		outputs[TOP_GATE_OUTPUT].setVoltage(topRestrike.gate ? 10.f : 0.f);
 		outputs[TOP_TRIG_OUTPUT].setVoltage(topPulse.process(args.sampleTime) ? 10.f : 0.f);
 		outputs[POS_OUTPUT].setVoltage(10.f * progress);
 		outputs[EOC_OUTPUT].setVoltage(eocPulse.process(args.sampleTime) ? 10.f : 0.f);
@@ -330,11 +404,16 @@ struct Rekja : Module, RekjaSkin {
 			dispDir = dir;
 			dispClock = clocked;
 			dispBpm = clock.bpm;
-			dispChannels = nch;
+			dispChannels = vo.channels;
+			dispSteps = steps;
 			for (int ch = 0; ch < Voices::MAX_CH; ch++) {
 				dispY[ch] = vo.y[ch];
-				dispGate[ch] = ch < nch && vo.gate[ch];
+				dispGate[ch] = chordType == 0 && ch < vo.channels && vo.gate[ch];
 			}
+			dispChordTones = tonesN;
+			for (int k = 0; k < tonesN; k++)
+				dispChord[k] = (int) std::lround(tones[k] * 12.f);
+			dispChordGate = chordType > 0 && chordRestrike.gate;
 			dispTopY = scanner.topY;
 			dispTopGate = scanner.topGate;
 		}
@@ -349,6 +428,7 @@ struct Rekja : Module, RekjaSkin {
 		json_object_set_new(root_, "ppqn", json_integer(ppqn));
 		json_object_set_new(root_, "showImage", json_boolean(showImage));
 		json_object_set_new(root_, "showLines", json_boolean(showLines));
+		json_object_set_new(root_, "chordOctave", json_integer(chordOctave));
 		return root_;
 	}
 
@@ -369,6 +449,8 @@ struct Rekja : Module, RekjaSkin {
 			showImage = json_boolean_value(j);
 		if (json_t* j = json_object_get(root_, "showLines"))
 			showLines = json_boolean_value(j);
+		if (json_t* j = json_object_get(root_, "chordOctave"))
+			chordOctave = clamp((int) json_integer_value(j), -3, 3);
 		if (json_t* j = json_object_get(root_, "image")) {
 			const char* s = json_string_value(j);
 			if (s && *s)
@@ -380,6 +462,14 @@ struct Rekja : Module, RekjaSkin {
 static bool clockMode(Module* m) {
 	Rekja* r = dynamic_cast<Rekja*>(m);
 	return r && r->dispClock;
+}
+
+// Beats per scan while a clock runs (and PHASE doesn't override it); 0 otherwise.
+static double clockBeats(Module* m) {
+	Rekja* r = dynamic_cast<Rekja*>(m);
+	if (!r || !r->dispClock || r->inputs[Rekja::PHASE_INPUT].isConnected())
+		return 0.0;
+	return std::pow(2.0, std::round(r->params[Rekja::RATE_PARAM].getValue()));
 }
 
 // ---------------------------------------------------------------- UI
@@ -495,13 +585,54 @@ struct ScanDisplay : Widget {
 		// Scan bar, and where each voice is crossing it. Positions in the original image (0..1).
 		const int dir = module->dispDir;
 		const bool vert = ScanSet::vertical(dir);
+		const bool radar = dir == DIR_RADAR;
 		const float sx = ScanSet::sceneX(dir, module->dispProgress);
+		// Radar: centre of the image, distances as a fraction of half its diagonal, angle clockwise from 12 o'clock.
+		const float cx = ox + dw / 2, cy = oy + dh / 2, reach = 0.5f * std::hypot(dw, dh);
+		auto polarToScreen = [&](float a, float r) {
+			const float t = a * 2.f * (float) M_PI;
+			return Vec(cx + std::sin(t) * r * reach, cy - std::cos(t) * r * reach);
+		};
 		auto toScreen = [&](float sceneY) {
-			// across: (scan x, crossing y); down: scan runs top to bottom, crossing y' = 1 - original x
+			// across: (scan x, crossing y); down: scan runs top to bottom, crossing y' = 1 - original x;
+			// radar: (angle, 1 - distance)
+			if (radar)
+				return polarToScreen(sx, 1.f - sceneY);
 			return vert ? Vec(ox + (1.f - sceneY) * dw, oy + sx * dh) : Vec(ox + sx * dw, oy + sceneY * dh);
 		};
+		nvgSave(vg);
+		nvgIntersectScissor(vg, ox, oy, dw, dh); // the radar's ray and spokes reach past the image's edges
+		// GRID: a faint line at each step boundary.
+		if (module->dispSteps > 0) {
+			nvgBeginPath(vg);
+			for (int j = 1; j < module->dispSteps; j++) {
+				const float gx = (float) j / module->dispSteps; // symmetric, so the same for reversed scans
+				if (radar) {
+					const Vec e = polarToScreen(gx, 1.f);
+					nvgMoveTo(vg, cx, cy);
+					nvgLineTo(vg, e.x, e.y);
+				}
+				else if (vert) {
+					nvgMoveTo(vg, ox, oy + gx * dh);
+					nvgLineTo(vg, ox + dw, oy + gx * dh);
+				}
+				else {
+					nvgMoveTo(vg, ox + gx * dw, oy);
+					nvgLineTo(vg, ox + gx * dw, oy + dh);
+				}
+			}
+			nvgStrokeColor(vg, nvgRGBA(0xff, 0xff, 0xff, 0x30));
+			nvgStrokeWidth(vg, 0.8f);
+			nvgStroke(vg);
+		}
+
 		nvgBeginPath(vg);
-		if (vert) {
+		if (radar) {
+			const Vec e = polarToScreen(sx, 1.f);
+			nvgMoveTo(vg, cx, cy);
+			nvgLineTo(vg, e.x, e.y);
+		}
+		else if (vert) {
 			nvgMoveTo(vg, ox, oy + sx * dh);
 			nvgLineTo(vg, ox + dw, oy + sx * dh);
 		}
@@ -530,6 +661,7 @@ struct ScanDisplay : Widget {
 			nvgStrokeWidth(vg, 1.f);
 			nvgStroke(vg);
 		}
+		nvgRestore(vg);
 
 		// File name, and the clock's tempo when one is running.
 		if (auto font = RekjaTheme::textFont()) {
@@ -538,6 +670,18 @@ struct ScanDisplay : Widget {
 			nvgFillColor(vg, nvgRGBA(0xdc, 0xeb, 0xf2, 0xa0));
 			nvgTextAlign(vg, NVG_ALIGN_LEFT | NVG_ALIGN_BOTTOM);
 			nvgText(vg, pad + 2.f, box.size.y - pad - 1.f, im->name.c_str(), NULL);
+			// CHORD on: the chord's notes at the top left, bright while it sounds.
+			if (module->dispChordTones > 0) {
+				std::string s;
+				for (int k = 0; k < module->dispChordTones; k++) {
+					const int n = module->dispChord[k];
+					s += std::string(k ? " " : "") + NOTE_NAMES[((n % 12) + 12) % 12];
+				}
+				nvgFillColor(vg, module->dispChordGate ? nvgRGBA(0xdc, 0xeb, 0xf2, 0xe0) : nvgRGBA(0xdc, 0xeb, 0xf2, 0x60));
+				nvgTextAlign(vg, NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
+				nvgText(vg, pad + 2.f, pad + 1.f, s.c_str(), NULL);
+				nvgFillColor(vg, nvgRGBA(0xdc, 0xeb, 0xf2, 0xa0));
+			}
 			if (module->dispClock) {
 				nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
 				nvgText(vg, box.size.x - pad - 2.f, box.size.y - pad - 1.f, string::f("clock %.1f BPM", module->dispBpm).c_str(), NULL);
@@ -638,6 +782,9 @@ struct RekjaWidget : ModuleWidget {
 				return (size_t) 0;
 			},
 			[=](size_t k) { m->ppqn = PPQN_VALUES[k]; }));
+		menu->addChild(createIndexSubmenuItem("Chord octave (CHORD on)", {"-3", "-2", "-1", "0", "+1", "+2", "+3"},
+			[=]() { return (size_t) (m->chordOctave + 3); },
+			[=](size_t k) { m->chordOctave = (int) k - 3; }));
 		menu->addChild(new MenuSeparator);
 		menu->addChild(createBoolPtrMenuItem("Show image", "", &m->showImage));
 		menu->addChild(createBoolPtrMenuItem("Show edge lines", "", &m->showLines));
