@@ -24,15 +24,20 @@ Modules for VCV Rack 2 by [Ljomi Systems](https://ljomi-systems.com).
 
 ## Development
 
-### Building (Windows)
+### Building
 
-1. Install [MSYS2](https://www.msys2.org/), then in an MSYS2 shell:
-   `pacman -S --needed make zip unzip jq python mingw-w64-x86_64-gcc`
-2. Download the Rack 2 SDK and unzip it to `dep/Rack-SDK`:
-   https://vcvrack.com/downloads/Rack-SDK-latest-win-x64.zip
-3. From the repo root (PowerShell or Git Bash):
-   - `sh build.sh`: build `plugin.dll` (every module)
+The same commands work on Windows and macOS. `dep/` and `build/` are not in git, so each machine keeps its own SDK and objects; move work between machines with git, not by sharing one working folder.
+
+1. Install the toolchain.
+   - Windows: install [MSYS2](https://www.msys2.org/), then in an MSYS2 shell: `pacman -S --needed make zip unzip jq python mingw-w64-x86_64-gcc`
+   - macOS: install the Xcode command line tools (`xcode-select --install`), then `brew install jq zstd node`
+2. Download the Rack 2 SDK for your platform and unzip it to `dep/Rack-SDK`.
+   - Windows: https://vcvrack.com/downloads/Rack-SDK-latest-win-x64.zip
+   - macOS (Apple Silicon): `mkdir -p dep && cd dep && curl -LO https://vcvrack.com/downloads/Rack-SDK-latest-mac-arm64.zip && unzip Rack-SDK-latest-mac-arm64.zip`. Use `mac-x64` on an Intel Mac. Downloading with curl keeps Gatekeeper from quarantining the SDK's library.
+3. From the repo root (PowerShell or Git Bash on Windows, Terminal on macOS):
+   - `sh build.sh`: build `plugin.dll` or `plugin.dylib` (every module)
    - `sh build.sh devinstall`: build and copy into your Rack plugins folder (close Rack first)
+   - `sh build.sh devrack`: build, install into a separate `Rack2-dev` profile and start Rack on it
    - `sh build.sh test`: offline tests; demo renders go to `tests/out/`
 
 ### Adding a module

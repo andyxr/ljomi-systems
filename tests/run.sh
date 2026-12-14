@@ -1,5 +1,6 @@
 #!/bin/sh
-# Build and run the offline tests (no Rack needed). Run from the repo root in an MSYS2 MinGW64 shell.
+# Build and run the offline tests (no Rack needed). Run from the repo root: an MSYS2 MinGW64 shell on
+# Windows (sh build.sh test gets you one), any shell on macOS.
 # One block per module; tests write their renders to tests/out/.
 set -e
 mkdir -p tests/out

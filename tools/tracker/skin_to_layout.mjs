@@ -99,6 +99,7 @@ if (title) L.TITLE_Y = R(title.y); else warnings.push('no title label in the ski
 if (skin.artwork && typeof skin.artwork.runtimeLabels === 'boolean') L.runtimeLabels = skin.artwork.runtimeLabels;
 
 // Compare every skin label with what the code will draw from the new layout.
+fs.mkdirSync(path.join(root, 'build'), { recursive: true });
 fs.writeFileSync(path.join(root, 'build', '.skin_to_layout.json'), JSON.stringify(L));
 process.env.TRACKER_LAYOUT = path.join(root, 'build', '.skin_to_layout.json');
 const model = await import('./panel_model.mjs?layout=' + Date.now());

@@ -1,5 +1,5 @@
 // Rekja engine tests (no Rack): image -> edges -> polylines -> crossings -> CV voices. Run: sh tests/run.sh
-// Extra images: tests/out/rekja_test.exe photo.jpg [more.png ...]
+// Extra images: tests/out/rekja_test photo.jpg [more.png ...]
 // Writes per image to tests/out/: scan_<name>.png (top: image + polylines, bottom: voice channels over one scan)
 // and scan_<name>_mono.wav (skyline, unquantised glide) / scan_<name>_poly.wav (8 voices, quantised to C major).
 #include "rekja/ScanEngine.hpp"

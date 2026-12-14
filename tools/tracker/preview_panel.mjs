@@ -7,7 +7,8 @@
 //   --empty   screens show the empty state instead of two demo stems
 //   --unit=N  draw unit N of a chain (1 = lanes 7-12, 2 = lanes 13-18): renumbered lanes, "+" title, shaded tempo
 //   --out=F   PNG path (default build/preview/panel.png)
-// Set RACK_DIR if Rack is not in C:/Program Files/VCV/Rack2Free (used for the component SVGs).
+// Set RACK_DIR if Rack is not in its default install folder (used for the component SVGs): on macOS that is the
+// app's Contents/Resources.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -22,7 +23,8 @@ const UNIT = +(opt('unit') || 0); // mirrors Tracker::dispUnit
 const outDir = path.join(root, 'build/preview');
 const SCALE = 10; // screen px per mm
 
-const rackDir = [process.env.RACK_DIR, 'C:/Program Files/VCV/Rack2Free', 'C:/Program Files/VCV/Rack2Pro']
+const rackDir = [process.env.RACK_DIR, 'C:/Program Files/VCV/Rack2Free', 'C:/Program Files/VCV/Rack2Pro',
+  '/Applications/VCV Rack 2 Free.app/Contents/Resources', '/Applications/VCV Rack 2 Pro.app/Contents/Resources']
   .find(d => d && fs.existsSync(path.join(d, 'res/ComponentLibrary')));
 if (!rackDir) console.warn('Rack install not found (set RACK_DIR): drawing plain circles and a fallback font.');
 
@@ -167,7 +169,8 @@ console.log('wrote ' + path.relative(root, htmlPath) + ' (' + path.relative(root
 if (!flag('--no-png')) {
   const browser = [process.env.BROWSER,
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
-    'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(b => b && fs.existsSync(b));
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'].find(b => b && fs.existsSync(b));
   if (!browser) {
     console.warn('No Edge/Chrome found (set BROWSER): open the HTML instead.');
   }
