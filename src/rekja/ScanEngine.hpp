@@ -648,9 +648,14 @@ struct Restrike {
 			gate = false;
 			return;
 		}
-		if (fresh) {
+		if (fresh && !(gate && gapSamples > 0)) {
 			gapLeft = 0;
 			gate = trig = true;
+			return;
+		}
+		if (fresh) { // a new line while the gate is still up: drop it first, or a gate-driven envelope hears no new note
+			gapLeft = gapSamples;
+			gate = false;
 			return;
 		}
 		if (gapLeft > 0) { // mid re-strike: changes in this time don't strike again

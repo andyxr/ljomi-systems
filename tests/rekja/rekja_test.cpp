@@ -434,6 +434,18 @@ static void testGrid() {
 		CHECK(r.gate && r.trig); // gate low for exactly 4 samples, then the strike
 	}
 
+	{ // A new line while the gate is up (the top line jumping between edges): the gate drops for the gap, then strikes.
+		Restrike r;
+		r.process(true, true, 1.f, false, RETRIG_OFF, 4);
+		CHECK(r.gate && r.trig);
+		r.process(true, true, 2.f, false, RETRIG_OFF, 4);
+		CHECK(!r.gate && !r.trig);
+		for (int i = 0; i < 3; i++) r.process(true, false, 2.f, false, RETRIG_OFF, 4);
+		CHECK(!r.gate && !r.trig);
+		r.process(true, false, 2.f, false, RETRIG_OFF, 4);
+		CHECK(r.gate && r.trig);
+	}
+
 	const Scene sc = slopeScene();
 	const int gap = SR / 1000;
 	// Grid off, retrigger off: exactly the Scanner's gates and triggers (the module before this feature).
