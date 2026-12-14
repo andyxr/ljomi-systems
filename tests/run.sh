@@ -5,6 +5,12 @@
 set -e
 mkdir -p tests/out
 
+# The MSYS2 login shell that build.sh uses on Windows doesn't see the Windows PATH: fall back to the default Node install.
+NODE=node
+if ! command -v node >/dev/null 2>&1 && [ -x "/c/Program Files/nodejs/node.exe" ]; then
+	NODE="/c/Program Files/nodejs/node.exe"
+fi
+
 # Tracker: Flux engine and chaining
 g++ -std=c++17 -O2 -Wall -Isrc -Isrc/tracker tests/tracker/flux_test.cpp src/tracker/WavLoad.cpp -o tests/out/tracker_test
 ./tests/out/tracker_test
@@ -24,5 +30,5 @@ g++ -std=c++11 -O2 -Wall -Isrc -Idep/Rack-SDK/dep/include tests/rekja/rekja_test
 ./tests/out/rekja_test
 
 # Component library: gen_skin's C++ for the plugin's own controls (every control type) builds against the Rack SDK.
-node tools/gen_skin.mjs --components=tests/common/components.json --out=tests/out/CustomComponents.hpp
+"$NODE" tools/gen_skin.mjs --components=tests/common/components.json --out=tests/out/CustomComponents.hpp
 g++ -std=c++11 -fsyntax-only -Wall -Wextra -Wno-unused-parameter -Wsuggest-override -D_USE_MATH_DEFINES -Isrc -Itests/out -Idep/Rack-SDK/include -Idep/Rack-SDK/dep/include tests/common/components_compile.cpp
