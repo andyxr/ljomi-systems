@@ -13,3 +13,6 @@ tests/out/
 
 # notes for Claude Code (kept local)
 CLAUDE.md
+
+# macOS Finder metadata
+.DS_Store
