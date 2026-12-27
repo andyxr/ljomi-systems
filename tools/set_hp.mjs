@@ -184,7 +184,7 @@ const cppPath = path.join(root, 'src', dir, slug + '.cpp');
 let cpp = null;
 if (fs.existsSync(cppPath)) {
   const text = fs.readFileSync(cppPath, 'utf8');
-  const next = text.replace(/(\(edit it in rack-skin-editor\), )\d+( HP\.)/, (_, a, b) => a + hp + b);
+  const next = text.replace(/(\(edit it in Rackwright\), )\d+( HP\.)/, (_, a, b) => a + hp + b);
   if (next !== text) cpp = next;
 }
 
@@ -212,4 +212,4 @@ console.log('');
 execFileSync(process.execPath, [path.join(root, 'tools/gen_skin.mjs'), skinPath], { cwd: root, stdio: 'inherit' });
 try { execFileSync(process.execPath, [path.join(root, 'tools/check_panel.mjs'), svgPath], { cwd: root, stdio: 'inherit' }); }
 catch { console.warn('set_hp: the panel has problems (above).'); }
-console.log('\nReopen the skin in rack-skin-editor to see the new width, then sh build.sh devinstall.');
+console.log('\nReopen the skin in Rackwright to see the new width, then sh build.sh devinstall.');

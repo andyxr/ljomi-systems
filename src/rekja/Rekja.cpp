@@ -11,7 +11,7 @@
 // Rekja: load an image; a scan line sweeps across it and every edge it crosses becomes a voice (V/oct from the
 // crossing's height, gate while the line is under the scan, trigger when a new line arrives). The topmost crossing
 // also drives the mono TOP LINE outputs. Engine (Rack-free): ScanEngine.hpp, tests in tests/rekja/.
-// Panel: design/rekja/Rekja.skin.json (edit it in rack-skin-editor), 37 HP. Its enums, config calls, control
+// Panel: design/rekja/Rekja.skin.json (edit it in Rackwright), 37 HP. Its enums, config calls, control
 // placement, theme and labels are generated into RekjaSkin.hpp:
 //   node tools/gen_skin.mjs design/rekja/Rekja.skin.json
 // Enum order is patch-file order. The editor appends new entries and gen_skin refuses to change published ones.

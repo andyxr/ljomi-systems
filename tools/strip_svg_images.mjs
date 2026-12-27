@@ -3,7 +3,7 @@
 // component placement pictures (id="pic-...", base64 data) in <defs> when you save, so check_panel.mjs fails on them.
 // A <defs> block left empty is removed too. Everything else in the file is kept byte for byte.
 //   node tools/strip_svg_images.mjs [--dry-run] [file.svg ...]   (default: res/*.svg)
-// The logic lives in tools/core/strip_svg_images.mjs, which rack-skin-editor also uses.
+// The logic lives in tools/core/strip_svg_images.mjs, which Rackwright also uses.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

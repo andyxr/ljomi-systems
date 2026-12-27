@@ -1,4 +1,4 @@
-// The logic of tools/strip_svg_images.mjs, with no Node imports: the CLI and rack-skin-editor (a quick fix on the
+// The logic of tools/strip_svg_images.mjs, with no Node imports: the CLI and Rackwright (a quick fix on the
 // embedded-image problem) share it.
 //   stripImages(text) -> { text, ids, dangling }   text without its <image> elements and any <defs> left empty (the
 //                        rest byte for byte); ids: the removed images' ids ('(no id)' when absent); dangling: those of

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies Tracker's panel geometry from its skin (design/tracker/Tracker.skin.json, edited in rack-skin-editor) into
+// Copies Tracker's panel geometry from its skin (design/tracker/Tracker.skin.json, edited in Rackwright) into
 // tools/tracker/layout.json, then runs gen_panel.mjs. Tracker's hand-written code places everything from layout.json,
 // so this is how moves made in the skin editor reach the module.
 //   node tools/tracker/skin_to_layout.mjs [--check] [--dry-run]

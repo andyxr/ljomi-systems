@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates a module's C++ scaffolding from its skin file (the rack-skin-editor format, spec v1):
+// Generates a module's C++ scaffolding from its skin file (the Rackwright format, spec v1):
 //   node tools/gen_skin.mjs design/<module>/<Slug>.skin.json [--out=src/<module>/<Slug>Skin.hpp] [--check]
 //   node tools/gen_skin.mjs --components=design/components.json [--out=src/common/CustomComponents.hpp] [--check]
 //
@@ -11,7 +11,7 @@
 //   namespace <Slug>Theme the theme colours and fonts.
 //   struct <Slug>SkinLabels  the panel text, while artwork.runtimeLabels is true.
 // The plugin's own controls live in one component library, design/components.json (the skin's componentLibrary
-// points at it; rack-skin-editor's component builder writes it). Every class in it that isn't marked external is
+// points at it; Rackwright's component builder writes it). Every class in it that isn't marked external is
 // written to src/common/CustomComponents.hpp (also never edited by hand), which the skin header includes. The second
 // form above writes only that header, e.g. before any skin uses the library.
 // Displays (code-drawn screens) are placed through a method the module widget defines, one per display class:
@@ -21,7 +21,7 @@
 // Patches save controls by enum index, so the generator refuses to write if any of them was renamed, resized,
 // removed or reordered. Publishing more entries (the editor's "Mark interface as published") extends the record.
 //
-// The logic lives in tools/core/gen_skin.mjs, which rack-skin-editor also runs each time it saves a skin.
+// The logic lives in tools/core/gen_skin.mjs, which Rackwright also runs each time it saves a skin.
 // --check: write nothing; exit 1 if the header (or the published record) is out of date. For tests/CI.
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for panel geometry (mm). Edit here, then run: node tools/tracker/gen_panel.mjs. Or move things in rack-skin-editor (design/tracker/Tracker.skin.json), then run: node tools/tracker/skin_to_layout.mjs",
+  "_comment": "Single source of truth for panel geometry (mm). Edit here, then run: node tools/tracker/gen_panel.mjs. Or move things in Rackwright (design/tracker/Tracker.skin.json), then run: node tools/tracker/skin_to_layout.mjs",
   "runtimeLabels": true,
   "W": 218.44,
   "H": 128.5,

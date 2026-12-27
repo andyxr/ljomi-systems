@@ -3,7 +3,7 @@
 //   node tools/check_panel.mjs [--fix] [file.svg ...]   (default: res/*.svg)
 // --fix rewrites the root <svg> to width="<W>mm" height="128.5mm" viewBox="0 0 <W> 128.5" when an editor saved it
 // without units (SVG-Edit writes width="50.8" height="128.5" and drops the viewBox, which Rack reads as pixels).
-// The checks live in tools/core/check_panel.mjs, which rack-skin-editor also runs on the artwork it shows.
+// The checks live in tools/core/check_panel.mjs, which Rackwright also runs on the artwork it shows.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

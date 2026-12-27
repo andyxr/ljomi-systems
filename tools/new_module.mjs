@@ -7,7 +7,7 @@
 // docs/<Slug>.md. Registers the model in src/plugin.hpp and src/plugin.cpp and appends it to
 // plugin.json. Then: sh build.sh devinstall, and the (empty) module is in Rack.
 //
-// Designing the panel: open this repo's root folder in rack-skin-editor, edit design/<slug>/<Slug>.skin.json, then
+// Designing the panel: open this repo's root folder in Rackwright, edit design/<slug>/<Slug>.skin.json, then
 // node tools/gen_skin.mjs design/<slug>/<Slug>.skin.json and rebuild. Only process() and display drawing are hand-written.
 //
 // VCV Library rules this enforces: module slugs are permanent once published, may only use A-Z a-z 0-9 _ -,
@@ -82,7 +82,7 @@ const cpp = `#include "plugin.hpp"
 #include "${slug}Skin.hpp"
 
 // ${name}${desc ? ': ' + desc : ''}
-// Panel: design/${dir}/${slug}.skin.json (edit it in rack-skin-editor), ${hp} HP. Its enums, config calls, control
+// Panel: design/${dir}/${slug}.skin.json (edit it in Rackwright), ${hp} HP. Its enums, config calls, control
 // placement, theme and labels are generated into ${slug}Skin.hpp:
 //   node tools/gen_skin.mjs design/${dir}/${slug}.skin.json
 // Enum order is patch-file order. The editor appends new entries and gen_skin refuses to change published ones.
@@ -212,7 +212,7 @@ if (dry) {
   }
   console.log('\nNext:');
   console.log('  1. Draw res/' + slug + '.svg (node tools/check_panel.mjs lints it; add --fix after saving from SVG-Edit).');
-  console.log('  2. Open this folder in rack-skin-editor and design ' + skinRel + ': controls, names, config, labels.');
+  console.log('  2. Open this folder in Rackwright and design ' + skinRel + ': controls, names, config, labels.');
   console.log('  3. node tools/gen_skin.mjs ' + skinRel + '   (after every skin change)');
   console.log('  4. Write process() in src/' + dir + '/' + slug + '.cpp, then sh build.sh devinstall.');
   console.log('Before publishing: mark the interface published in the editor, regenerate, and bump "version" in plugin.json');

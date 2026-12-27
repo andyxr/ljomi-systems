@@ -22,6 +22,16 @@ Modules for VCV Rack 2 by [Ljomi Systems](https://ljomi-systems.com).
 
 ![Rekja panel](docs/images/rekja/panel.png)
 
+## Design your own panels with Rackwright
+
+We lay out these modules' panels in [Rackwright](https://github.com/andyxr/rackwright), our free, open-source panel editor for VCV Rack. If you build modules too, it can save you from typing knob and jack coordinates by hand.
+
+Start from your own artwork, then drag Rack's knobs, jacks and switches (or your plugin's own) onto it. Smart guides snap them into line and show the gaps in mm, and Preview lets you turn the controls and see the values your code will read before you write any.
+
+[![The Rackwright editor, with the component palette on the left, a module panel in the middle and the inspector on the right](https://raw.githubusercontent.com/andyxr/rackwright/HEAD/docs/img/editor-select-jack.png)](https://andyxr.github.io/rackwright/new-module-guide.html)
+
+[Get Rackwright](https://github.com/andyxr/rackwright) · [Read the guide](https://andyxr.github.io/rackwright/new-module-guide.html) · [Watch the tutorials](https://www.youtube.com/playlist?list=PLbsFbDutvfoM)
+
 ## Development
 
 ### Building
@@ -75,12 +85,12 @@ One folder per module, shared code in `common`:
 - `tools/tracker/`: Tracker's panel pipeline. `layout.json` is the single source of truth for panel geometry;
   `node tools/tracker/gen_panel.mjs` regenerates `src/tracker/Layout.hpp` and the design template,
   `node tools/tracker/preview_panel.mjs` renders the panel as Rack will show it, and
-  `node tools/tracker/skin_to_layout.mjs` copies moves made in rack-skin-editor into `layout.json`
-- `design/<module>/<Module>.skin.json`: each module's skin (interface, placement, theme, labels) for rack-skin-editor.
+  `node tools/tracker/skin_to_layout.mjs` copies moves made in Rackwright into `layout.json`
+- `design/<module>/<Module>.skin.json`: each module's skin (interface, placement, theme, labels) for Rackwright.
   `node tools/gen_skin.mjs design/vol/Vol.skin.json` regenerates Vol's `src/vol/VolSkin.hpp` (likewise Rekja's
   `src/rekja/RekjaSkin.hpp`); Tracker's skin is a checked description only
 - `tools/core/`: the logic of `gen_skin`, `check_panel` and `strip_svg_images`, with no Node imports. The scripts wrap
-  it, and rack-skin-editor loads it from this folder to run gen_skin on Save and check_panel on the artwork, so keep
+  it, and Rackwright loads it from this folder to run gen_skin on Save and check_panel on the artwork, so keep
   those files free of `node:` imports
 - `design/tracker/`: Tracker's panel design template and re-skinning guide
 - `tests/<module>/`: offline tests, all run by `tests/run.sh`

@@ -1,4 +1,4 @@
-// The checks of tools/check_panel.mjs, with no Node imports: the CLI and rack-skin-editor (which lints the artwork it
+// The checks of tools/check_panel.mjs, with no Node imports: the CLI and Rackwright (which lints the artwork it
 // shows) share them. Text in, findings out.
 //   lintPanel(text) -> [level, message][]   level is 'error' or 'warn'
 //   fixRoot(text)   -> the text with the root <svg> restored to width="<W>mm" height="128.5mm" viewBox="0 0 <W> 128.5",
@@ -57,7 +57,7 @@ export function lintPanel(raw) {
     if (vb.length === 4 && Math.abs(vb[2] - w) < 0.01) issues.push(...extentIssues(raw, +w));
     if (vb.length !== 4 || Math.abs(vb[2] - w) > 0.01 || Math.abs(vb[3] - h) > 0.01)
       issues.push(['warn', 'the viewBox is not in mm (' + (vb.length === 4 ? vb[2] + ' x ' + vb[3] : 'none') + '), so the coordinates an SVG editor shows '
-        + 'won\'t match rack-skin-editor\'s. Expected viewBox="0 0 ' + +w + ' ' + +h + '" (1 unit = 1 mm).']);
+        + 'won\'t match Rackwright\'s. Expected viewBox="0 0 ' + +w + ' ' + +h + '" (1 unit = 1 mm).']);
   }
   if (/id="guides"/.test(svg)) issues.push(['warn', 'the GUIDES layer is still visible; hide or delete it.']);
   for (const [re, level, msg] of RULES) if (re.test(svg)) issues.push([level, msg]);

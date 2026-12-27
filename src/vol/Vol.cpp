@@ -14,7 +14,7 @@
 // audible right where that effect will play. Engine: src/vol/VolEngine.hpp, tests: tests/vol/.
 // Chaining as on Tracker: a Vol touching the right side of another follows its clock and becomes lanes 7-12
 // (13-18 for a third). Its CV IN, THRSH and effect settings stay its own; CLOCK, PLAY and RESET are ignored.
-// Panel: design/vol/Vol.skin.json (edit it in rack-skin-editor), 25 HP, regenerated into VolSkin.hpp with
+// Panel: design/vol/Vol.skin.json (edit it in Rackwright), 25 HP, regenerated into VolSkin.hpp with
 //   node tools/gen_skin.mjs design/vol/Vol.skin.json
 // Enum order is patch-file order. The editor appends new entries and gen_skin refuses to change published ones.
 
